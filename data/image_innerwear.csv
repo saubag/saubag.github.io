@@ -3,7 +3,6 @@ p_innerwear,brand,category,price,title,url,image
 1.0,Dash and Dot,Tops & shirts,7790,CROCHET BIKINI,/products/crochet-bikini-40342361866410,//cdn.shopify.com/s/files/1/0267/2394/2570/products/1_84d5ea47-3a43-448e-9e01-f47cfd00a75d.png
 1.0,Dash and Dot,Co-ord sets,4290,COLOUR BLOCK HIGH-RISE BIKINI,/products/colour-block-high-rise-bikini-40342369665194,//cdn.shopify.com/s/files/1/0267/2394/2570/products/6_1747350c-a6f7-48e5-8f11-46fd8570a508.png
 0.999,Okhai,Tops & shirts,6252,Dressfolk Ruhika Tissue Blouse,/products/dressfolk-ruhika-tissue-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2025-562-BL_1.webp
-0.999,Tjori,Tops & shirts,899,Black & Antique Gold Brocade Strappy Blouse,/products/black-antique-gold-brocade-strappy-blouse-mk-285-04,//cdn.shopify.com/s/files/1/0613/2039/7022/files/TJ-MK-285-04_1.png
 0.999,Store No 6,Tops & shirts,3799,PULSE PREMIER BLOUSE,/products/pulse-premier-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_c4c3cae9-241b-475a-9b75-bc3bb0f531d2.jpg
 0.999,Dash and Dot,Co-ord sets,6190,SMOCKED HIGH RISE BIKINI,/products/smocked-high-rise-bikini-44693137522858,//cdn.shopify.com/s/files/1/0267/2394/2570/files/CDashAndDot9697.jpg
 0.999,Chidiyaa,Tops & shirts,3112,Mahua Khimkab Brocade Blouse - Nargiz,/products/mahua-khimkab-brocade-blouse-nargiz,//cdn.shopify.com/s/files/1/0414/3552/9370/files/20.png
@@ -12,10 +11,11 @@ p_innerwear,brand,category,price,title,url,image
 0.997,Handme,Tops & shirts,1999,Black Luxe Premium Silk Blouse,/products/black-luxe-premium-silk-blouse,//cdn.shopify.com/s/files/1/0551/2839/1835/files/desg.jpg
 0.996,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Fuchsia,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-001,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_b9863d31-18aa-4fb9-bd73-0eb7ca5d3bb9.jpg
 0.996,Store No 6,Tops & shirts,3899,BERRY BLOCKBUSTER BLOUSE,/products/berry-blockbuster-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/b.jpg_1__11zon.jpg
+0.995,Dash and Dot,Co-ord sets,10290,DRAPE SKIRT SET,/products/drape-skirt-set-45761684930730,//cdn.shopify.com/s/files/1/0267/2394/2570/files/CDash_Dot-13-12-2218772.jpg
 0.995,Ranna Gill,Tops & shirts,4000,Sasha Corset,/products/sasha-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard2_a351c44c-f92c-4490-bfe7-4fa115329e6c.jpg
 0.995,Store No 6,Tops & shirts,3999,INTENSE IVORY CORSET BLOUSE,/products/intense-ivory-corset-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/IMG_7196_11zon_jpg.jpg
-0.995,Store No 6,Tops & shirts,3650,BALLROOM BELLE BLOUSE,/products/ballroom-belle-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_cebe8b6c-0473-4479-8f1e-a5039854209c.jpg
 0.995,The Gaima Label,Tops & shirts,1690,Cali Top - Egg Shell White,/products/cali,//cdn.shopify.com/s/files/1/0628/1815/6783/products/calli9.jpg
+0.995,Store No 6,Tops & shirts,3650,BALLROOM BELLE BLOUSE,/products/ballroom-belle-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_cebe8b6c-0473-4479-8f1e-a5039854209c.jpg
 0.995,Suta,Tops & shirts,6180,Rasbhari,/products/rasbhari-blouse,//cdn.shopify.com/s/files/1/0026/6544/7536/files/DSC_6741.jpg
 0.994,Store No 6,Tops & shirts,4199,SEPIA FANTASY BLOUSE,/products/sepia-fantasy-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_8cd5c4ef-1f1c-4ad5-b8d3-a285c078cb49.jpg
 0.994,Ranna Gill,Pants,8260,Juno Shorts,/products/juno-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession1985_bc37894b-8bca-456e-ae09-1ba7bceca01f.jpg
@@ -156,5 +156,4 @@ p_innerwear,brand,category,price,title,url,image
 0.855,Suta,Tops & shirts,2400,Lacy Disco,/products/lacy-disco,//cdn.shopify.com/s/files/1/0026/6544/7536/files/DSC09693.jpg
 0.854,Okhai,Tops & shirts,2200,Dressfolk Aquamarine Chanderi Blouse,/products/dressfolk-aquamarine-chanderi-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2024-338-BL_1.webp
 0.854,Ranna Gill,Tops & shirts,8960,Alisa Corset,/products/alisa-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/1_620d0362-3048-4616-8878-85d648d661f7.jpg
-0.852,Tjori,Tops & shirts,999,Ivory & Antique Gold Brocade Sleeveless Crop Top,/products/ivory-antique-gold-brocade-sleeveless-crop-top-mk-285-13,//cdn.shopify.com/s/files/1/0613/2039/7022/files/TJ-MK-285-13_1.png
 0.85,Store No 6,Tops & shirts,3950,CELESTIAL CHARM BLOUSE,/products/celestial-charm-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_d18febff-4347-4f29-a5b0-b5aea468f576.jpg
