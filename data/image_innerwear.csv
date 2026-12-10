@@ -31,7 +31,6 @@ p_innerwear,brand,category,price,title,url,image
 0.988,Suta,Tops & shirts,1900,Neelam Gagan,/products/neelam-gagan,//cdn.shopify.com/s/files/1/0026/6544/7536/files/sutab-12.jpg
 0.988,Okhai,Tops & shirts,4500,Dressfolk Kamakshi Chanderi Blouse,/products/dressfolk-kamakshi-chanderi-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2026-816-BL_1.webp
 0.986,Dupatta Bazaar,Dupattas,599,Floral Leaf Printed Crepe Sarong.,/products/copy-of-quirky-floral-printed-crepe-sarong,//cdn.shopify.com/s/files/1/1073/2728/products/Untitleddesign-2022-06-03T190347.632.jpg
-0.985,VNH Naidu Hall,Tops & shirts,220,Women's Stretchable Knitted Readymade Saree Blouse with Square Neck and Floral Lace Back Panel – 2012,/products/women-stretchable-square-neck-lace-back-blouse-2012,//cdn.shopify.com/s/files/1/0599/1684/5221/files/20121.png
 0.985,Ranna Gill,Dresses,9400,Octavia Strip Midi Dress,/products/octavia-strip-midi-dress,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0004_c-79.jpg
 0.984,Dash and Dot,Tops & shirts,3990,FLORAL LACE APPLIQUÉ BANDEAU,/products/floral-lace-applique-bandeau-47751097286826,//cdn.shopify.com/s/files/1/0267/2394/2570/files/c_19ffb165-0fde-4ca5-b378-c3b9fdaac7ef.jpg
 0.984,Suta,Tops & shirts,7900,High On Azore,/products/high-on-azore,//cdn.shopify.com/s/files/1/0026/6544/7536/files/DSC_4175.jpg
@@ -80,6 +79,7 @@ p_innerwear,brand,category,price,title,url,image
 0.948,Chidiyaa,Tops & shirts,2490,Hestia Red Mashru Silk Blouse - NTC,/products/hestia-pink-mashru-silk-blouse-ntc,//cdn.shopify.com/s/files/1/0414/3552/9370/files/5-2026-08-13T110530.543.jpg
 0.948,Dupatta Bazaar,Skirts,549,Long Chiffon Skirt Sarong,/products/white-ruffle-chiffon-sarong-tie-up-skirt,//cdn.shopify.com/s/files/1/1073/2728/products/Untitleddesign_89_fe1f0f69-f034-4027-9fc4-4a0340ef0359.jpg
 0.948,Dupatta Bazaar,Dupattas,349,Grey Chiffon Sarong.,/products/grey-chiffon-sarong,//cdn.shopify.com/s/files/1/1073/2728/products/1_383bc309-653e-4beb-acba-99ae55fb3389.jpg
+0.946,Suta,Tops & shirts,2500,Cool Alat Palat,/products/cool-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/image_2.png
 0.943,Store No 6,Tops & shirts,3950,FUCHSIA FUSION FOXY BLOUSE,/products/fuchsia-fusion-foxy-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_5f151d6f-d640-48ae-a790-51d08dd5731d.jpg
 0.943,Suta,Tops & shirts,2500,Love Alat Palat,/products/love-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/DSC_6681.jpg
 0.943,Gaia Coutures,Lehengas,32000,"Nude embellished lehenga, Blouse and dupatta set",/products/nude-embellished-lehenga-blouse-and-dupatta-set33,//cdn.shopify.com/s/files/1/0689/3109/2735/files/DSC03051copy.jpg
@@ -98,8 +98,8 @@ p_innerwear,brand,category,price,title,url,image
 0.928,Ranna Gill,Pants,14800,Seren Lace Pants,/products/seren-lace-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-6_0bb972e8-cdf3-4f9d-b704-50a86dad7941.jpg
 0.925,Suta,Tops & shirts,2500,Solid Alat Palat,/products/solid-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Solid_Alat_Palat.png
 0.925,Gaia Coutures,Co-ord sets,26000,blush pink embellished Blouse and pallazo set,/products/blush-pink-embellished-blouse-and-pallazo-set66,//cdn.shopify.com/s/files/1/0689/3109/2735/files/DSC02942copy.jpg
-0.924,Suta,Tops & shirts,1600,Pal Bhar,/products/pal-bhar,//cdn.shopify.com/s/files/1/0026/6544/7536/files/sutab-18.jpg
 0.924,Kelin,Tops & shirts,1299,Alicia Ruched Bolero Top (Black),/products/alicia-black-ruched-bolero-top,//cdn.shopify.com/s/files/1/0695/5017/8553/files/Artboard169.jpg
+0.924,Suta,Tops & shirts,1600,Pal Bhar,/products/pal-bhar,//cdn.shopify.com/s/files/1/0026/6544/7536/files/sutab-18.jpg
 0.924,Ranna Gill,Tops & shirts,5880,Beryl Pleated Bustier,/products/beryl-pleated-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/beryl-pleated-bustier.jpg
 0.922,VNH Naidu Hall,Tops & shirts,885,Women's Art Silk Printed Readymade Saree Blouse | V-Neck Sleeveless Designer Blouse for Women | Ethnic Party & Festive Wear - 4383,/products/womens-art-silk-printed-v-neck-sleeveless-readymade-saree-blouse-4383,//cdn.shopify.com/s/files/1/0599/1684/5221/files/4383-RoyalBlue.jpg
 0.922,VNH Naidu Hall,Tops & shirts,859,"Women's Solid Silk Blend Saree Blouse with V Neck Neckline and attachable Elbow Sleeve - Regular | Ready-to-Wear Saree Blouse for Daily Wear, Festive Wear, Office Wear, Special Occasions - L640",/products/womens-solid-silk-blend-saree-blouse-with-v-neck-neckline-and-elbow-sleeve-regular-ready-to-wear-saree-blouse-for-daily-wear-festive-wear-office-wear-special-occasions-l640,//cdn.shopify.com/s/files/1/0599/1684/5221/files/Black_1_709f5bcc-7b4f-42cc-907a-4a2e7945a8b0.jpg
@@ -108,14 +108,15 @@ p_innerwear,brand,category,price,title,url,image
 0.918,Ranna Gill,Tops & shirts,5880,Cara Knotted Bustier,/products/cara-knotted-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/1_20fe77ae-2c88-4544-8f38-529bbf591b9a.jpg
 0.918,Suta,Tops & shirts,2500,Saaz Alat Palat,/products/saaz-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Saaz_Alat_Palat.png
 0.917,VNH Naidu Hall,Tops & shirts,265,Naidu Hall Round neck long sleeve blouse - Navy Blue,/products/naiduhall-full-coverage-round-neck-long-sleeve-blouse-022,//cdn.shopify.com/s/files/1/0599/1684/5221/files/2_5d745fb5-d550-4575-8aee-e3b11cee9ad8.jpg
-0.915,Chidiyaa,Tops & shirts,2490,Sandhya Black Mashru Silk Blouse - RSH,/products/sandhya-black-mashru-silk-blouse-rsh,//cdn.shopify.com/s/files/1/0414/3552/9370/files/6.jpg_5.jpg
 0.915,Ranna Gill,Tops & shirts,9800,Iman Corset,/products/iman-corset-cp-56,//cdn.shopify.com/s/files/1/0600/0908/7140/products/C_3094e3a9-846f-471f-adc1-b507258b3050.jpg
+0.915,Chidiyaa,Tops & shirts,2490,Sandhya Black Mashru Silk Blouse - RSH,/products/sandhya-black-mashru-silk-blouse-rsh,//cdn.shopify.com/s/files/1/0414/3552/9370/files/6.jpg_5.jpg
 0.915,Ranna Gill,Pants,4900,Lillian Shorts,/products/lillian-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0000_Look_34_DW_07_and_DW_07_SH_2007-copy.png
 0.915,Store No 6,Tops & shirts,4150,INTENSE IVORY BLOUSE,/products/intense-ivory-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_6e3e3159-53ed-4ed8-88a4-f620366e46b5.jpg
 0.914,Store No 6,Tops & shirts,4299,GULAABI GLOW BLOUSE,/products/gulaabi-glow-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_678534df-30d6-4a2f-b310-f2da0059e285.jpg
 0.914,Suta,Tops & shirts,1700,Butttercup Sunset,/products/butttercup-sunset,//cdn.shopify.com/s/files/1/0026/6544/7536/products/butttercup-sunset-432501.jpg
 0.913,Tjori,Tops & shirts,999,Yellow Tassel Back Padded Blouse With Gota Details,/products/yellow-tassel-back-with-gota-details,//cdn.shopify.com/s/files/1/0613/2039/7022/products/tj-mk-123-30_1.jpg
 0.911,The Gaima Label,Tops & shirts,1390,Tori Top - Midnight Black,/products/tori-top-midnight-black,//cdn.shopify.com/s/files/1/0628/1815/6783/products/maci1_4455130a-0033-41f1-bc91-cfd2e74998ee.jpg
+0.911,Suta,Tops & shirts,2500,Bas Alat Palat,/products/bas-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/DSC_5853_e7305880-a1b9-44fb-a545-8f9b8e3551c1.jpg
 0.91,Store No 6,Tops & shirts,4350,MAJESTIC CHANDELIER BLOUSE,/products/majestic-chandelier-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/A50A2481_11zon_11zon.jpg
 0.907,Suta,Tops & shirts,2500,Titli Alat Palat,/products/titli-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Titli_Alat_Palat.png
 0.904,Ranna Gill,Pants,15800,Dalen White Lace Pants,/products/dalen-white-lace-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/A_fa6264dc-5e95-4f11-98a1-50f78b08ed96.jpg
@@ -125,7 +126,6 @@ p_innerwear,brand,category,price,title,url,image
 0.9,Lashkaraa,Lehengas,21900,Lilac Embroidered Georgette Lehenga,/products/lilac-embroidered-georgette-lehenga-1,//cdn.shopify.com/s/files/1/0660/3712/1243/files/lilac-embroidered-georgette-lehenga-9576792.png
 0.9,Okhai,Tops & shirts,2800,Dressfolk Azara Tissue Blouse,/products/dressfolk-azara-tissue-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2024-306-BL_1.webp
 0.899,Ragavi,Co-ord sets,2959,Cymbidium Orchid Green Cotton Co- Ord Set,/products/cymbidium_orchid_green_cotton_co-_ord_set,//cdn.shopify.com/s/files/1/0625/2262/2138/files/0J5A6103.jpg
-0.899,Store No 6,Tops & shirts,3899,SHINNING SHADOW SASS BLOUSE,/products/shinning-shadow-sass-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_e055906b-03ab-4878-9c62-94f7879b2c84.jpg
 0.898,Store No 6,Tops & shirts,4999,CHAANDNI FULL SLEEVE BLOUSE,/products/chaandni-full-sleeve-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/16_11zon.jpg
 0.898,iTokri,Tops & shirts,790,Beige - Ajrakh Hand Block Print Cotton Unstitched Blouse Piece 37,/products/ajrakh-hand-block-print-cotton-unstitched-blouse-piece-37-2026-1128-1-37,//cdn.shopify.com/s/files/1/0155/8131/files/632A7859_d455f3dd-6f2f-49ab-b51c-40939c964ee0.jpg
 0.898,Suta,Tops & shirts,2600,Cherry Eri,/products/cherry-eri-blouse,//cdn.shopify.com/s/files/1/0026/6544/7536/files/CherryeriDSC_2384.jpg
