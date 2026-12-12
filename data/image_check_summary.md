@@ -1,13 +1,13 @@
-# Image check 2026-12-11
+# Image check 2026-12-12
 
-- Man/woman check: 111,380 of 111,380 clothing photos; photo >= 85% a man: 36 (data/image_men.csv)
+- Man/woman check: 111,386 of 111,386 clothing photos; photo >= 85% a man: 36 (data/image_men.csv)
 - Men by brand: Dash and Dot 6, Dupatta Bazaar 4, Gaia Coutures 4, House of Shrusha 3, Heritage 3, The Fashion Station 3, The Yarn Story 2, Gulabo Jaipur 2, Pratapsons 2, The Far Store 1, Sheetal Batra 1, Lakshita 1, Saadaa 1, Ranna Gill 1, Jaipur Kurti 1
 - Child model >= 85%: 38 (data/image_kids.csv): Kalaloom 10, Aurelia 6, The Fashion Station 4, House of Jamoti 3, House of Niav 2, The Indian Ethnic Co 2, Pluch Designs 2, Okhai 2, Dash and Dot 2, The Taram 1, Khamaj 1, Gulabo Jaipur 1, Suta 1, Pratapsons 1
 - Innerwear shot >= 85%: 162 (data/image_innerwear.csv): Suta 43, Ranna Gill 27, VNH Naidu Hall 19, Store No 6 17, Okhai 9, Dash and Dot 8, Gaia Coutures 7, Chidiyaa 6, Dupatta Bazaar 5, Kelin 4, The Gaima Label 4, iTokri 4, Tjori 3, Handme 2, Lashkaraa 1
 
 - Products looked at: 6,778 (all in-stock Other, cheapest 200 + below-floor + random 200 per category)
-- Images checked so far (cache): 139,719
-- Flagged for review: 3,153
+- Images checked so far (cache): 139,729
+- Flagged for review: 3,155
 
 ## Flags
 
@@ -16,22 +16,22 @@
 - photo disagrees with category | rule: Footwear | photo: Footwear | 327
 - photo disagrees with category | rule: Pants | photo: Bottom | 269
 - photo disagrees with category | rule: Fabrics | photo: Dupatta / stole | 222
-- photo disagrees with category | rule: Dupattas | photo: Kurta set | 179
+- photo disagrees with category | rule: Dupattas | photo: Kurta set | 178
 - photo disagrees with category | rule: Skirts | photo: Lehenga | 132
 - photo shows something we hide | rule: Accessories | photo: Turban | 91
+- photo disagrees with category | rule: Dupattas | photo: Dupatta / stole | 86
 - photo disagrees with category | rule: Jackets & overlays | photo: Kurta set | 86
-- photo disagrees with category | rule: Dupattas | photo: Dupatta / stole | 85
 - Other: photo suggests a category | rule: Other | photo: Bag | 79
 - photo disagrees with category | rule: Skirts | photo: Top | 79
 - photo disagrees with category | rule: Fabrics | photo: Fabric | 72
 - Other: photo suggests a category | rule: Other | photo: Jewellery | 63
 - photo disagrees with category | rule: Skirts | photo: Bottom | 52
 - photo disagrees with category | rule: Pants | photo: Kurta set | 47
-- photo disagrees with category | rule: Tops & shirts | photo: Lehenga | 39
+- photo disagrees with category | rule: Tops & shirts | photo: Lehenga | 40
 - photo disagrees with category | rule: Co-ord sets | photo: Kurta | 32
 - photo disagrees with category | rule: Lehengas | photo: Kurta set | 30
-- photo disagrees with category | rule: Tops & shirts | photo: Kurta set | 28
 - photo disagrees with category | rule: Dupattas | photo: Saree | 27
+- photo disagrees with category | rule: Tops & shirts | photo: Kurta set | 26
 - photo shows something we hide | rule: Other | photo: Turban | 25
 - photo shows something we hide | rule: Accessories | photo: Innerwear | 21
 - photo disagrees with category | rule: Co-ord sets | photo: Lehenga | 20
@@ -63,11 +63,11 @@
 - Footwear: 1/200 = 0%
 - Jackets & overlays: 119/200 = 60%
 - Jewellery: 16/200 = 8%
-- Kurta sets: 187/200 = 94%
+- Kurta sets: 184/200 = 92%
 - Kurtas: 194/200 = 97%
 - Lehengas: 193/200 = 96%
 - Nightwear & loungewear: 200/200 = 100%
 - Pants: 9/200 = 4%
 - Sarees: 195/200 = 98%
 - Skirts: 21/200 = 10%
-- Tops & shirts: 106/200 = 53%
+- Tops & shirts: 107/200 = 54%
