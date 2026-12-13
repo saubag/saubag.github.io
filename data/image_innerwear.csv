@@ -2,6 +2,7 @@ p_innerwear,brand,category,price,title,url,image
 1.0,Ranna Gill,Tops & shirts,10500,KATY CORSET,/products/copy-of-natasha-blouse,//cdn.shopify.com/s/files/1/0600/0908/7140/products/1_46e3f8e7-2973-482d-b781-a10a6f2a9a87.jpg
 1.0,Dash and Dot,Tops & shirts,7790,CROCHET BIKINI,/products/crochet-bikini-40342361866410,//cdn.shopify.com/s/files/1/0267/2394/2570/products/1_84d5ea47-3a43-448e-9e01-f47cfd00a75d.png
 1.0,Dash and Dot,Co-ord sets,4290,COLOUR BLOCK HIGH-RISE BIKINI,/products/colour-block-high-rise-bikini-40342369665194,//cdn.shopify.com/s/files/1/0267/2394/2570/products/6_1747350c-a6f7-48e5-8f11-46fd8570a508.png
+0.999,Store No 6,Lehengas,11949,CLASSIC CONTOUR LEHENGA WITH DARK DESIRE BLOUSE,/products/classic-contour-lehenga-with-dark-desire-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_75ce4460-6d9f-4fc1-95eb-b19628c6b87b.jpg
 0.999,Okhai,Tops & shirts,6252,Dressfolk Ruhika Tissue Blouse,/products/dressfolk-ruhika-tissue-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2025-562-BL_1.webp
 0.999,Store No 6,Tops & shirts,3799,PULSE PREMIER BLOUSE,/products/pulse-premier-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_c4c3cae9-241b-475a-9b75-bc3bb0f531d2.jpg
 0.999,Dash and Dot,Co-ord sets,6190,SMOCKED HIGH RISE BIKINI,/products/smocked-high-rise-bikini-44693137522858,//cdn.shopify.com/s/files/1/0267/2394/2570/files/CDashAndDot9697.jpg
@@ -9,9 +10,8 @@ p_innerwear,brand,category,price,title,url,image
 0.998,Handme,Tops & shirts,1999,Red Heritage Premium Silk Blouse,/products/red-heritage-premium-silk-blouse,//cdn.shopify.com/s/files/1/0551/2839/1835/files/dcew.jpg
 0.998,Ranna Gill,Tops & shirts,8260,Velo Bustier,/products/velo-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession2005.jpg
 0.997,Handme,Tops & shirts,1999,Black Luxe Premium Silk Blouse,/products/black-luxe-premium-silk-blouse,//cdn.shopify.com/s/files/1/0551/2839/1835/files/desg.jpg
-0.996,Store No 6,Tops & shirts,3899,BERRY BLOCKBUSTER BLOUSE,/products/berry-blockbuster-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/b.jpg_1__11zon.jpg
 0.996,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Fuchsia,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-001,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_b9863d31-18aa-4fb9-bd73-0eb7ca5d3bb9.jpg
-0.995,Dash and Dot,Co-ord sets,10290,DRAPE SKIRT SET,/products/drape-skirt-set-45761684930730,//cdn.shopify.com/s/files/1/0267/2394/2570/files/CDash_Dot-13-12-2218772.jpg
+0.996,Store No 6,Tops & shirts,3899,BERRY BLOCKBUSTER BLOUSE,/products/berry-blockbuster-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/b.jpg_1__11zon.jpg
 0.995,Ranna Gill,Tops & shirts,4000,Sasha Corset,/products/sasha-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard2_a351c44c-f92c-4490-bfe7-4fa115329e6c.jpg
 0.995,Store No 6,Tops & shirts,3999,INTENSE IVORY CORSET BLOUSE,/products/intense-ivory-corset-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/IMG_7196_11zon_jpg.jpg
 0.995,The Gaima Label,Tops & shirts,1690,Cali Top - Egg Shell White,/products/cali,//cdn.shopify.com/s/files/1/0628/1815/6783/products/calli9.jpg
@@ -39,8 +39,6 @@ p_innerwear,brand,category,price,title,url,image
 0.979,Tjori,Tops & shirts,459,Off White Color Cotton Sitara work Blouse,/products/off-white-color-cotton-sitara-work-blouse-mk334-56,//cdn.shopify.com/s/files/1/0613/2039/7022/files/TJ-MK-334-56_3.jpg
 0.978,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Full Coverage Non-Padded Round Neck Short Sleeve Cotton Blouse - Dark Red,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-127,//cdn.shopify.com/s/files/1/0599/1684/5221/files/4_b305584a-0726-4146-bbb6-6a3b09ee6b1a.jpg
 0.978,Suta,Tops & shirts,2680,Gothic Frosty Bliss,/products/gothic-frosty-biss-blouse,//cdn.shopify.com/s/files/1/0026/6544/7536/files/GothicFrostyBlissDSC_2891.jpg
-0.977,VNH Naidu Hall,Tops & shirts,395,Naidu Hall Round neck long sleeve blouse - Violet,/products/naiduhall-full-coverage-round-neck-long-sleeve-blouse-010,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_d12e9279-0105-48c8-93dc-2fe34e5c598e.jpg
-0.977,VNH Naidu Hall,Tops & shirts,80,Naidu Hall Round neck long sleeve blouse - Violet - Flat Rs. 80,/products/naiduhall-full-coverage-round-neck-long-sleeve-blouse-010-flat-rs-80,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_d12e9279-0105-48c8-93dc-2fe34e5c598e.jpg
 0.976,Ranna Gill,Tops & shirts,5900,Zoya Corset,/products/zoya-corset-cp-16,//cdn.shopify.com/s/files/1/0600/0908/7140/products/1-Copy_2.jpg
 0.975,Ranna Gill,Pants,4900,Pisa Shorts,/products/pisa-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/finalEdit_0031_remove29.jpg
 0.974,Kelin,Tops & shirts,1299,ARTELIA Lace Cut-Out Top (Wine),/products/artelia-wine-lace-cut-out-top,//cdn.shopify.com/s/files/1/0695/5017/8553/files/ARTELIA_Lace_Cut-Out_Top_Wine.jpg
@@ -73,9 +71,9 @@ p_innerwear,brand,category,price,title,url,image
 0.951,Suta,Tops & shirts,1900,Brown Is Beautiful,/products/brown-is-beautiful,//cdn.shopify.com/s/files/1/0026/6544/7536/products/brown-is-beautiful-733609.jpg
 0.95,Kelin,Tops & shirts,1299,Pearl Top Embroidered Cropped Blouse (Vintage White),/products/pearl-vintage-white-top,//cdn.shopify.com/s/files/1/0695/5017/8553/files/DSC_2930copy.jpg
 0.95,Suta,Tops & shirts,2500,Wedding Alat Palat,/products/wedding-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Wedding_Alat_Palat_48705315-deb2-4b00-9e3f-769fef229237.png
+0.949,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Navy Blue,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-022,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_b41a58af-b4cf-4910-8df4-a081be4287e1.jpg
 0.949,Suta,Tops & shirts,1600,Aadhi Raat,/products/aadhi-raat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/sutab-24.jpg
 0.949,The Gaima Label,Tops & shirts,1390,Tori Top - Lavender Ocean,/products/tori,//cdn.shopify.com/s/files/1/0628/1815/6783/products/036A9938copy.jpg
-0.949,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Navy Blue,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-022,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_b41a58af-b4cf-4910-8df4-a081be4287e1.jpg
 0.948,Chidiyaa,Tops & shirts,2490,Hestia Red Mashru Silk Blouse - NTC,/products/hestia-pink-mashru-silk-blouse-ntc,//cdn.shopify.com/s/files/1/0414/3552/9370/files/5-2026-08-13T110530.543.jpg
 0.948,Dupatta Bazaar,Skirts,549,Long Chiffon Skirt Sarong,/products/white-ruffle-chiffon-sarong-tie-up-skirt,//cdn.shopify.com/s/files/1/1073/2728/products/Untitleddesign_89_fe1f0f69-f034-4027-9fc4-4a0340ef0359.jpg
 0.948,Dupatta Bazaar,Dupattas,349,Grey Chiffon Sarong.,/products/grey-chiffon-sarong,//cdn.shopify.com/s/files/1/1073/2728/products/1_383bc309-653e-4beb-acba-99ae55fb3389.jpg
@@ -140,6 +138,8 @@ p_innerwear,brand,category,price,title,url,image
 0.886,Suta,Tops & shirts,2000,Phoolrangi,/products/phoolrangi,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Phoolrangi3.jpg
 0.886,iTokri,Tops & shirts,1450,Pink - Bengal Kantha Hand Embroidered Cotton Blouse Piece 95,/products/bengal-kantha-hand-embroidered-cotton-blouse-piece-95-2026-848-1-95,//cdn.shopify.com/s/files/1/0155/8131/files/0Q8A0592_a35af0f0-f25c-4ce6-873a-598480f5e994.jpg
 0.884,The Gaima Label,Pants,1690,Remi Shorts - Eggshell White,/products/remi-shorts-eggshell-white,//cdn.shopify.com/s/files/1/0628/1815/6783/products/image_1b5ecffd-4669-4a27-825b-2ef868df9a52.jpg
+0.883,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Light Maroon,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-218,//cdn.shopify.com/s/files/1/0599/1684/5221/files/4_b1c23d53-2b79-48c8-b601-2a7b2893a0a6.jpg
+0.883,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Light Maroon,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse,//cdn.shopify.com/s/files/1/0599/1684/5221/files/4_b1c23d53-2b79-48c8-b601-2a7b2893a0a6.jpg
 0.883,VNH Naidu Hall,Tops & shirts,255,Naidu Hall Round neck short sleeve blouse - Dark Maroon,/products/naiduhall-full-coverage-round-neck-short-sleeve-blouse-024,//cdn.shopify.com/s/files/1/0599/1684/5221/files/1_b0e6f5f4-07ac-44fd-9256-dcc90566d699.jpg
 0.88,Ranna Gill,Tops & shirts,4900,Layla Bustier,/products/layla-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0035_Look_24_DW_18_and_DW_18_PT_1391-copy_9220eb3a-f28e-40dc-a4bb-cef179109f14.png
 0.878,Ranna Gill,Tops & shirts,5880,Rachal Bustier,/products/rachal-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0000_1.jpg
