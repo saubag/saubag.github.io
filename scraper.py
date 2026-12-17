@@ -178,6 +178,8 @@ SOURCES = [
     {"source": "Yezwe", "type": "shopify", "base": "https://yezwe.com"},  # added 21 Nov; platform not checked
     {"source": "Dash and Dot", "type": "shopify", "base": "https://www.dashanddot.com"},  # added 21 Nov; platform not checked
     # added 17 Dec: brands from the top-200 check; platform confirmed by the 'Check new brand sites' workflow
+    {"source": "Phlar", "type": "shopify", "base": "https://www.phlar.com"},  # phlar.in redirects here
+    {"source": "Gulab Chand Prints", "type": "shopify", "base": "https://gulabchand.com"},  # gulabchandprints.com redirects here
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
