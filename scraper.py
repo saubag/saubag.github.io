@@ -428,10 +428,10 @@ _JEWELLERY = _R(r"\b(jewell?e?ry|jewelry|oxidi[sz]ed|earr?ings?|jhumkas?|jhumkis
 _JEWEL_ITEM = _R(r"\b(earr?ings?|jhumk[ai]s?|necklaces?|chokers?|bangles?|bracelets?|rings?|anklets?|pendants?|maang\s?tikkas?)\b")
 _BAGS = _R(r"\b(bags?|handbags?|potlis?|clutch(es)?|totes?|wallets?|purses?|pouch(es)?|slings?|backpacks?|satchels?|batuas?|"
            r"(laptop|i-?pad|tablet|mobile)\s?(sleeves?|covers?|cases?))\b")
-_ACC_FIRST = _R(r"\b(hair|scrunchies?|clips?|bows?|neck\s?warmers?|bag\s?charms?|key\s?(chains?|rings?)|keychains?|"
+_ACC_FIRST = _R(r"\b(hair|scrunchies?|crochet\s+gajras?|spec\s?chains?|clips?|bows?|neck\s?warmers?|bag\s?charms?|key\s?(chains?|rings?)|keychains?|"
                 r"spectacle|chashma|eyewear|sunglasses)\b")
 _BAG_ETC = _R(r"\b(hair|scrunchies?|clips?|masks?|keychains?|belts?|socks|"
-              r"caps?|hats?|visors?|gloves|umbrellas?|brooch(es)?|latkans?|tassels?)\b")
+              r"caps?|hats?|visors?|gloves|umbrellas?(?!\s+(?:kaft\w*|frill|sleeves?|dress\w*|skirts?|kurta\w*|cut))|brooch(es)?|latkans?|tassels?)\b")
 _FABRIC = _R(r"\bfabrics?\b|\b(running|yardage)\b|\bby\s+the\s+met(er|re)\b|\bper\s+met(er|re)\b|\bwidth\s*-?\s*\d+\s*in\b")
 _SAREE_ADDON = _R(r"\b(sarees?|saris?)\s+(falls?|pins?|brooch(es)?|tassels?|belts?|covers?|bags?|clips?|organi[sz]ers?|holders?)\b|"
                   r"\b(falls?|pico)\s+(for\s+)?(sarees?|saris?)\b")
@@ -442,14 +442,14 @@ _G = {
     "saree": _R(r"\bsarees?\b|\bsaris?\b"),
     "material": _R(r"\bdress\s?materials?\b|\bsuit\s?(materials?|pieces?|fabric)\b|\bunstitched\b|\bsemi[- ]?stitched\b"),
     "kurta": _R(r"\b(kurtas?|kurtis?|anarkalis?|kameez|angrakhas?|kaftans?|afghani|chogas?|pherans?|phirans?)\b"),
-    "suit": _R(r"\b(salwar\s+)?suits?\b|\bpatiala\b"),
-    "top": _R(r"\b(tops?|shirts?|tunics?|blouses?|crop|peplums?|cuffs?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
+    "suit": _R(r"\bpant\s?suits?\b|\b(salwar\s+)?suits?\b|\bpatiala\b"),
+    "top": _R(r"\b(tops?|shirts?|sweaters?|sweatshirts?|pullovers?|hoodies?|tunics?|blouses?|crop|peplums?|cuffs?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
     "bottom": _R(r"\b(pants?|palazzos?|plazzos?|pallazos?|trousers?|sharara|gharara|salwar|churidars?|skirts?|dhoti|leggings?|"
-                 r"culottes?|shorts|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
+                 r"culottes?|shorts|skorts?|pyajamas?|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
     "dupatta": _R(r"\b(dupattas?|odhnis?|chunnis?)\b"),
     "stole": _R(r"\b(stoles?|shawls?|scarf|scarves|wraps?|mufflers?|baghs?|vehl|phulkari)\b"),
     "dress": _R(r"\b(dress(es)?|gowns?|jumpsuits?|playsuits?)\b(?!\s?materials?)|\b(maxi|midi)\b(?!\s+skirts?)"),
-    "jacket": _R(r"\b(jackets?|shrugs?|overlays?|capes?|coats?|waistcoats?|bandi|kimonos?|cardigans?|blazers?)\b"),
+    "jacket": _R(r"\b(jackets?|shrugs?|overlays?|cover[- ]?ups?|ponchos?|overcoats?|trench\s?coats?|capes?|coats?|waistcoats?|bandi|kimonos?|cardigans?|blazers?)\b"),
     "coord": _R(r"\bco[- ]?c?ords?\b|\bcoords?\b"),
     "piece3": _R(r"\b3\s?-?\s?(pc|pcs|piece)s?\b|\bthree[- ]piece\b"),
     "set": _R(r"\bsets?\b|\bcombos?\b|\b2\s?-?\s?(pc|pcs|piece)s?\b|\btwo[- ]piece\b|\bwith\b|&|\band\b|\+"),
@@ -476,8 +476,10 @@ def _what(text):
     garment = any(g[k] for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "piece3"))
     if not garment:
         if re.search(r"\b(rakhis?|christmas|santa|podi|pickles?|masalas?|spices?|chutneys?|honey|ghee|"
-                     r"tea|coffee|snacks?|sweets|namkeen|papad)\b", t, re.I):  # gifts and food, even with a potli or brooch
+                     r"tea|coffee|snacks?|sweets|namkeen|papad|ayurvedic|shampoos?|conditioners?|hair\s?oils?|body\s?oils?|scrubs?|serums?|hydra\s?treat|desks?|barware|flasks?|dining)\b", t, re.I):  # gifts and food, even with a potli or brooch
             return "Home & gifts"
+        if re.search(r"\bbugadi\b", t, re.I):  # "Clip On Bugadi" is ear jewellery, not a hair clip
+            return "Jewellery"
         if _ACC_FIRST.search(t):  # "Hair Clip with Scarf", bows, neck warmers, bag charms
             return "Accessories"
         if re.search(r"\bjewell?e?ry\s+(box(es)?|organi[sz]ers?|cases?|stands?)\b", t, re.I):
@@ -898,25 +900,59 @@ ATTR_RULES.update({
         ("Cluster", r"cluster"),
     ],
     "bangle_size": [(z, re.escape(z) + r"(?!\d)") for z in ("2.2", "2.4", "2.6", "2.8", "2.10", "2.12")],
-    "atype": [
-        ("Hair accessories", r"hair|scrunchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda"),
-        ("Belts", r"belts?\b|kamarbandh"),
-        ("Caps & hats", r"caps?\b|hats?\b|visors?"),
-        ("Socks & gloves", r"socks|gloves|mittens"),
+    "atype": [  # first match wins
+        ("Hair accessories", r"hair|scrunchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda|gajras?|juda|tic\s?tac"),
+        ("Belts", r"belts?\b|beltt|kamarbandh|hip\s?chains?|waist\s?chains?"),
+        ("Caps & hats", r"caps?\b|hats?\b|visors?|berets?|beanies?"),
+        ("Sunglasses", r"sunglass\w*|(?:aviator|polygonal|rectangular|oval|round|cat[- ]?eye)\s+(?:sun)?glasses"),
+        ("Spectacle chains & lanyards", r"(?:spec|spectacle|chashma|eyewear)\s?(?:chains?|lanyards?|dori|cords?)|lanyards?|chashma\s?dori"),
+        ("Spectacle cases & pouches", r"spectacle|specta\s?case|chashma|eyewear|spec\s?(?:case|pouch)"),
+        ("Bag charms", r"bag\s?charms?|charms?"),
+        ("Keychains", r"key\s?(chains?|rings?)|keychains?|keyrings?"),
+        ("Socks & stockings", r"socks|stockings?|panty\s?ho\w*|leg\s?warmers?"),
+        ("Gloves", r"gloves|mittens"),
         ("Neck warmers", r"neck\s?warmers?"),
-        ("Spectacle cases & chains", r"spectacle|chashma|eyewear|sunglass"),
-        ("Keychains & charms", r"key\s?(chains?|rings?)|keychains?|charms?"),
         ("Saree add-ons", r"sarees?\s+(falls?|pins?|brooch(es)?|belts?|covers?)|falls?\s+for\s+sarees?|tassels?|latkans?"),
         ("Brooches & pins", r"brooch(es)?|pins?\b"),
         ("Masks", r"masks?"),
         ("Umbrellas", r"umbrellas?"),
     ],
+    # second level, shown once the Type above is picked (gated in product_attrs)
+    "hair": [  # first match wins: "Rubber Band/Scrunchie" is a scrunchie
+        ("Scrunchies", r"scrunchies?"),
+        ("Rubber bands & ties", r"rubber\s?bands?|hair\s?ties?|elastics?|pony\s?tail\s?holders?"),
+        ("Claw clips", r"claws?|hair\s?clutch\w*"),
+        ("Hair clips", r"clips?|barrettes?|tic\s?tac|snap\s?clips?|alligator"),
+        ("Hairbands & headbands", r"hair\s?bands?|hairbands?|head\s?bands?|headbands?|alice\s?bands?|tiaras?|turban\s?bands?"),
+        ("Bows", r"bows?"),
+        ("Hair pins & bun sticks", r"pins?|brooch\w*|bun\s?sticks?|hair\s?sticks?|juda|hair\s?forks?|chopsticks?"),
+        ("Gajras & hair flowers", r"gajras?|veni|mogra|hair\s?flowers?|floral\s?buns?"),
+        ("Parandis", r"parand\w*"),
+        ("Hair jewellery & chains", r"jadai|choti|hair\s?chains?|hair\s?jewell?e?ry|jada\s?billa"),
+    ],
+    "belt": [
+        ("Hip & waist chains", r"hip\s?chains?|waist\s?chains?|chain\s?belts?|chains?|kamarbandh?"),
+        ("Jewelled & embellished", r"jewel\w*|kemp|stones?|cz\b|pearls?|beads?|beaded|embellish\w*|zardo[sz]i|mirror|kundan|antique|statement|emblem|brooch|sequin\w*|crystal\w*|rivets?|studded"),
+        ("Leather", r"leather|faux"),
+        ("Metal & buckle", r"buckle|metal|gold|silver|embossed|chique"),
+        ("Fabric & handwoven", r"silk|banarasi|handwoven|fabric|mashru|habutai|embroider\w*|cotton|obi|corset|tie[- ]?up|brocade|velvet|linen"),
+    ],
+    "hat": [
+        ("Berets", r"berets?"),
+        ("Shower caps", r"shower"),
+        ("Party hats & fascinators", r"fascinators?|feather\w*|embellish\w*|sequin\w*|party"),
+        ("Sun & straw hats", r"bucket|floppy|straw|seagrass|panama|sun\s?hats?|fedoras?|visors?|bell\s?hats?|tuft|boater|safari|pork\s?pie|marina|mirage|ruffle"),
+        ("Beanies & knit caps", r"beanies?|knit\w*|wool\w*|fur\b|merino|winter|acrylic"),
+        ("Caps", r"caps?"),
+    ],
 })
-ATTR_LABELS_EXTRA = {"jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type"}
-_OTHERS_GROUPS = ("jtype", "atype")  # nothing matched -> "Others"
+_SUB_OF = {"hair": "Hair accessories", "belt": "Belts", "hat": "Caps & hats"}  # sub-group -> the Type it belongs to
+ATTR_LABELS_EXTRA = {"jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
+                     "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
+_OTHERS_GROUPS = ("jtype", "atype", "hair", "belt", "hat")  # nothing matched -> "Others"
 
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
-_FIRST_ONLY = ("jtype", "earring", "atype")  # one value per product
+_FIRST_ONLY = ("jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
 
 # Which groups are shown / computed for which categories
 GROUPS_FOR = {
@@ -931,7 +967,7 @@ GROUPS_FOR = {
     "Skirts": ["work", "print", "fabric"],
     "Jackets & overlays": ["work", "print", "fabric", "sleeve", "occasion"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
-    "Accessories": ["atype"],
+    "Accessories": ["atype", "hair", "belt", "hat"],
 }
 
 # Words that read like attributes but name a collection/person; strip before matching
@@ -999,7 +1035,7 @@ def product_attrs(r):
             g, v = item.split(":", 1)
             from_desc.setdefault(g, []).append(v)
     out = []
-    jtype = None
+    jtype = atype = None
     for g in groups:
         if g == "bangle_size":
             if jtype != "Bangles":
@@ -1009,11 +1045,15 @@ def product_attrs(r):
             continue
         if g == "earring" and jtype != "Earrings":
             continue
+        if g in _SUB_OF and atype != _SUB_OF[g]:
+            continue
         vals = match_group(g, tagtext if g in _TAG_GROUPS else base)
         if g in _FIRST_ONLY:
             vals = vals[:1] or ["Others"]
         if g == "jtype":
             jtype = vals[0]
+        if g == "atype":
+            atype = vals[0]
         if not vals and g in _DESC_GROUPS:
             vals = from_desc.get(g, [])
         if g == "stitch" and not vals and r.get("category") in ("Kurta sets", "Kurtas", "Co-ord sets"):

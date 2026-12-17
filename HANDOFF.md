@@ -68,6 +68,11 @@ B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles 
    Bags = bags, potlis, clutches, wallets, pouches, slings, laptop sleeves. Accessories = hair, bows, neck warmers, belts, caps/hats, spectacle cases etc. Hidden: Kidswear, Menswear, Innerwear, Home & gifts (incl. rakhis,
    beauty, decor, promo freebies, test listings). core.js CATEGORY_ORDER (shared) still lacks the new names, so the
    filter lists them last: A + B to agree and update it to the order above.
+   17 Dec ACCESSORIES (C, scraper.py): Type (atype) split finer - Sunglasses, Spectacle cases & pouches, Spectacle chains &
+   lanyards, Keychains, Bag charms, Socks & stockings, Gloves. New second-level groups, only on products of that Type:
+   "hair" (Hair accessory: Scrunchies, Rubber bands & ties, Claw clips, Hair clips, Hairbands & headbands, Bows, Hair pins &
+   bun sticks, Gajras & hair flowers, Parandis, Hair jewellery & chains), "belt" (Belt style), "hat" (Hat style).
+   They reach the filter panel through groups_for / attr_labels in products.json; filters.js needs no change.
    Other -> placed by description first line ("cat:" in desc_attrs, from next scrape) then photo >= 90% (image check cache).
    Men by photo: data/image_gender.json.gz (man/woman/no person per photo); >= 85% man and title not "women" -> hidden.
    Image check: image_check.py + .github/workflows/image-check.yml (free CLIP, daily) ->
