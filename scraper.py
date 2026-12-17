@@ -1923,29 +1923,45 @@ def update_brand_info(f):
 
 
 def probe(urls):
-    """Which platform each site runs on (no scraping): python scraper.py --probe URL ..."""
+    """Which platform each site runs on (no scraping): python scraper.py --probe URL ...
+    Loads the homepage first (following redirects to the real address), then tries both
+    product feeds there and prints every attempt's result in full."""
     f = Fetcher()
+    signs = (("shopify", r"cdn\.shopify\.com|Shopify\.shop"), ("woocommerce", r"woocommerce|wp-content"),
+             ("magento", r"Magento|mage/cookies|static/version"), ("salesforce", r"demandware"),
+             ("nextjs", r"__NEXT_DATA__|/_next/"), ("bot-wall", r"cf-chl|challenge-platform|Just a moment|captcha"))
     for u in urls:
-        base = u.strip().strip("/").lstrip("/")
+        base = u.strip().strip("/")
         if not base.startswith("http"):
             base = "https://" + base
         base = re.match(r"https?://[^/]+", base).group(0)
-        res = "unknown"
+        origin, home = base, ""
+        try:
+            r = f.get(base + "/")
+            origin = re.match(r"https?://[^/]+", r.url).group(0)
+            found = [k for k, rx in signs if re.search(rx, r.text[:400000], re.I)]
+            home = f"home {r.status_code}, signs: {', '.join(found) or 'none'}"
+        except Exception as e:
+            home = f"home failed: {str(e)[:160]}"
+        out = []
+        verdict = "NO FEED"
         for kind, path, key in (("shopify", "/products.json?limit=3", "products"),
                                 ("woocommerce", "/wp-json/wc/store/v1/products?per_page=3", None)):
             try:
-                r = f.get(base + path)
+                r = f.get(origin + path)
                 d = r.json()
-                items = d.get(key) if key else d
+                items = d.get(key) if key and isinstance(d, dict) else d
                 if isinstance(items, list) and items:
                     p = items[0]
                     price = (p.get("variants") or [{}])[0].get("price") if kind == "shopify" else (p.get("prices") or {}).get("price")
-                    res = f"{kind.upper()} OK  e.g. {(p.get('title') or p.get('name') or '')[:50]!r} price={price}"
+                    out.append(f"{kind} OK e.g. {(p.get('title') or p.get('name') or '')[:40]!r} price={price}")
+                    verdict = f"{kind.upper()} OK"
                     break
-                res = f"{kind}: empty"
+                out.append(f"{kind}: empty")
             except Exception as e:
-                res = f"{kind}: {str(e)[:90]}"
-        print(f"PROBE {base} -> {res}")
+                out.append(f"{kind}: {str(e)[:160]}")
+        moved = f" (moved to {origin})" if origin != base else ""
+        print(f"PROBE {base}{moved} -> {verdict} | {home} | " + " | ".join(out))
 
 
 def main():
