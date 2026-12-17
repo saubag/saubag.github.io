@@ -15,16 +15,9 @@
   .opt input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; flex: none; }
   .opt .n { margin-left: auto; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
   .stock { padding: 14px 0; }
-  /* pills: sizes and colours */
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pills .opt { position: relative; flex: 0 0 auto; max-width: 100%; min-height: 40px; padding: 0 14px; gap: 8px;
-    justify-content: center; border: 1px solid var(--field); border-radius: 20px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-  .pills .opt span { overflow: hidden; text-overflow: ellipsis; }
-  .pills .opt .n { margin-left: 0; font-size: 12px; color: var(--soft); }
-  .pills .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-  .pills .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
-  .pills .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pills .opt:hover { border-color: var(--accent); }
+  /* size, colour, type and every other filter: tick-box list, same as Category (Garima, 17 Dec) */
+  .pills { display: flex; flex-direction: column; gap: 2px; }
+  .pills .opt span:not(.n):not(.dot) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bq { height: 40px; border: 1px solid var(--field); border-radius: 20px; padding: 0 14px; margin-bottom: 6px; font-size: 14px; background: var(--tint); }
   #bmore { align-self: flex-start; padding: 0; }
   .note { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--soft); }
