@@ -477,10 +477,14 @@ def main():
         for u, freq in urls:
             sm.append(f"  <url><loc>{e(BASE)}/{e(u)}</loc><lastmod>{lastmod}</lastmod><changefreq>{freq}</changefreq></url>")
         sm.append("</urlset>")
-        with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(sm) + "\n")
+        # Same list under two XML names (Google has been stuck on sitemap.xml since 23 Nov) plus a plain-text copy
+        for name in ("sitemap.xml", "sitemap-pages.xml"):
+            with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
+                fh.write("\n".join(sm) + "\n")
+        with open(os.path.join(OUT, "sitemap.txt"), "w", encoding="utf-8") as fh:
+            fh.write("".join(f"{BASE}/{u}\n" for u, _ in urls))
         with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as fh:
-            fh.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+            fh.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap-pages.xml\nSitemap: {BASE}/sitemap.txt\nSitemap: {BASE}/sitemap.xml\n")
     if DOMAIN:
         with open(os.path.join(OUT, "CNAME"), "w") as fh:
             fh.write(DOMAIN + "\n")
