@@ -1,7 +1,7 @@
 {
   "_help": "Go-live settings (workstream C). Empty value = that feature stays off. After editing, commit; the site rebuilds in ~2 min.",
-  "_domain_help": "Set to saubag.in only AFTER the DNS records are in place (see GOLIVE.md). Empty = site stays on github.io.",
-  "domain": "",
+  "_domain_help": "Custom domain used for canonical links, sitemaps and robots.txt. Merge/keep this only once saubag.in resolves to GitHub Pages and the custom domain is set in the repo's Pages settings. Empty = site stays on github.io.",
+  "domain": "saubag.in",
   "github_pages_url": "https://saubag.github.io",
   "_contact_help": "Shown on the Privacy and Takedown pages. Those two pages are not published until this is filled in.",
   "contact_email": "saubagin@gmail.com",
@@ -11,9 +11,9 @@
     "url_template": "",
     "per_brand": {}
   },
-  "_analytics_help": "provider: cloudflare (id = beacon token), ga4 (id = G-XXXX), goatcounter (id = your code). Empty = no analytics.",
+  "_analytics_help": "provider: cloudflare (id = beacon token), ga4 (id = G-XXXX measurement ID), goatcounter (id = your code). Analytics stays off until id is filled in. GA4 counts outbound clicks to brand sites automatically (Enhanced measurement).",
   "analytics": {
-    "provider": "",
+    "provider": "ga4",
     "id": ""
   }
 }
