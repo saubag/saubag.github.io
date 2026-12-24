@@ -248,6 +248,16 @@ SOURCES = [
     {"source": "Balaram Saha", "type": "shopify", "base": "https://balaramsaha.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
     {"source": "Anvi Couture", "type": "shopify", "base": "https://anvicouture.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
     {"source": "Yuvani Vesture", "type": "shopify", "base": "https://www.yuvanivesture.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
+    {"source": "Tahiliya", "type": "shopify", "base": "https://tahiliya.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Noorkari", "type": "shopify", "base": "https://noorchikankari.in"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Paramount Chikan", "type": "shopify", "base": "https://paramountchikan.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Label Aishwaryrika", "type": "shopify", "base": "https://shoplabelaishwaryrika.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Label Jiyani", "type": "shopify", "base": "https://labeljiyani.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Meiraas", "type": "woocommerce", "base": "https://meiraas.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Kashmiri Pheran", "type": "shopify", "base": "https://www.kashmiripheran.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Luxuries of Kashmir", "type": "shopify", "base": "https://www.luxuriesofkashmir.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Wazir C", "type": "shopify", "base": "https://wazirc.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
+    {"source": "Weavers Villa", "type": "shopify", "base": "https://www.weaversvilla.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
