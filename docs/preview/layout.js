@@ -1,3 +1,5 @@
+/* rounded style counts (Garima, 25 Dec): 69,553 -> 69K+, 2,472 -> 2.4K+, 456 -> 450+, under 100 exact */
+const rn = n => n >= 10000 ? Math.floor(n / 1000) + "K+" : n >= 1000 ? (Math.floor(n / 100) / 10) + "K+" : n >= 100 ? Math.floor(n / 10) * 10 + "+" : String(n);
 /* Product cards, brand cards, home page and brands page. Owned by the design workstream (A). */
 const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const ICON_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
@@ -91,7 +93,7 @@ function brandCard(b) {
       ${facts ? `<span class="bmeta">${esc(facts)}</span>` : ""}
       <h3><a href="#/brand/${esc(b.slug)}">${esc(b.n)}</a></h3>
       <p class="bstory">${esc(b.story || autoLine(b))}</p>
-      <div class="bfoot"><a class="btnp" href="#/brand/${esc(b.slug)}">Shop ${nf(b.in_stock)} styles</a>
+      <div class="bfoot"><a class="btnp" href="#/brand/${esc(b.slug)}">Shop ${rn(b.in_stock)} styles</a>
         ${b.site ? `<a class="ext" href="${esc(safeUrl(b.site))}" target="_blank" rel="noopener">Visit site ↗</a>` : ""}</div>
     </div></article>`;
 }
@@ -100,7 +102,7 @@ function renderHome() {
   const used = new Set();
   const inStock = ALL.filter(p => p.inStock);
   const nb = new Set(inStock.map(p => p.source)).size;
-  $("hstats").innerHTML = `<div><b>${nf(inStock.length)}</b><span>styles in stock</span></div><div><b>${nb}</b><span>brands</span></div><div><b>6 hrs</b><span>prices refreshed</span></div>`;
+  $("hstats").innerHTML = `<div><b>${rn(inStock.length)}</b><span>styles in stock</span></div><div><b>${nb}</b><span>brands</span></div><div><b>6 hrs</b><span>prices refreshed</span></div>`;
 
   const cc = {}; for (const p of inStock) cc[p.category] = (cc[p.category] || 0) + 1;
   renderSlides(cc, used);
@@ -108,18 +110,18 @@ function renderHome() {
   const realDeal = p => p.disc > 0 && p.disc <= 80 && p.price >= 499;
   const mx = {}; for (const p of inStock) if (realDeal(p) && p.disc > (mx[p.category] || 0)) mx[p.category] = p.disc;
   $("hcats").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c, used);
-    return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b><span>${mx[c] ? `Up to ${mx[c]}% off · ` : ""}${nf(cc[c])} styles</span></span></a>`; }).join("");
+    return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b><span>${rn(cc[c])} styles</span></span></a>`; }).join("");
   renderThumbs(cc, used);
   $("hcrafts").innerHTML = FEATURED_CRAFTS.map(([g, v]) => {
     const n = inStock.reduce((k, p) => k + (p.A[g] && p.A[g].includes(v) ? 1 : 0), 0);
     if (n < 20) return "";
     const p = pickImg(q => q.A[g] && q.A[g].includes(v) && (q.category === "Kurta sets" || q.category === "Kurtas" || q.category === "Sarees"), used);
-    return `<a class="tile" href="${shopLink({ a: g + ":" + v })}"><div class="ti">${p ? imgTag(p.image, "") : ""}</div><b>${esc(v.replace(" & ", " / "))}</b><span>${nf(n)} styles</span></a>`;
+    return `<a class="tile" href="${shopLink({ a: g + ":" + v })}"><div class="ti">${p ? imgTag(p.image, "") : ""}</div><b>${esc(v.replace(" & ", " / "))}</b><span>${rn(n)} styles</span></a>`;
   }).join("");
   const feat = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 30);
   $("hbrands").innerHTML = feat.map(b => `<a class="ltile" href="#/brand/${esc(b.slug)}" title="${esc(b.n)}">${b.logo
     ? `<img src="${esc(safeUrl(b.logo.startsWith("//") ? "https:" + b.logo : b.logo))}" alt="${esc(b.n)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">`
-    : `<span>${esc(b.n)}</span>`}<small>${nf(b.in_stock)} styles</small></a>`).join("");
+    : `<span>${esc(b.n)}</span>`}<small>${rn(b.in_stock)} styles</small></a>`).join("");
   $("hbrandsub").textContent = BRANDS.length ? `${BRANDS.length} independent labels, from Jaipur block printers to Lucknow chikankari houses.` : "";
 }
 
@@ -143,7 +145,7 @@ function renderBrandHead(b) {
   const h = $("bhead");
   if (!b) { h.hidden = true; h.innerHTML = ""; return; }
   const facts = [["Founded", b.founded], ["Based in", b.based], ["Founders", b.founders],
-    ["Styles", `${nf(b.in_stock)} in stock (${nf(b.styles)} listed)`],
+    ["Styles", `${rn(b.in_stock)} in stock (${rn(b.styles)} listed)`],
     ["Price range", b.price_min ? `${rs(b.price_min)} – ${rs(b.price_max)}` : ""],
     ["Sells", b.cats.filter(c => c !== "Other").join(", ")], ["Known for", b.crafts.join(", ")]].filter(([, v]) => v);
   let src = "";
@@ -212,7 +214,7 @@ function renderSlides(cc, used) {
   if (!slides.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="track">${slides.map((s, i) => `<a class="slide" href="${shopLink({ cat: s.c })}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.c)}"${i ? ' aria-hidden="true" tabindex="-1"' : ""}>
       <span class="pics">${s.ps.map(p => `<span class="pic">${imgTag(p.image, "")}<small>${esc(p.source)}</small></span>`).join("")}</span>
-      <span class="cap"><b>${esc(s.c)}</b><span>${nf(s.n)} styles · Shop now →</span></span></a>`).join("")}</div>
+      <span class="cap"><b>${esc(s.c)}</b><span>${rn(s.n)} styles · Shop now →</span></span></a>`).join("")}</div>
     <button class="snav prev" type="button" aria-label="Previous slide">‹</button><button class="snav next" type="button" aria-label="Next slide">›</button>
     <div class="dots">${slides.map((s, i) => `<button type="button" aria-label="Show ${esc(s.c)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>`;
   let cur = 0;
@@ -248,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = CRAFTS.filter(c => !c.bucket && !c.virtual && c.blurb && c.in_stock >= CRAFT_MIN).sort((a, b) => b.in_stock - a.in_stock);
     $("hcrafts").innerHTML = list.map(c => { const p = pickImg(q => q.A.craft && q.A.craft.includes(c.name), used);
       return `<a class="ccard" href="${craftLink(c)}"><span class="cimg">${p ? imgTag(p.image, "") : ""}</span><span class="cbody">
-        ${c.region ? `<small>${esc(c.region)}</small>` : ""}<b>${esc(c.name)}</b><span class="blurb">${esc(first(c.blurb))}</span><em>${nf(c.in_stock)} styles →</em></span></a>`; }).join("");
+        ${c.region ? `<small>${esc(c.region)}</small>` : ""}<b>${esc(c.name)}</b><span class="blurb">${esc(first(c.blurb))}</span><em>${rn(c.in_stock)} styles →</em></span></a>`; }).join("");
   };
 });
 
