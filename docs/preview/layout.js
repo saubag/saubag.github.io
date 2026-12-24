@@ -109,7 +109,7 @@ function renderHome() {
   const mx = {}; for (const p of inStock) if (realDeal(p) && p.disc > (mx[p.category] || 0)) mx[p.category] = p.disc;
   $("hcats").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c, used);
     return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b><span>${mx[c] ? `Up to ${mx[c]}% off · ` : ""}${nf(cc[c])} styles</span></span></a>`; }).join("");
-  $("catnav").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => `<a href="${shopLink({ cat: c })}">${esc(catLabel(c))}</a>`).join("") + `<a href="#/brands">All brands</a>`;
+  renderThumbs(cc, used);
   $("hcrafts").innerHTML = FEATURED_CRAFTS.map(([g, v]) => {
     const n = inStock.reduce((k, p) => k + (p.A[g] && p.A[g].includes(v) ? 1 : 0), 0);
     if (n < 20) return "";
@@ -251,3 +251,21 @@ document.addEventListener("DOMContentLoaded", () => {
         ${c.region ? `<small>${esc(c.region)}</small>` : ""}<b>${esc(c.name)}</b><span class="blurb">${esc(first(c.blurb))}</span><em>${nf(c.in_stock)} styles →</em></span></a>`; }).join("");
   };
 });
+
+/* ---------------- header: Categories / Brands tabs with a thumbnail row (Myntra-style) ---------------- */
+function renderThumbs(cc, used) {
+  const nav = $("catnav"); if (!nav) return;
+  const any = pickImg(q => !!q.image, used);
+  const cats = `<a class="th" href="#/shop"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All styles</a>` +
+    HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c, used);
+      return `<a class="th" href="${shopLink({ cat: c })}"><span class="ti">${p ? imgTag(p.image, "") : ""}</span>${esc(catLabel(c))}</a>`; }).join("");
+  const brands = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 40).map(b =>
+      `<a class="th" href="#/brand/${esc(b.slug)}"><span class="ti logo-ti">${logoTag(b)}</span>${esc(b.n)}</a>`).join("") +
+    `<a class="th" href="#/brands"><span class="ti more-ti">All</span>All brands</a>`;
+  nav.innerHTML = `<div class="thumbs" data-panel="cats">${cats}</div><div class="thumbs" data-panel="brands" hidden>${brands}</div>`;
+  const tabs = document.querySelectorAll("nav.top .tab");
+  tabs.forEach(t => t.onclick = () => {
+    tabs.forEach(x => x.setAttribute("aria-pressed", x === t));
+    nav.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
+  });
+}
