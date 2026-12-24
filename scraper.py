@@ -215,6 +215,7 @@ SOURCES = [
     {"source": "Rawayi", "type": "shopify", "base": "https://rawayi.com"},
     {"source": "BANANA labs", "type": "shopify", "base": "https://bananalabs.in"},
     {"source": "Cippele", "type": "shopify", "base": "https://www.cippele.com"},
+    {"source": "The Banarasi Style", "type": "woocommerce", "base": "https://thebanarasistyle.in"},  # added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
