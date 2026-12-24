@@ -495,10 +495,13 @@ _G = {
     "coord": _R(r"\bco[- ]?c?ords?\b|\bcoords?\b"),
     "piece3": _R(r"\b3\s?-?\s?(pc|pcs|piece)s?\b|\bthree[- ]piece\b"),
     "set": _R(r"\bsets?\b|\bcombos?\b|\b2\s?-?\s?(pc|pcs|piece)s?\b|\btwo[- ]piece\b|\bwith\b|&|\band\b|\+"),
-    "night": _R(r"\bnight\s?wear\b|\bnight\s?suits?\b|\bnighty\b|\bnightdress\b|\bpyjamas?\b|\bpajamas?\b|\blounge\s?wear\b|"
+    "night": _R(r"\bnight\s?wear\b|\bnight\s?suits?\b|\bnight(y|ie|ies)\b|\bnight\s?dress(es)?\b|\blounge\s?(sets?|pants?|dress(es)?|co-?ords?)\b|\b(pyjama|pajama)\s?suits?\b|\bpyjamas?\b|\bpajamas?\b|\blounge\s?wear\b|"
                 r"\bsleep\s?wear\b|\bnight\s?gowns?\b"),
 }
 _MULTIPACK = _R(r"\b(set|pack|combo)\s+of\s+\d+\b|\b\d+\s*(pcs?|pieces?)\s+set\b|\bcombo\b")
+
+
+_PYJAMA_ONLY = re.compile(r"((pyjamas?|pajamas?)\s?)+")
 
 
 def _what(text):
@@ -513,8 +516,10 @@ def _what(text):
     if _NONSALE.search(t):
         return "Home & gifts"
     g = {k: bool(rx.search(t)) for k, rx in _G.items()}
-    if g["night"]:
-        return "Nightwear & loungewear"
+    if g["night"] and not (_PYJAMA_ONLY.fullmatch(" ".join(m.group(0).lower() for m in _G["night"].finditer(t)))
+                           and (g["kurta"] or g["dupatta"] or g["piece3"]
+                                or (g["suit"] and not re.search(r"\b(pyjama|pajama)\s?suits?\b", t, re.I)))):
+        return "Nightwear & loungewear"  # "Kurta Set with Pyjamas and Dupatta" is a kurta set, not nightwear
     garment = any(g[k] for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "piece3"))
     if not garment:
         if re.search(r"\b(rakhis?|christmas|santa|podi|pickles?|masalas?|spices?|chutneys?|honey|ghee|"
@@ -559,7 +564,7 @@ def _what(text):
     if g["material"]:
         return "Kurta sets"
     if g["kurta"]:
-        if g["bottom"] or g["dupatta"] or g["suit"] or g["piece3"] or g["coord"] or re.search(r"\bsets?\b", t, re.I):
+        if g["bottom"] or g["dupatta"] or g["suit"] or g["piece3"] or g["coord"] or re.search(r"\bsets?\b|\b(pyjama|pajama)s?\b", t, re.I):
             return "Kurta sets"
         return "Kurtas"
     if g["suit"] and not g["jacket"]:
@@ -623,7 +628,7 @@ def classify(title, product_type="", tags="", hint=None):
             return w
         return hint
     # what the title says it is; then the brand's product type; tags last
-    for text in (title, product_type, tags):
+    for text in (title, product_type, " ".join(re.findall(r"(?i)filterclass_([^|]+)", tags or "")) or tags):
         cat = _what(text)
         if cat:
             return cat
@@ -989,13 +994,22 @@ ATTR_RULES.update({
     ],
 })
 _SUB_OF = {"hair": "Hair accessories", "belt": "Belts", "hat": "Caps & hats"}  # sub-group -> the Type it belongs to
-ATTR_LABELS_EXTRA = {"jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
+ATTR_RULES["ntype"] = [  # Nightwear & loungewear: one type per product, first match wins (25 Dec)
+    ("Night suits & pyjama sets", r"night\s?suits?|(pyjama|pajama)\s?(sets?|suits?)|sleep\s?sets?|night\s?sets?|shirt\s?(and|&|with)\s?(pyjama|pajama|shorts)"),
+    ("Lounge co-ords", r"lounge\s?(sets?|co-?ords?)|co-?ords?|\bsets?\b"),
+    ("Nighties & night dresses", r"night(y|ie|ies)\b|night\s?dress(es)?|night\s?gowns?|sleep\s?dress|slip\s?dress"),
+    ("Kaftans", r"kaftans?|caftans?"),
+    ("Pyjamas & lounge pants", r"pyjamas?|pajamas?|lounge\s?pants?|joggers?|shorts|track\s?pants?|bottoms?"),
+    ("Robes", r"robes?|kimono"),
+    ("Lounge tops & tees", r"tees?\b|t-?shirts?|tops?\b|shirts?\b|camisoles?"),
+]
+ATTR_LABELS_EXTRA = {"ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
                      "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
 _OTHERS_GROUPS = ("jtype", "atype", "hair", "belt", "hat")  # nothing matched -> "Others"
 
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
 _RULE_VALUES = {g: {v for v, _ in rules} for g, rules in ATTR_RULES.items()}
-_FIRST_ONLY = ("jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
+_FIRST_ONLY = ("ntype", "jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
 
 # Which groups are shown / computed for which categories
 GROUPS_FOR = {
@@ -1011,7 +1025,7 @@ GROUPS_FOR = {
     "Jackets & overlays": ["work", "print", "fabric", "sleeve", "occasion"],
     "Dupattas": ["fabric", "work", "print"],
     "Fabrics": ["fabric", "print"],
-    "Nightwear & loungewear": ["fabric", "print"],
+    "Nightwear & loungewear": ["ntype", "fabric", "print"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
     "Accessories": ["atype", "hair", "belt", "hat"],
 }
