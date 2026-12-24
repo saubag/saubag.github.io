@@ -141,3 +141,14 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
 - One category "Fabrics & unstitched suits". Type filter (`utype`) keeps Unstitched suits / Fabrics apart. Old ?cat=Fabrics links still work (core.js).
 - "Tie & Dye", "Side Tie", "Safa Skirt Set", "... with Belt" are clothes: necktie/turban words only count when no garment is named (`_no_name_words`, `accessory_is_clothing`).
 - Accessories tile photo: always a hair accessory or belt (`tileOk` in layout.js).
+
+## App (E, 25 Dec)
+E. App (Android + iPhone) - one codebase: the app IS this website, so a normal deploy updates both.
+   Files: docs/manifest.webmanifest, docs/sw.js, docs/js/app.js, docs/icons/, "App layer" block in css/golive.css,
+   app_head()/asset_links() in golive.py (adds the tags to every page), android_app in site_config.json.
+   sw.js is network first: saved copies are used only offline. A new css/js file on the home page must be added to SHELL in sw.js.
+   Option 1 (built 24 Dec): installable web app; Play Store = thin wrapper (Trusted Web Activity) that opens saubag.in.
+   Option 2 (planned): Capacitor shell (Android + iPhone) with docs/ bundled inside and data read from saubag.in.
+   Not server.url: Capacitor says it is not for production.
+   Before any store launch: products.json (503,526 styles, 140 MB, 32 MB zipped) loads in full on every phone;
+   measured 24 Dec on a simulated mid-range phone (4x slower CPU, 20 Mbps): 1.2 s to first 1,500 styles, 30 s and 767 MB memory for all.

@@ -5,6 +5,7 @@ Copies docs/ to _site/ and adds, using only real data from docs/products.json an
   - canonical / Open Graph / JSON-LD tags and optional analytics in index.html
   - info pages: about, disclosure (always); privacy, takedown (only once contact_email is set)
   - crawlable landing pages: /c/<category>/, /c/<category>/<craft>/, /brand/<brand>/
+  - app layer: icons/manifest/app.js on every page, .well-known/assetlinks.json (once android_app is filled in)
   - sitemap.xml, robots.txt, CNAME (only once a domain is set), 404.html
 
 Settings: site_config.json. Nothing under docs/ is changed.
@@ -44,6 +45,29 @@ AFF = CFG.get("affiliate") or {}
 AFF_ON = bool(AFF.get("url_template") or AFF.get("per_brand"))
 ANALYTICS = CFG.get("analytics") or {}
 SITE_NAME = "saubag"
+ANDROID = CFG.get("android_app") or {}
+
+
+def app_head(root):
+    """Makes the page installable as an app (same tags on every page)."""
+    return (f'<link rel="manifest" href="{root}manifest.webmanifest">\n'
+            f'<link rel="icon" type="image/png" sizes="192x192" href="{root}icons/icon-192.png">\n'
+            f'<link rel="apple-touch-icon" href="{root}icons/apple-touch-icon.png">\n'
+            f'<meta name="apple-mobile-web-app-title" content="{SITE_NAME}">\n'
+            f'<meta name="theme-color" content="#FFFBFA">\n'
+            f'<script defer src="{root}js/app.js"></script>')
+
+
+def asset_links():
+    """Proof for Android that the Play Store app and this site are the same owner (hides the browser bar)."""
+    pkg, prints = (ANDROID.get("package") or "").strip(), ANDROID.get("sha256_fingerprints") or []
+    if not (pkg and prints):
+        return None
+    for f in prints:
+        if not re.fullmatch(r"([0-9A-F]{2}:){31}[0-9A-F]{2}", f):
+            sys.exit(f"android_app fingerprint {f!r} is not a SHA-256 fingerprint (AA:BB:...)")
+    return [{"relation": ["delegate_permission/common.handle_all_urls"],
+             "target": {"namespace": "android_app", "package_name": pkg, "sha256_cert_fingerprints": prints}}]
 
 
 def out_link(url, source):
@@ -137,6 +161,7 @@ def shell(path, title, desc, body, root, extra_head="", noindex=False):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{root}css/site.css">
 <link rel="stylesheet" href="{root}css/golive.css">
+{app_head(root)}
 {extra_head}
 {analytics_tag()}
 </head>
@@ -331,6 +356,7 @@ def main():
             '<meta property="og:type" content="website">',
             f'<meta property="og:url" content="{e(BASE)}/">' if BASE else "",
             '<link rel="stylesheet" href="css/golive.css">',
+            app_head(""),
             '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
                                                                 "name": SITE_NAME, "url": BASE + "/"}) + "</script>",
             analytics_tag()]
@@ -485,6 +511,11 @@ def main():
             fh.write("".join(f"{BASE}/{u}\n" for u, _ in urls))
         with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as fh:
             fh.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap-pages.xml\nSitemap: {BASE}/sitemap.txt\nSitemap: {BASE}/sitemap.xml\n")
+    links = asset_links()
+    if links:
+        os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)
+        with open(os.path.join(OUT, ".well-known", "assetlinks.json"), "w", encoding="utf-8") as fh:
+            json.dump(links, fh, indent=2)
     if DOMAIN:
         with open(os.path.join(OUT, "CNAME"), "w") as fh:
             fh.write(DOMAIN + "\n")

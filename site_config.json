@@ -15,5 +15,10 @@
   "analytics": {
     "provider": "ga4",
     "id": ""
+  },
+  "_android_help": "Play Store app. sha256_fingerprints come from Play Console > App signing (add the upload key's too). Until filled in, the Android app shows a browser bar on top.",
+  "android_app": {
+    "package": "in.saubag.app",
+    "sha256_fingerprints": []
   }
 }

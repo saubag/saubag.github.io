@@ -40,3 +40,9 @@
 .golive-browse { margin-top: 14px; font-size: 14px; line-height: 1.9; color: var(--muted); }
 .golive-browse a { color: var(--muted); }
 .golive-browse a:hover { color: var(--accent); }
+
+/* App layer (workstream E) */
+.getapp { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.getapp[hidden] { display: none; }
+.getapp button { min-height: 44px; padding: 0 20px; border: 1px solid var(--accent); border-radius: 22px; background: var(--card); color: var(--accent); font-weight: 700; cursor: pointer; }
+#offline { padding: 8px 16px; background: var(--ink); color: #fff; font-size: 13px; text-align: center; }
