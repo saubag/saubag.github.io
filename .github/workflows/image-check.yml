@@ -10,7 +10,7 @@ on:
     branches: [main]
     paths: [image_check.py, .github/workflows/image-check.yml]
   schedule:
-    - cron: "41 3 * * *"   # daily, after the 00:17 UTC scrape
+    - cron: "41 3,9,15,21 * * *"   # 4x a day while the photo fingerprints are first collected (25 Dec); back to daily after
 
 permissions:
   contents: write
@@ -36,12 +36,24 @@ jobs:
           pip install open_clip_torch pillow requests beautifulsoup4
       - name: Build product data
         run: python scraper.py --renormalise
+      - name: Restore photo fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: data/emb
+          key: photo-emb-${{ github.run_id }}
+          restore-keys: photo-emb-
       - name: Check images
         timeout-minutes: 270   # leaves time to save; the caches are written every 5,000 photos
         continue-on-error: true
         env:
           MAX_NEW: ${{ inputs.max_new || '120000' }}
         run: python image_check.py
+      - name: Keep photo fingerprints
+        if: always() && hashFiles('data/emb/keys.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/emb
+          key: photo-emb-${{ github.run_id }}
       - name: Save results to the repo
         if: always()
         run: |

@@ -34,6 +34,10 @@ AGE = {
     "inner": ["a woman wearing a bra", "a lingerie set", "a woman in underwear", "a bra and panty product photo"],
     "none": ["clothing laid flat with no person", "a garment on a hanger", "folded fabric", "a product photo with no model"],
 }
+# Photo fingerprints (CLIP image embeddings, 512 x float16) for training our own classifier (25 Dec).
+# Too big for the repo (~300 MB), so they live in the GitHub Actions cache (see image-check.yml).
+EMB_DIR = "data/emb"
+EMB_CATS = GENDER_CATS | {"Fabrics"}
 SAVE_EVERY = 5000   # write the caches every N images so a timed-out run keeps its work
 CHEAPEST, SAMPLE = 200, 200
 CACHE = "data/image_checks.json.gz"
@@ -139,14 +143,31 @@ def main():
         acache = json.load(gzip.open(AGE_CACHE, "rt"))
     except (OSError, ValueError):
         acache = {}
+    import numpy as np
+    try:
+        emb_keys = json.load(open(f"{EMB_DIR}/keys.json"))
+        emb_parts = [np.load(f"{EMB_DIR}/emb.npy")]
+        assert emb_parts[0].shape[0] == len(emb_keys)
+    except (OSError, ValueError, AssertionError):
+        emb_keys, emb_parts = [], []
+    emb_have = set(emb_keys)
+    new_keys, new_vecs = [], []
     gpick = [r for r in rows if cats[r[1]] in GENDER_CATS]
+    epick = [r for r in rows if cats[r[1]] in EMB_CATS]
     todo = list(dict.fromkeys([r[9] for r in pick if r[9] not in cache or r[9] not in gcache]
-                              + [r[9] for r in gpick if r[9] not in gcache or r[9] not in acache]))[:MAX_NEW]
+                              + [r[9] for r in gpick if r[9] not in gcache or r[9] not in acache]
+                              + [r[9] for r in epick if r[9] not in emb_have]))[:MAX_NEW]
 
     def save():
         for path, obj in ((CACHE, cache), (GENDER_CACHE, gcache), (AGE_CACHE, acache)):
             with gzip.open(path, "wt") as fh:
                 json.dump(obj, fh, separators=(",", ":"))
+        if new_keys:
+            os.makedirs(EMB_DIR, exist_ok=True)
+            allv = np.concatenate(emb_parts + [np.stack(new_vecs)]) if emb_parts else np.stack(new_vecs)
+            np.save(f"{EMB_DIR}/emb.npy", allv)
+            with open(f"{EMB_DIR}/keys.json", "w") as fh:
+                json.dump(emb_keys + new_keys, fh)
     print(f"products picked {len(pick):,}; new images to check {len(todo):,} (cache {len(cache):,})", flush=True)
 
     if todo:
@@ -193,6 +214,9 @@ def main():
                     p = (100 * f @ T.T).softmax(-1)
                     pg = (100 * f @ G.T).softmax(-1)
                     pa = (100 * f @ A.T).softmax(-1)
+                for (u, _), v in zip(batch, f):
+                    if u not in emb_have:
+                        emb_have.add(u); new_keys.append(u); new_vecs.append(v.numpy().astype("float16"))
                 for (u, _), gr, ar in zip(batch, pg, pa):
                     gcache[u] = [round(float(x), 3) for x in gr]
                     acache[u] = [round(float(x), 3) for x in ar]
