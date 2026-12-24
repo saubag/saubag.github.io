@@ -262,6 +262,8 @@ SOURCES = [
     {"source": "RASA Jaipur", "type": "shopify", "base": "https://rasajaipur.com"},  # block print, added 25 Dec, feed checked
     {"source": "Khamir", "type": "shopify", "base": "https://shop.khamir.org"},  # Kutch crafts, added 25 Dec, feed checked
     {"source": "RajiRamniq", "type": "shopify", "base": "https://rajiramniq.com"},  # zardozi/hand embroidery, added 25 Dec, feed checked
+    {"source": "Madhubani Paints", "type": "shopify", "base": "https://www.madhubanipaints.com"},  # hand-painted Madhubani, added 25 Dec, feed checked
+    {"source": "Charkhatales", "type": "shopify", "base": "https://charkhatales.com"},  # khadi, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
