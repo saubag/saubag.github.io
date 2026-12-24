@@ -86,3 +86,10 @@ C. Going live – custom domain saubag.in (Hostinger suggested; needs 4 A record
    About/privacy/disclosure/takedown pages, SEO pages + sitemap, analytics.
    Failing brands: Koskii, Nishorama, Aarke, Ensemble, Aramya, Soch, Garden Vareli, Global Desi (blocked/not Shopify);
    Shobitam, Kalki (non-INR prices); Cilory (unsupported).
+D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user accounts, saved phone numbers (with consent),
+   wishlist synced across devices, notifications (price drop / back in stock; WhatsApp, SMS, email, app push).
+   saubag has no server today (static GitHub Pages), so D owns the new server + database and its paid hosting,
+   the OTP/SMS provider, and the privacy-policy update for stored phone numbers.
+   D owns new files only (a backend folder + `docs/js/account.js`); it asks A for the login screen, account page and
+   heart button on cards, B for a Wishlist filter, the app chat for in-app login/push, and C for price/stock change data.
+   The same accounts must later serve the app and a possible marketplace checkout.
