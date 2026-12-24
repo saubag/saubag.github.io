@@ -243,6 +243,11 @@ SOURCES = [
     {"source": "Kanakavalli", "type": "shopify", "base": "https://kanakavalli.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
     {"source": "RmKV", "type": "shopify", "base": "https://rmkv.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
     {"source": "Kumaran Silks", "type": "shopify", "base": "https://kumaransilks.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Rewa Handloom", "type": "shopify", "base": "https://rewahandloom.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
+    {"source": "Rehwa Society", "type": "shopify", "base": "https://rehwasociety.org"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
+    {"source": "Balaram Saha", "type": "shopify", "base": "https://balaramsaha.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
+    {"source": "Anvi Couture", "type": "shopify", "base": "https://anvicouture.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
+    {"source": "Yuvani Vesture", "type": "shopify", "base": "https://www.yuvanivesture.com"},  # Chanderi/Maheshwari/Jamdani, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
