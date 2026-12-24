@@ -260,6 +260,8 @@ SOURCES = [
     {"source": "Weavers Villa", "type": "shopify", "base": "https://www.weaversvilla.com"},  # Chikankari/Phulkari/Kashmiri, added 25 Dec, feed checked
     {"source": "The Jaipur Studio", "type": "shopify", "base": "https://thejaipurstudio.com"},  # block print, added 25 Dec, feed checked
     {"source": "RASA Jaipur", "type": "shopify", "base": "https://rasajaipur.com"},  # block print, added 25 Dec, feed checked
+    {"source": "Khamir", "type": "shopify", "base": "https://shop.khamir.org"},  # Kutch crafts, added 25 Dec, feed checked
+    {"source": "RajiRamniq", "type": "shopify", "base": "https://rajiramniq.com"},  # zardozi/hand embroidery, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
