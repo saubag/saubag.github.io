@@ -222,6 +222,17 @@ SOURCES = [
     {"source": "Kankatala", "type": "shopify", "base": "https://kankatala.com"},  # Banarasi, added 25 Dec, feed checked
     {"source": "UT Sarees", "type": "shopify", "base": "https://utsarees.in"},  # Banarasi, added 25 Dec, feed checked
     {"source": "The Usee Shop", "type": "shopify", "base": "https://theuseeshop.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Shanti Banaras", "type": "shopify", "base": "https://shantibanaras.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "House of Raisons", "type": "shopify", "base": "https://raisons.co.in"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Sumangal Banaras", "type": "shopify", "base": "https://sumangalbanaras.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Vandana Sarees", "type": "shopify", "base": "https://vandanasarees.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Mohsin Textiles", "type": "shopify", "base": "https://mohsintextiles.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Silk Kothi", "type": "shopify", "base": "https://www.silkkothi.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Weaver Street", "type": "shopify", "base": "https://weaverstreet.in"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Khinkhwab", "type": "shopify", "base": "https://khinkhwab.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Shades of Benares", "type": "shopify", "base": "https://shadesofbenares.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Banarasi.com", "type": "woocommerce", "base": "https://www.banarasi.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Banaras Silks", "type": "shopify", "base": "https://banarassilks.com"},  # Banarasi, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
