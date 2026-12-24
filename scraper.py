@@ -216,6 +216,12 @@ SOURCES = [
     {"source": "BANANA labs", "type": "shopify", "base": "https://bananalabs.in"},
     {"source": "Cippele", "type": "shopify", "base": "https://www.cippele.com"},
     {"source": "The Banarasi Style", "type": "woocommerce", "base": "https://thebanarasistyle.in"},  # added 25 Dec, feed checked
+    {"source": "Sacred Weaves", "type": "shopify", "base": "https://www.sacredweaves.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Aura Benaras", "type": "shopify", "base": "https://aurabenaras.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "HolyWeaves", "type": "shopify", "base": "https://www.holyweaves.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "Kankatala", "type": "shopify", "base": "https://kankatala.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "UT Sarees", "type": "shopify", "base": "https://utsarees.in"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "The Usee Shop", "type": "shopify", "base": "https://theuseeshop.com"},  # Banarasi, added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
