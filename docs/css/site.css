@@ -458,3 +458,35 @@
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
   #hcats > .ctile { scroll-snap-align: start; }
   @media (max-width: 560px) { #hcats, #hcats.tiles { grid-template-columns: none; grid-auto-columns: 44%; gap: 10px; } }
+
+  /* ===== header: two evenly spaced tabs + thumbnail row ===== */
+  nav.top { display: flex; flex: 1; justify-content: space-evenly; gap: 8px; }
+  nav.top .tab { flex: 1; max-width: 220px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer;
+    font: 700 16px var(--sans); letter-spacing: .02em; color: var(--ink); }
+  nav.top .tab[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .catnav { display: block; padding-bottom: 10px; }
+  .thumbs { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 4px; }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumbs[hidden] { display: none; }
+  .th { flex: none; width: 82px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none;
+    color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .th .ti { width: 74px; height: 74px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; }
+  .th .ti img { width: 100%; height: 100%; object-fit: cover; }
+  .th .logo-ti img { object-fit: contain; padding: 8px; }
+  .th .logo-ti .mono { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--accent); }
+  .th .more-ti { font-weight: 800; color: var(--accent); }
+  .th:hover .ti { border-color: var(--accent); }
+  @media (max-width: 860px) {
+    .bar { flex-wrap: wrap; }
+    nav.top { order: 3; flex-basis: 100%; }
+    .search { flex: 1; }
+  }
+  /* ===== banner text: no stray wrap of 'in one place', readable intro ===== */
+  .hero.evergreen h1 { line-height: 1.12; }
+  .hero.evergreen h1 em { white-space: nowrap; }
+  .hero.evergreen .hsub { color: var(--ink); font-weight: 500; }
+  @media (max-width: 560px) {
+    .hero.evergreen h1 { font-size: 27px; }
+    .hero.evergreen .hsub { font-size: 17px; line-height: 1.5; }
+  }
+  @media (max-width: 560px) { .slide .cap { flex-direction: column; align-items: flex-start; gap: 2px; } .slide .cap b { font-size: 24px; } }
