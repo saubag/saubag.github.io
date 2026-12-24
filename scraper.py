@@ -233,6 +233,16 @@ SOURCES = [
     {"source": "Shades of Benares", "type": "shopify", "base": "https://shadesofbenares.com"},  # Banarasi, added 25 Dec, feed checked
     {"source": "Banarasi.com", "type": "woocommerce", "base": "https://www.banarasi.com"},  # Banarasi, added 25 Dec, feed checked
     {"source": "Banaras Silks", "type": "shopify", "base": "https://banarassilks.com"},  # Banarasi, added 25 Dec, feed checked
+    {"source": "DrapeMall", "type": "shopify", "base": "https://drapemall.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "House of Hind", "type": "shopify", "base": "https://houseofhind.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Panjavarnam", "type": "shopify", "base": "https://panjavarnam.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Pochampally Sarees", "type": "shopify", "base": "https://pochampallysarees.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Unnati Silks", "type": "shopify", "base": "https://www.unnatisilks.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Very Much Indian", "type": "shopify", "base": "https://www.verymuchindian.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Only Paithani", "type": "shopify", "base": "https://onlypaithani.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Kanakavalli", "type": "shopify", "base": "https://kanakavalli.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "RmKV", "type": "shopify", "base": "https://rmkv.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
+    {"source": "Kumaran Silks", "type": "shopify", "base": "https://kumaransilks.com"},  # silk sarees (Kanjeevaram/Paithani/Ikat), added 25 Dec, feed checked
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
