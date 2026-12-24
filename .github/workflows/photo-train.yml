@@ -1,0 +1,39 @@
+name: Photo check, trained on our catalogue
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [photo_train.py, .github/workflows/photo-train.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photo-train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install open_clip_torch pillow requests beautifulsoup4 scikit-learn
+      - name: Train and test
+        run: python photo_train.py
+      - name: Save results
+        run: |
+          git config user.name "image-check-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/photo_train_report.md data/photo_fix.json
+          git diff --cached --quiet || git commit -m "Photo training $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done

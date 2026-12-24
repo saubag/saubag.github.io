@@ -1648,6 +1648,20 @@ def garment_for(r):
     return "Other"
 
 
+_PHOTO_FIX = None
+
+
+def _photo_fix():
+    """data/photo_fix.json from photo_train.py: {product url: category}."""
+    global _PHOTO_FIX
+    if _PHOTO_FIX is None:
+        try:
+            _PHOTO_FIX = json.load(open("data/photo_fix.json"))
+        except (OSError, ValueError):
+            _PHOTO_FIX = {}
+    return _PHOTO_FIX
+
+
 def set_gender(r):
     if r["category"] in ("Menswear", "Kidswear"):
         r["gender"] = "Men" if r["category"] == "Menswear" else "Kids"
@@ -1692,6 +1706,8 @@ def write_out(rows, out):
             r["category"] = "Kidswear"
         elif r["category"] == "Other":
             r["category"] = placed_from_description_or_photo(r) or "Other"
+        if not ov and r.get("url") in _photo_fix():
+            r["category"] = _PHOTO_FIX[r["url"]]  # trained photo, only for pairs where it beat the title rules
         set_gender(r)
         if r["category"] == "Other" and r["gender"] != "Women":
             r["category"] = placed_from_description_or_photo(r) or "Other"
