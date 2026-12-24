@@ -829,12 +829,11 @@ ATTR_RULES = {
         ("Solid", r"\bsolid\b|\bplain\b"),
         ("Printed", r"print\w*"),
     ],
-    "fabric": [
-        ("Chanderi", r"chanderi"),
-        ("Maheshwari", r"maheshwari"),
-        ("Banarasi", r"banaras\w*|benaras\w*"),
-        ("Silk", r"silk"),
-        ("Cotton", r"cotton|mul\s?mul|mal\s?mal|khadi|cambric|poplin|voile|lawn|kota\b"),
+    "fabric": [  # base fabric only; weaves (Banarasi, Chanderi, Maheshwari, Kanjivaram...) are in Craft (25 Dec)
+        ("Silk", r"(?<!art\s)(?<!art-)(?<!semi\s)(?<!semi-)(?<!faux\s)(?<!poly\s)(?<!cotton\s)(?<!cotton-)silk|katan|mulberry|kora\b|pure\s?zari"),
+        ("Cotton silk", r"cotton[\s-]?silk|silk[\s-]?cotton|kota\b|kota\s?doria|chanderi\s?cotton"),
+        ("Art silk & semi silk", r"art[\s-]?silk|semi[\s-]?silk|faux\s?silk|poly[\s-]?silk|silk\s?blend|dola\s?silk|vichitra"),
+        ("Cotton", r"(?<!silk\s)(?<!silk-)cotton(?![\s-]?silk)|mul\s?mul|mal\s?mal|khadi|cambric|poplin|voile|lawn\b|handloom\s?cotton"),
         ("Linen", r"linen"),
         ("Georgette", r"georgette|gorgette"),
         ("Chiffon", r"chiffon|chinon"),
@@ -848,6 +847,7 @@ ATTR_RULES = {
         ("Net & tulle", r"\bnet\b|tulle|mesh"),
         ("Tissue", r"tissue"),
         ("Tussar", r"tussar|tussah|tussore"),
+        ("Wool & pashmina", r"wool|woollen|pashmina|cashmere|merino|angora"),
         ("Denim", r"denim"),
         ("Polyester & blends", r"polyester|poly\s?blend|lycra|spandex|nylon"),
     ],
@@ -994,6 +994,7 @@ ATTR_LABELS_EXTRA = {"jtype": "Type", "metal": "Base metal", "earring": "Earring
 _OTHERS_GROUPS = ("jtype", "atype", "hair", "belt", "hat")  # nothing matched -> "Others"
 
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
+_RULE_VALUES = {g: {v for v, _ in rules} for g, rules in ATTR_RULES.items()}
 _FIRST_ONLY = ("jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
 
 # Which groups are shown / computed for which categories
@@ -1008,6 +1009,9 @@ GROUPS_FOR = {
     "Pants": ["work", "print", "fabric", "bottom"],
     "Skirts": ["work", "print", "fabric"],
     "Jackets & overlays": ["work", "print", "fabric", "sleeve", "occasion"],
+    "Dupattas": ["fabric", "work", "print"],
+    "Fabrics": ["fabric", "print"],
+    "Nightwear & loungewear": ["fabric", "print"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
     "Accessories": ["atype", "hair", "belt", "hat"],
 }
@@ -1032,7 +1036,7 @@ def match_group(group, text):
 
 
 # Which groups count for which categories (others get no attributes)
-ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "fabric": "Fabric",
+ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "fabric": "Base fabric",
                "silhouette": "Shape", "bottom": "Bottom style", "dupatta": "Dupatta",
                "neck": "Neckline", "sleeve": "Sleeves", "occasion": "Occasion", "stitch": "Stitching"}
 # From the title + product type only. Brand tags are too often store-wide
@@ -1075,6 +1079,8 @@ def product_attrs(r):
     for item in (r.get("desc_attrs") or "").split("|"):
         if ":" in item:
             g, v = item.split(":", 1)
+            if g in ATTR_RULES and v not in _RULE_VALUES[g]:
+                continue  # value saved by an older rule (e.g. fabric "Banarasi" before 25 Dec)
             from_desc.setdefault(g, []).append(v)
     out = []
     jtype = atype = None

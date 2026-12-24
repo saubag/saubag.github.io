@@ -76,6 +76,13 @@ AGREE = {
     "Jackets & overlays": {"Jacket", "Kurta", "Co-ord set", "Top"},
     "Nightwear & loungewear": {"Co-ord set", "Top", "Bottom", "Kurta set", "Dress", "Kurta"},
     "Accessories": ACCESSORY | {"Fabric"},
+    "Pants": {"Bottom", "Co-ord set"},
+    "Skirts": {"Bottom", "Lehenga", "Co-ord set"},
+    "Dupattas": {"Dupatta / stole", "Fabric", "Saree"},
+    "Fabrics": {"Fabric", "Dupatta / stole", "Saree"},
+    "Jewellery": {"Jewellery"},
+    "Bags": {"Bag"},
+    "Footwear": {"Footwear"},
     "Other": set(),
 }
 FLOOR = {"Kurta sets": 400, "Co-ord sets": 400, "Kurtas": 250, "Dresses": 300, "Sarees": 300,
