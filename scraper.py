@@ -354,9 +354,9 @@ CATEGORIES = ["Kurta sets", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts",
               "Nightwear & loungewear", "Menswear", "Kidswear", "Innerwear", "Home & gifts", "Accessories", "Other"]
 # Still detected (so kids/men pieces don't land in Kurtas etc.) but never
 # saved or shown on the site.
-EXCLUDED_CATEGORIES = {"Kidswear", "Menswear", "Innerwear", "Home & gifts"}
+EXCLUDED_CATEGORIES = {"Innerwear", "Home & gifts"}  # 25 Dec: men's and kids' wear stay, under the Gender filter
 # Brands removed from SOURCES whose old rows must be dropped from the record.
-REMOVED_SOURCES = {"Style Union", "Kisah", "Kalpraag"}  # Kisah, Kalpraag: menswear labels
+REMOVED_SOURCES = {"Style Union"}  # Kisah, Kalpraag back 25 Dec: no brand is removed for selling menswear
 # A style whose own tags include exactly "Men"/"Menswear" (and no women tag) is menswear,
 # even when the title doesn't say so. Whole tags only, never part of a tag.
 _MEN_TAGS = {"men", "mens", "men's", "menswear", "man", "for men", "male", "gents", "groomwear", "groom wear"}
@@ -630,7 +630,7 @@ def classify(title, product_type="", tags="", hint=None):
     return "Other"
 
 
-FIELDS = ["source", "category", "product_type", "product_id", "title", "brand", "url",
+FIELDS = ["source", "category", "gender", "product_type", "product_id", "title", "brand", "url",
           "price", "mrp", "discount_pct", "sizes_available", "sizes_all", "bangle_sizes",
           "colour", "colour_raw", "in_stock", "image", "tags", "desc_attrs", "published_at", "scraped_at"]
 
@@ -1016,6 +1016,13 @@ GROUPS_FOR = {
     "Accessories": ["atype", "hair", "belt", "hat"],
 }
 
+ATTR_RULES["gender"] = [("Women", r"(?!x)x"), ("Men", r"(?!x)x"), ("Kids", r"(?!x)x")]  # set by set_gender(), not by words
+COMPILED["gender"] = []
+_RULE_VALUES["gender"] = {"Women", "Men", "Kids"}
+for _c in CATEGORIES:
+    if _c not in EXCLUDED_CATEGORIES and _c not in ("Menswear", "Kidswear"):
+        GROUPS_FOR[_c] = ["gender"] + [g for g in GROUPS_FOR.get(_c, []) if g != "gender"]
+
 # Words that read like attributes but name a collection/person; strip before matching
 NOISE = re.compile(r"\b(?:sheetal batra|silsila|gulshan bagh|rose\s?gold)\b", re.I)
 
@@ -1036,7 +1043,7 @@ def match_group(group, text):
 
 
 # Which groups count for which categories (others get no attributes)
-ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "fabric": "Base fabric",
+ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "fabric": "Base fabric", "gender": "Gender",
                "silhouette": "Shape", "bottom": "Bottom style", "dupatta": "Dupatta",
                "neck": "Neckline", "sleeve": "Sleeves", "occasion": "Occasion", "stitch": "Stitching"}
 # From the title + product type only. Brand tags are too often store-wide
@@ -1070,9 +1077,10 @@ def desc_attrs(html):
 
 def product_attrs(r):
     """All Indian-wear attributes for one record -> list of 'group:value'."""
-    groups = GROUPS_FOR.get(r.get("category"))
+    groups = [g for g in GROUPS_FOR.get(r.get("category"), []) if g != "gender"]
+    gender = [f"gender:{r.get('gender') or 'Women'}"]
     if not groups:
-        return []
+        return gender
     base = NOISE.sub(" ", f"{r.get('title', '')} ; {r.get('product_type', '')}")
     tagtext = base + " ; " + (r.get("tags") or "").replace("|", " ; ")
     from_desc = {}
@@ -1108,7 +1116,7 @@ def product_attrs(r):
             vals = ["Ready to wear"]
         out += [f"{g}:{v}" for v in vals]
     out += [f"craft:{CRAFT_NAME[i]}" for i in product_crafts(r)]
-    return out
+    return gender + out
 
 
 # ---------------------------------------------------------------------------
@@ -1564,6 +1572,40 @@ def placed_from_description_or_photo(r):
     return None
 
 
+# ---------------------------------------------------------------------------
+# GENDER (25 Dec): men's and kids' styles are kept and filed under their garment category
+# with gender Men / Kids; everything else is Women. The rules that used to hide them now decide this.
+# ---------------------------------------------------------------------------
+_MEN_SPECIAL = [
+    (_R(r"\bsherwanis?\b|\bachkans?\b|\bbandh\s?galas?\b|\bjodhpuri\b|\bnehru\s+jackets?\b|\bwaist\s?coats?\b|\bbund[iy]\b"), "Jackets & overlays"),
+    (_R(r"\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpathani\b|\bkurta\s?(set|&|and|with)\b"), "Kurta sets"),
+    (_R(r"\bturbans?\b|\bpagri\b|\bpagdi\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bkirpans?\b|\bgatra\b|\bties?\b|\bcufflinks?\b|\bpocket\s?squares?\b"), "Accessories"),
+]
+
+
+def garment_for(r):
+    """Garment category for a men's / kids' style (title first, then the brand's type and tags)."""
+    head = f"{r.get('title') or ''} {r.get('product_type') or ''}"
+    for rx, cat in _MEN_SPECIAL:
+        if rx.search(head):
+            return cat
+    for text in (r.get("title"), r.get("product_type"), r.get("tags")):
+        cat = _what(re.sub(r"(?i)\b(kids?|boys?|girls?|men'?s|mens|gents|baby|infants?|toddlers?)\b", " ", text or ""))
+        if cat in EXCLUDED_CATEGORIES:
+            return cat
+        if cat:
+            return cat
+    return "Other"
+
+
+def set_gender(r):
+    if r["category"] in ("Menswear", "Kidswear"):
+        r["gender"] = "Men" if r["category"] == "Menswear" else "Kids"
+        r["category"] = garment_for(r)
+    else:
+        r["gender"] = "Women"
+
+
 _MEN_BRANDS = set()
 _KID_BRANDS = set()
 BRAND_LINES = "data/brand_lines.json"
@@ -1599,6 +1641,9 @@ def write_out(rows, out):
         elif photo_shows_child(r):
             r["category"] = "Kidswear"
         elif r["category"] == "Other":
+            r["category"] = placed_from_description_or_photo(r) or "Other"
+        set_gender(r)
+        if r["category"] == "Other" and r["gender"] != "Women":
             r["category"] = placed_from_description_or_photo(r) or "Other"
         if r["category"] in EXCLUDED_CATEGORIES or r["source"] in REMOVED_SOURCES:
             continue

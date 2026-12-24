@@ -93,3 +93,10 @@ D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user acc
    D owns new files only (a backend folder + `docs/js/account.js`); it asks A for the login screen, account page and
    heart button on cards, B for a Wishlist filter, the app chat for in-app login/push, and C for price/stock change data.
    The same accounts must later serve the app and a possible marketplace checkout.
+
+## Gender (B, 25 Dec)
+- Men's and kids' styles are no longer hidden and no brand is removed for selling menswear (Kisah, Kalpraag are back).
+- Every product has `gender` Women / Men / Kids. The old hide rules (title words, brand tags, photo check, data/category_overrides.json
+  "Menswear"/"Kidswear") now set the gender; the style is filed under its garment category (men's kurta pyjama -> Kurta sets, sherwani ->
+  Jackets & overlays, turban/kirpan -> Accessories). It reaches the site as the attr group `gender` ("Gender" filter, first in the column).
+- Rows hidden before 25 Dec are not in the saved record, so they come back with the next full scrape, not with a rebuild.

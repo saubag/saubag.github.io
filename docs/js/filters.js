@@ -221,9 +221,9 @@ function visibleGroups() {
   if (!st.cats.size) gs = ATTR_DEFAULT_GROUPS;
   else { const u = new Set(); for (const c of st.cats) for (const g of (META.groupsFor[c] || [])) u.add(g); gs = all.filter(g => u.has(g)); }
   const groups = [...new Set([...gs.filter(g => all.includes(g)), ...Object.keys(st.attr)])].filter(g => !ATTR_HIDDEN.has(g) || st.attr[g]);
-  // Craft is shown for every clothing category, first in the list
-  if (all.includes("craft")) return ["craft", ...groups.filter(g => g !== "craft")];
-  return groups;
+  // Gender first on every page (Women / Men / Kids, 25 Dec), then Craft for every clothing category
+  const rest = groups.filter(g => g !== "gender" && g !== "craft");
+  return [...(all.includes("gender") ? ["gender"] : []), ...(all.includes("craft") ? ["craft"] : []), ...rest];
 }
 // Craft pills grouped by family (Embroidery / Print & dye / Weave / Other)
 function craftPills(counts, sel) {
