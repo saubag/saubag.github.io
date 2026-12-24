@@ -40,6 +40,12 @@ A. Design/layout – LIVE 4 Nov: Garima's palette (bg #FFFBFA, card #FFF, banner
    brand cards = logo on off-white with lights. Banner copy "Light up your Diwali · Diwali 2026" is seasonal: swap after the festive period.
    Design previews go in `docs/preview/` (own site.css + layout.js, loads shared files from ../, noindex) before changing live files.
 B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles in `similar()`; search is plain substring.
+   TODO (Garima, 25 Dec, asked in chat A): bring back men's and kids' wear with GENDER, Myntra-style.
+   Data (B): stop excluding "Menswear"/"Kidswear" in scraper.py; give every product a `gender` field = "Women" | "Men" | "Kids"
+   (keep the women's logic as today; men's/kids' pieces keep their own category, e.g. Kurtas, Kurta sets). Add a Gender filter
+   in Shop (shopLink param `g=Men` etc.) and a `gender` count per category in products-first.json so the home page can show tabs.
+   Tell chat A when it's in the data: A then adds Women | Men | Kids tabs in the header, each with its own category thumbnails.
+   Preview first, then ask Garima before going live.
    TODO (Garima, 22 Nov, asked in chat A): every Shop filter must look like the Category filter – a collapsible
    dropdown (`<details class="fs" data-g=…><summary>Name <span class="sel">…</span> chevron</summary><fieldset class="fbody">…`).
    Applies to ALL groups (brand, price, colour, size, craft, fabric, occasion, discount and every attribute group).
