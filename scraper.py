@@ -433,6 +433,8 @@ def tagged_kidswear(tags, sizes="", title=""):
     if _GIRLS_TAG_RX.search(tags or "") and not adult_sized(sizes) and not re.search(r"\bwom[ae]n", title or "", re.I):
         return True
     t = {x.strip().lower() for x in (tags or "").split("|")}
+    if re.search(r"\bbaby\b", title or "", re.I) and not _BABY.search(title):
+        t -= {"baby"}   # Kankatala splits "Baby Pink" into tags "Baby" and "Pink": 275 sarees were under Kids
     if not (t & _KIDS_TAGS):
         return False
     return not (t & _WOMEN_TAGS) or bool(t & {"boys", "boy"}) or not (sizes or "").strip()
@@ -521,13 +523,24 @@ def _no_name_words(text):
     return rest if rest != text and _names_garment(rest) else text
 
 
-_BABY = _R(r"\bbaby\b(?!\s*(pink|blue|yellow|green|doll|lilac|peach))|\bnapp(y|ies)\b|\bnew\s?born\b|\bbibs?\b(?!\s*(style|neck|yoke|kaftan|shirt|top|dress|kurta|blouse|detail))|\bjhabla\b|\boh\s+baby\b")
+# "Baby" is mostly a colour or motif ("Baby Pink", "Baby Butti", "Baby Powder"): it means a child only next to a child's item
+_BABY = _R(r"\bbab(y|ies)\b(?!\s*(pink|blue?|yellow|green|doll|lilac|peach|powder|rose|blush|olive|lavend[ae]r|butt[ai]|boot[ai]))(?=.*\b(girls?|boys?|rompers?|frocks?|vests?|cribs?|muslin|onesies?|swaddles?|booties|fancy|tees?)\b)|\bnapp(y|ies)\b|\bnew\s?born\b|\bbibs?\b(?!\s*(style|neck|yoke|kaftan|shirt|top|dress|kurta|blouse|detail))|\bjhabla\b|\boh\s+baby\b")
+_BABY_TYPE = _R(r"\bbab(y|ies)\b(?!\s*(pink|blue?|yellow|green|doll|lilac|peach|powder|rose|blush|olive|lavend[ae]r|butt[ai]|boot[ai]))")   # the brand files it under "Baby Hats"
 # Baby care, not clothing (25 Dec: "3 Piece" nappies were showing as kurta sets once kids' wear came back)
 # Not a product to buy on its own (Garima's cheapest-first check, 25 Dec): test listings, add-on services, gift wrap, spare parts
 _NOT_PRODUCT = _R(r"^\W*(\w+\s+)?test(ing)?\b(?!ed)|\btest-\d|\btest\s+(products?|qr|items?|orders?|listings?)\b|\(\s*test\s*\)|\btesting\b|\bproduct\s+test\b|\bnot\s+for\s+sale\b|"
-                  r"\(\s*add[- ]?ons?\b|\badd[- ]?ons?\s*$|^\W*add[- ]?on\b|_addon_|\bnormal\s+to\s+ready\b|\boptional\s+services?\b|\bspecial\s+requests?\b|(?<!gift box )\bpackaging\b|\bstevia\b|\bsweetn?ene?rs?\b|\bkhandsari\b|\bamaranth\b(?=.*\b(flour|atta|seeds?|grains?|laddu|ladoos?|puff\w*|popped|flakes|cookies?|bars?|rajgira|\d+\s?(g|gm|gms|kg)|organic)\b)|\b(puffed|popped|organic|rajgira)\s+amaranth\b|\bneti\s+sutra\b|\bcontribution\b|\bcan[- ]?can\s+attached\b|\bfalls?\s*(&|and)\s*edging\b|\bedge\s*(&|and)\s*falls?\b|"
+                  r"\(\s*add[- ]?ons?\b|\badd[- ]?ons?\s*$|^\W*add[- ]?on\b|_addon_|\bnormal\s+to\s+ready\b|\boptional\s+services?\b|\bspecial\s+requests?\b|\bsweetn?e?ne?rs?\b|\bkhandsari\b|\btooth\s?brush|\bconserves?\b|\bvathals?\b|\bvadams?\b|\bneti\s+sutra\b|\bcontribution\b|\bcan[- ]?can\s+attached\b|\bfalls?\s*(&|and)\s*edging\b|\bedge\s*(&|and)\s*falls?\b|"
                   r"\brs\.?\s?\d+\s+extra\b|\bblouse\s+cups?\b|\bgift\s?wrap\w*|\bwrapping\s+(sheets?|papers?)\b|\bpaper\s+gift\s+bags?\b|"
-                  r"^\W*rubber\s+soles?\W*$|\bkolhapuri\s+naal\b|\btooth\s?brush|\bconserves?\b|\bvathals?\b|\bvadams?\b|\bdog\s+(collars?|accessor\w+|leash\w*)\b")
+                  r"^\W*rubber\s+soles?\W*$|\bkolhapuri\s+naal\b|\bdog\s+(collars?|accessor\w+|leash\w*)\b")
+# Also colour and style names ("Amaranth Pink Saree", "Stevia Winter Dress", "Gift Box Packaging"): these only count when nothing we sell is named
+_NOT_PRODUCT_WEAK = _R(r"\b(packaging|stevia|amaranth)\b")
+
+
+def not_a_product(title, ptype):
+    ptype = re.sub(r"(?i)^\W*add[- ]?ons?\W*$", "", ptype or "")
+    return any(_NOT_PRODUCT.search(x) or (_NOT_PRODUCT_WEAK.search(x) and not _what(_NOT_PRODUCT_WEAK.sub(" ", f"{title or ''} {ptype}"))) for x in (title or "", ptype))
+
+
 _SERVICE_TYPE = _R(r"^\W*(services?|tailoring\s+options?)\W*$")   # the brand's own type: "Saree Rolling" (Tailoring option)
 _SWIM = _R(r"\bswim\s?(wear|suits?)\b|\bbikinis?\b")   # Garima, 25 Dec: stays on the site, all in Other
 # Slips worn under a kurta or saree are innerwear, like petticoats (not slip dresses, slip-on shoes or non-slip soles)
@@ -541,12 +554,14 @@ _HOME = _R(r"\b(bed\s?(cover|sheet|spread)s?|bedsheets?|cushions?(\s+covers?)?|p
            r"fragrances?|body\s?(oil|lotion|butter)|hair\s?oil|skin\s?care|skincare|glow\s?boosters?|greeting\s?cards?|"
            r"paintings?|scrolls?|brass|wooden|diyas?|idols?|dinner\s?sets?|plates?|bowls?|tea\s?cos(y|ies)|"
            r"bath\s?robes?|candles?|wax|scented|incense|agarbattis?|dhoop|kumkum|vases?|showpieces?|figurines?|wind\s?chimes?|"
-           r"christmas|decorations?|wreaths?|boards?|chopping|carafes?|karaffe|decanters?|bottles?(?!\s+green)|fridge|handle\s?covers?|"
-           r"toys?|dolls?|puzzles?|games?|pens?(?!\s+kalamkari)|journals?|planners?|calendars?|stickers?|pooja|puja|chowki|ornaments?|ghee\s?pots?|pots?|thali|bookmarks?|magnets?|key\s?holders?)\b")
+           r"christmas|decorations?|wreaths?|boards?|chopping|carafes?|karaffe|decanters?|bottles?|fridge|handle\s?covers?|"
+           r"toys?|dolls?|puzzles?|games?|pens?|journals?|planners?|calendars?|stickers?|pooja|puja|chowki|ornaments?|ghee\s?pots?|pots?|thali|bookmarks?|magnets?|key\s?holders?)\b")
+_FOOD = _R(r"\b(rakhis?|christmas|santa|podi|pickles?|masalas?|spices?|chutneys?|honey|ghee|"
+           r"tea|coffee|snacks?|sweets|namkeen|papad|ayurvedic|shampoos?|conditioners?|hair\s?oils?|body\s?oils?|scrubs?|serums?|hydra\s?treat|desks?|barware|flasks?|dining)\b")
 _NONSALE = _R(r"^\W*(\d+\s+)?test(\s+test)*\W*$|\b(at|for)\s+just\s+(₹|rs)|\bon\s+orders\s+above\b|\bgift\s?wraps?\b|\bhampers?\b|\b(stitching|tailoring|alteration)\b|\bsample\s+sarees?\b|\bworking\s+bar\b|\be-?gift\b|\bgift\s?cards?\b")
 _FOOT_RX = _R(r"\b(jut+is?|juti|mojr?is?|mojaris?|mojdis?|khussas?|nagras?|peshawaris?|bellies|loafers?|mules|sandals?|heels|"
               r"shoes?|kolhapuris?|footwear|slippers?|chappals?|sneakers?|boots?|wedges|stilettos?|flip[- ]?flops?)\b")
-_SANDAL_COLOUR = _R(r"\b(silks?|cotton|sarees?|dupattas?|tussar|georgette|organza|chiffon|linen|crepe|satin|pavadai|materials?|ittar)\b")
+_SANDAL_COLOUR = _R(r"\b(silks?|cotton|sarees?|dupattas?|dupp?att?as?|stoles?|wool|khadi|chanderi|tissue|lawn|tussar|georgette|organza|chiffon|linen|crepe|satin|pavadai|materials?|ittar)\b")
 
 
 class _FOOTWEAR:
@@ -582,7 +597,7 @@ _G = {
               r"crop(?!\s+(?:(?!with\b|and\b|&)\S+\s+){0,3}(?:pants?|trousers?|jeans|leggings?|bottoms?|palazzos?|joggers?)\b)|peplums?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
     "bottom": _R(r"\b(pants?|palazzos?|plazzos?|pallazos?|trousers?|sharara|gharara|salwar|churidars?|skirts?|sarongs?|dhoti|leggings?|track\s?pants?|"
                  r"culottes?|shorts|skorts?|pyajamas?|payjamas?|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
-    "dupatta": _R(r"\b(dupattas?|odhnis?|chunnis?)\b"),
+    "dupatta": _R(r"\b(dupp?att?as?|odhnis?|chunnis?)\b"),
     "stole": _R(r"\b(stoles?|shawls?|scarf|scarves|wraps?|mufflers?|vehl)\b"),
     "phulkari": _R(r"\b(phulkari|baghs?(?!\s+(?:print|block)))\b"),   # a shawl only when nothing else is named
     "dress": _R(r"\b(dress(es)?|gowns?|frocks?|jumpsuits?|playsuits?)\b(?!\s?materials?)|\b(maxi|midi)\b(?!\s+skirts?)"),
@@ -641,8 +656,7 @@ def _what(text):
                 return cat
     garment = any(g[k] for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "piece3"))
     if not garment:
-        if re.search(r"\b(rakhis?|christmas|santa|podi|pickles?|masalas?|spices?|chutneys?|honey|ghee|"
-                     r"tea|coffee|snacks?|sweets|namkeen|papad|ayurvedic|shampoos?|conditioners?|hair\s?oils?|body\s?oils?|scrubs?|serums?|hydra\s?treat|desks?|barware|flasks?|dining)\b", t, re.I):  # gifts and food, even with a potli or brooch
+        if _FOOD.search(t):  # gifts and food, even with a potli or brooch
             return "Home & gifts"
         if re.search(r"\bbugadi\b", t, re.I):  # "Clip On Bugadi" is ear jewellery, not a hair clip
             return "Jewellery"
@@ -656,6 +670,8 @@ def _what(text):
             return "Bags"
         if _FOOTWEAR.search(t):  # "Phulkari Shoe" is a shoe, not a phulkari shawl
             return "Footwear"
+        if g["dupatta"] and re.search(r"\bsets?\s+with\b[^|]*\bdupp?att?as?\b", t, re.I):
+            return "Kurta sets"  # "White Chikan Set With Dupatta" is an outfit, not a dupatta
         if g["dupatta"] or g["stole"]:  # "Gift Box of Pashmina Stole" is a stole
             return "Dupattas"
         if re.search(r"\bpavadai\b", t, re.I):
@@ -737,7 +753,7 @@ def category_override(url):
 def classify(title, product_type="", tags="", hint=None, sizes=""):
     """Return one of CATEGORIES for a product."""
     head = f"{title} {product_type}"
-    if _BABY_CARE.search(head) or _NOT_PRODUCT.search(title or "") or _NOT_PRODUCT.search(re.sub(r"(?i)^\W*add[- ]?ons?\W*$", "", product_type or "")):
+    if _BABY_CARE.search(head) or not_a_product(title, product_type):
         return "Home & gifts"
     if _SERVICE_TYPE.search(product_type or ""):
         return "Home & gifts"
@@ -749,7 +765,7 @@ def classify(title, product_type="", tags="", hint=None, sizes=""):
         return "Menswear"
     if _MEN_GARMENT.search(_no_name_words(head)) and not _WOMENS_GARMENT.search(title or ""):
         return "Menswear"
-    if _BABY.search(head) and not style_name:
+    if (_BABY.search(head) or _BABY_TYPE.search(product_type or "")) and not style_name:
         return "Kidswear"
     if _INNERWEAR.search(head):
         return "Innerwear"
@@ -1901,13 +1917,13 @@ def photo_says_not_clothes(r):
 # 1. The brand's own type names jewellery / bags / footwear / home goods and no garment: "Ear Tops" (type Earrings).
 # 2. A sure photo (>= 90%) agrees with an item word in the title or type: "The Midi Disco" (type Bags, photo: bag).
 _CUFF = _R(r"\b(cuffs?|ear\s?tops?|ear\s?cuffs?|jada\s?billai)\b")
-_HOME_ITEM = _R(r"\b(fridge|(table|farsi)\s+runners?|wall\s?hooks?|lampshades?|tissue\s+box(es)?|side\s+tables?|beds?\s+with(out)?\s+storage|paper\s+bags?(?!.*\b(trousers?|pants?)\b))\b")
+_HOME_ITEM = _R(r"\b(fridge|(table|farsi)\s+runners?|wall\s?hooks?|lampshades?|mats|tissue\s+box(es)?|side\s+tables?|beds?\s+with(out)?\s+storage|paper\s+bags?(?!.*\b(trousers?|pants?)\b))\b")
 
 
 def item_from_type_or_photo(r):
-    if r["category"] not in _CLOTHES:
-        return None
     title, ptype = r.get("title") or "", r.get("product_type") or ""
+    if r["category"] not in _CLOTHES and r["category"] != "Fabrics":
+        return None
     if _HOME_ITEM.search(f"{title} {ptype}"):
         return "Home & gifts"
     garment_type = any(_G[k].search(ptype) for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "night"))
@@ -1989,6 +2005,55 @@ _OTHER_RULES = [(_R(p), c) for p, c in (
 )]
 
 
+_PHOTO_ITEM = {**_PHOTO_CAT, "Dupatta / stole": "Dupattas", "Bottom": "Pants", "Fabric": "Fabrics", "Bag": "Bags", "Jewellery": "Jewellery"}
+_TEXTILE = _R(r"\b(silks?|cottons?|tussar|georgette|organza|chiffon|linen|crepe|satin|kora|chanderi|banarasi|kanchipuram|kanjivaram)\b")
+
+
+def _type_is_home(ptype):
+    """"Silk Cushion Covers" is; "Tussar Silk With Pen Kalamkari" isn't: next to a textile, the home word must come last."""
+    hits = [m for rx in (_HOME, _FOOD) for m in rx.finditer(ptype)]
+    return bool(hits) and (not _TEXTILE.search(ptype) or any(m.end() == len(ptype.rstrip()) for m in hits))
+
+
+_ITEMS = {"Jewellery", "Footwear", "Bags", "Accessories"}
+_ALSO_STYLE = _R(r"\b(sandal|kundan|polki|cuffs?|chokers?|payal|pendants?|bows?|tassels?)\b")   # item words that also name a colour, craft or detail
+
+
+def type_beats_word(r):
+    """The brand's own type outranks one loose word in the name: "Ring Motif" stoles aren't jewellery, "Fabric & Wood Danglers" aren't cloth."""
+    title, cat, typed = r.get("title") or "", r["category"], _what(r.get("product_type") or "")
+    if not typed or typed == "Home & gifts" or (cat in _ITEMS) == (typed in _ITEMS):
+        return None
+    if typed in _ITEMS:
+        only_bagh = cat == "Dupattas" and not (_G["dupatta"].search(title) or _G["stole"].search(title))
+        return typed if cat == "Fabrics" or only_bagh or (typed == "Accessories" and _BAG_ETC.search(title)) else None
+    if _BAGS.search(r.get("product_type") or ""):   # "Top Handle Bag" is a bag, not a top
+        return None
+    rest = _ALSO_STYLE.sub(" ", title)
+    if typed in ("Dupattas", "Fabrics"):
+        rest = re.sub(r"\brings?\b", " ", rest, flags=re.I)
+    return None if any(rx.search(rest) for rx in (_FOOTWEAR, _JEWELLERY, _BAGS, _BAG_ETC, _ACC_FIRST)) else typed
+
+
+def not_home_after_all(r):
+    """One word in the name ("Bottle Green", "Pen Kalamkari", "Cream", "Brass", "Coffee") never hides a product by itself (Garima, 25 Dec).
+    The brand's own type or a sure photo saying clothing, fabric, footwear, jewellery, bag or accessory puts it there."""
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    if not (_HOME.search(title) or _FOOD.search(title)) or _type_is_home(ptype) or _HOME_ITEM.search(f"{title} {ptype}") \
+            or _BABY_CARE.search(f"{title} {ptype}") or _NONSALE.search(title) or _SERVICE_TYPE.search(ptype) or not_a_product(title, ptype):
+        return None
+    desc = placed_from_description_or_photo({"desc_attrs": r.get("desc_attrs")})
+    res = _PHOTO.get(_img_key(r.get("image") or ""))
+    if res and res[0] == "Home":
+        return None
+    typed = _what(ptype)
+    if typed and typed != "Home & gifts":
+        return typed
+    if res and res[1] >= 0.9 and res[0] in _PHOTO_ITEM:
+        return _PHOTO_ITEM[res[0]]
+    return desc if desc and _TEXTILE.search(ptype) else None
+
+
 def place_other(r):
     title, ptype = r.get("title") or "", r.get("product_type") or ""
     for text in (title, ptype):
@@ -2048,7 +2113,7 @@ _MEN_SPECIAL = [   # first match wins
 def garment_for(r):
     """Garment category for a men's / kids' style (title first, then the brand's type and tags)."""
     head = f"{r.get('title') or ''} {r.get('product_type') or ''}"
-    if _BABY_CARE.search(head) or _NOT_PRODUCT.search(r.get("title") or "") or _NOT_PRODUCT.search(re.sub(r"(?i)^\W*add[- ]?ons?\W*$", "", r.get("product_type") or "")):
+    if _BABY_CARE.search(head) or not_a_product(r.get("title"), r.get("product_type")):
         return "Home & gifts"
     if re.search(r"\b(dupattas?|stoles?|shawls?)\s+for\s+", head, re.I):
         return "Dupattas"  # "Men's Silk Dupatta for Kurta/Sherwani/Achkan"
@@ -2130,6 +2195,7 @@ def settle(r):
         r["category"] = placed_from_description_or_photo(r) or "Other"
     if not ov:
         r["category"] = item_from_type_or_photo(r) or photo_says_not_clothes(r) or r["category"]
+        r["category"] = type_beats_word(r) or r["category"]
         if r["category"] == "Other":
             r["category"] = place_other(r)
         if r["category"] == "Accessories":
@@ -2139,6 +2205,8 @@ def settle(r):
         if (_SWIM.search(f"{title} {r.get('product_type') or ''}") or re.search(r"\bactive\s?wear\b", title, re.I)) \
                 and r["category"] not in ("Innerwear", "Bags", "Accessories", "Footwear", "Jewellery"):
             r["category"] = "Other"  # all swimwear and activewear together, also "Swimsuit With Skirt"
+    if r["category"] == "Home & gifts" and not ov:
+        r["category"] = not_home_after_all(r) or r["category"]
     r.pop("utype", None)
     if r["category"] in ("Fabrics", UNSTITCHED):
         r["utype"], r["category"] = r["category"], FABRIC_CAT

@@ -57,7 +57,8 @@ function wordForms(w) {   // "kurtis" -> kurti; "sari" -> sari, saree
   const base = w.length > 4 && /(ss|sh|ch|x)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
   return [...new Set([base, ...(SPELLINGS.find(g => g.includes(base)) || [])])];
 }
-// short words must match exactly, unless no product has that word (someone is still typing)
+// short words and plurals must match exactly ("pins" is not pink, "boots" is not boota), unless no product has that word (someone is still typing)
+const wantsExact = w => w.length <= 3 || wordForms(w)[0] !== w;
 const wordTest = (forms, exact) => t => forms.some(f => exact ? t === f || t === f + "s" || t === f + "es" : t.startsWith(f));
 
 function finish(p, i) {
@@ -189,7 +190,7 @@ async function wordHits(side, forms, test, base, hit) {   // styles with a match
 }
 async function loadWord(w) {
   const forms = wordForms(w);
-  for (const exact of w.length <= 3 ? [true, false] : [false]) {
+  for (const exact of wantsExact(w) ? [true, false] : [false]) {
     const test = wordTest(forms, exact), hit = new Set();
     await Promise.all([wordHits("i", forms, test, 0, hit), OUT && wordHits("o", forms, test, IDX.list.length, hit)]);
     const h = s => words(s).some(test), fields = d => ({ s: d.sources.map(s => h(s.n)), c: d.cats.map(h), l: d.colours.map(h), a: d.attrs.map(x => h(x.slice(x.indexOf(":") + 1))) });
@@ -217,7 +218,7 @@ function textMatch() {   // test for the words in the search box
   if (IDX && MODE === "main") { const fs = ws.map(w => HITS[w]).filter(Boolean); return p => fs.every(f => f(p)); }
   const fs = ws.map(w => {
     const forms = wordForms(w), at = e => p => forms.some(f => (e ? [" " + f + " ", " " + f + "s ", " " + f + "es "] : [" " + f]).some(x => (p.q + " ").includes(x)));
-    return w.length <= 3 && ALL.some(at(true)) ? at(true) : at(false);
+    return wantsExact(w) && ALL.some(at(true)) ? at(true) : at(false);
   });
   return p => fs.every(f => f(p));
 }

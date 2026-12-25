@@ -191,3 +191,9 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
   A page is built only with 100+ in-stock styles from 8+ brands (occasion pages: 50+). They link from category pages and /brands/, and are in the sitemap.
 - "Filter all" opens the shop with the same filters: route() in core.js accepts `colour=Red` and `price=u5000` (any "under" limit).
 - Occasion pages match the product NAME only. "Mehendi" alone is a shade of green, so it needs a word like "wear" or "ceremony" after it.
+## One word never decides (Garima, 25 Dec)
+- A word in the name ("Bottle Green", "Cream", "Pen Kalamkari", "Amaranth", "Sandal", "Ring Motif", "Baby Pink") must not hide or move a product by itself.
+  `not_home_after_all()` and `type_beats_word()` in scraper.py check the brand's own type and the photo first, for every category (clothes, fabric, footwear, jewellery, bags, accessories).
+  Don't add colour or craft exceptions one at a time: extend those two functions.
+- "Baby" means a child only next to a child's item, or when the brand's own type says baby (`_BABY`, `_BABY_TYPE`).
+- Search: plurals match exactly ("pins" is not pink); test the list in the search section with real words after any change to `wordForms()` / `wantsExact()`.
