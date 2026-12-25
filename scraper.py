@@ -264,6 +264,23 @@ SOURCES = [
     {"source": "RajiRamniq", "type": "shopify", "base": "https://rajiramniq.com"},  # zardozi/hand embroidery, added 25 Dec, feed checked
     {"source": "Madhubani Paints", "type": "shopify", "base": "https://www.madhubanipaints.com"},  # hand-painted Madhubani, added 25 Dec, feed checked
     {"source": "Charkhatales", "type": "shopify", "base": "https://charkhatales.com"},  # khadi, added 25 Dec, feed checked
+    # added 25 Dec: designer labels for the Luxe section (feeds checked)
+    {"source": "Amit Aggarwal", "type": "shopify", "base": "https://www.amitaggarwal.com"},
+    {"source": "Dhruv Kapoor", "type": "shopify", "base": "https://dhruvkapoor.com"},
+    {"source": "JADE by Monica and Karishma", "type": "shopify", "base": "https://www.jadebymk.com"},
+    {"source": "Jayanti Reddy", "type": "shopify", "base": "https://jayantireddy.com"},
+    {"source": "Kresha Bajaj", "type": "shopify", "base": "https://kreshabajaj.com"},
+    {"source": "Mishru", "type": "shopify", "base": "https://www.mishru.com"},
+    {"source": "Nikasha", "type": "shopify", "base": "https://nikasha.com"},
+    {"source": "Payal Singhal", "type": "shopify", "base": "https://www.payalsinghal.com"},
+    {"source": "Rimzim Dadu", "type": "shopify", "base": "https://www.rimzimdadu.com"},
+    {"source": "Rohit Bal", "type": "shopify", "base": "https://rohitbal.com"},
+    {"source": "Seema Gujral", "type": "shopify", "base": "https://seemagujral.com"},
+    {"source": "Shantanu & Nikhil", "type": "shopify", "base": "https://shantnunikhil.com"},
+    {"source": "Torani", "type": "shopify", "base": "https://www.torani.in"},
+    {"source": "Varun Bahl", "type": "shopify", "base": "https://varunbahl.com"},
+    {"source": "Itrh", "type": "shopify", "base": "https://itrh.co"},
+    {"source": "Aisha Rao", "type": "shopify", "base": "https://aisharao.com"},
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
@@ -1855,7 +1872,10 @@ def write_out(rows, out):
     # the scraper's own record, compressed (~12x smaller) so the repo stays small
     with gzip.open(out + ".json.gz", "wt", encoding="utf-8", compresslevel=9) as fh:
         json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"))
-    write_site_data(rows, SITE_DATA)
+    luxe = [r for r in rows if is_luxe(r)]
+    main = [r for r in rows if not is_luxe(r)] if LUXE_SEPARATE else rows
+    write_site_data(luxe, LUXE_DATA)  # Luxe first: this call also writes docs/crafts.json, which must end up from the main list
+    write_site_data(main, SITE_DATA)
     write_brand_data(rows)
     print(f"\n{len(rows)} products -> {out}.json.gz / {out}.csv")
     for src in sorted({r["source"] for r in rows}):
@@ -1940,6 +1960,24 @@ def group_colours(rows):
 
 FIRST_PART = 1500
 SITE_DATA = "docs/products.json"   # what the website loads
+LUXE_DATA = "docs/luxe.json"       # 25 Dec: Luxe section, same format as products.json
+# Luxe = a designer label below, or any product priced at/above LUXE_MIN_PRICE.
+LUXE_SOURCES = {
+    "Manish Malhotra", "Tarun Tahiliani", "Rahul Mishra", "Raw Mango", "Ridhi Mehra",
+    "Papa Don't Preach", "Sheetal Batra",
+    "Amit Aggarwal", "Dhruv Kapoor", "JADE by Monica and Karishma", "Jayanti Reddy", "Kresha Bajaj",
+    "Mishru", "Nikasha", "Payal Singhal", "Rimzim Dadu", "Rohit Bal", "Seema Gujral",
+    "Shantanu & Nikhil", "Torani", "Varun Bahl", "Itrh", "Aisha Rao",
+}
+LUXE_MIN_PRICE = 25000  # PLACEHOLDER until Garima confirms the price floor
+# Garima: Luxe products show ONLY in the Luxe section. Keep False until chat A's Luxe page
+# is live (else designer pieces vanish from the site with nowhere to show); then set True.
+LUXE_SEPARATE = False
+
+
+def is_luxe(r):
+    return r.get("source") in LUXE_SOURCES or (r.get("price") or 0) >= LUXE_MIN_PRICE
+
 
 
 def write_site_data(rows, path):
