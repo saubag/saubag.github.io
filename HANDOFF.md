@@ -135,7 +135,8 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
   with an item word in the title/type, overrides the title rule. The photo alone never moves a garment (it reads blouses as innerwear, folded sarees as bags).
 - GARIMA'S RULE (told before, repeated 25 Dec): the photo check must ACT, never only report. Its flags get fixed in the rules or in the data the same day.
   Flags left after 25 Dec are photo mistakes (dupattas on models read as kurta sets, skirts as tops): on 8,000 disagreements the title rules beat the photo on every pair.
-- "Other" is emptied by `place_other`: clothes sorted (polos, frocks, pavadais...), furniture / food / stationery / services hidden. Only swimwear and activewear stay there until Garima decides.
+- "Other" is emptied by `place_other`: clothes sorted (polos, frocks, pavadais...), furniture / food / stationery / services hidden. Swimwear and activewear stay on the site, in Other (Garima, 25 Dec: do not hide).
+- Category pages show women, men and kids together by default (Garima, 25 Dec: no women-only default).
 
 ## Fabrics + unstitched suits merged; Accessories clean-up (B, 25 Dec, Garima)
 - One category "Fabrics & unstitched suits". Type filter (`utype`) keeps Unstitched suits / Fabrics apart. Old ?cat=Fabrics links still work (core.js).

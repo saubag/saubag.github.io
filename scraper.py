@@ -1905,7 +1905,7 @@ def accessory_is_clothing(r):
 # (furniture, food, stationery, crockery, service charges, demo listings) is not shown.
 _OTHER_RULES = [(_R(p), c) for p, c in (
     (r"\bslips?\b|\bcamisoles?\b|\bnursing\s+covers?\b", "Innerwear"),
-    (r"\bswim\s?wear\b|\bswim\s?suits?\b|\bbikinis?\b|\bactive\s?wear\b", "Other"),   # kept in Other until Garima decides
+    (r"\bswim\s?wear\b|\bswim\s?suits?\b|\bbikinis?\b|\bactive\s?wear\b", "Other"),   # stay in Other: Garima, 25 Dec, do not hide
     (r"\b(neck\s?pieces?|lariats?|jaap\s+mala)\b", "Jewellery"),
     (r"\bfanny\s+packs?\b|\bvanity\b|\bwristlets?\b", "Bags"),
     (r"\bband\s?galas?\b|\bbundgalas?\b|\bboleros?\b|\btux(edos?)?\b", "Jackets & overlays"),
