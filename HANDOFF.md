@@ -207,3 +207,7 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 - `widen_gender`: ties, pocket squares, cufflinks and turbans are Men even if the brand never says so; "unisex" products show under Women and Men.
 - New accessory types: ties, pocket squares, cufflinks, turbans, card holders, gift sets, phone cords, kaleeras, bindis. New jewellery types: nose pins, ear chains, watches, charms, brooches.
 - If a Type filter's "Others" gets large, add the missing type in ATTR_RULES (atype / jtype / ntype).
+
+## Shops sorted by their own sections (B, 25 Dec)
+- Sikh Accessories names products "Tie Product ID: 132", so `_SECTIONS` in scraper.py maps the shop's sections to category + gender. Food, prayer items,
+  utensils, beard care, kirpans and gatka gear are hidden. Use the same table for another shop whose names say little but whose sections are clear.

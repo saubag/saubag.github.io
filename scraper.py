@@ -1109,7 +1109,7 @@ ATTR_RULES.update({
         ("Jewellery sets", r"(?:jewell?e?ry|necklaces?|chokers?|earr?ings?|bridal|kundan|polki|pendant|mala|haar|temple)\s+(?:gift\s+)?sets?|pitaara|"
                             r"(?:necklaces?|chokers?|pendants?|mala|haar)\s+(?:with|&|and|\+)\s+(?:\w+\s+)?(?:earr?ings?|jhumk[ai]s?|studs?)|\bcombos?\b"),
         ("Earrings", r"earr?ings?|jh?umk[ai]s?(?!.*neck)|studs?\b|chand\s?bal\w*|dangl(?:er)?s?\b|dangles?\b|hoops?\b|bugadi|ear\s?cuffs?|\bbalis?\b|drops\b|sui\s?dhaga"),
-        ("Necklaces", r"necklaces?|neck\s?pieces?|chokers?|\bmala\b|\bhaa?ra?m?\b|pend[ae]nts?|lariats?|mangalsutras?|hasli|chains?\b"),
+        ("Necklaces", r"necklaces?|kaintha|neck\s?pieces?|chokers?|\bmala\b|\bhaa?ra?m?\b|pend[ae]nts?|lariats?|mangalsutras?|hasli|chains?\b"),
         ("Rings", r"(?<!nose\s)rings?\b"),
         ("Headpieces", r"maang|mang\s?tikka|tikkas?|matha\s?patti|passa|jhoomar|head\s?pieces?|borla|sheesh\s?(?:phool|patti)|hair\s?pins?|head\s?bands?|juda\b|jada\b|billais?|gajras?|tiaras?|mang\s?tikk?as?|pasa\b"),
         ("Ear chains (maatal)", r"maa?tt?als?|(?:ear|kaan)\s?chains?"),
@@ -1118,7 +1118,7 @@ ATTR_RULES.update({
         ("Kamar bandh", r"kamar\s?bandh?|kamarband|waist\s?(belts?|chains?)|kardhani|tagdi"),
         ("Haath phool", r"ha+th\s?ph?ool|hathphool|hand\s?harness"),
         ("Anklets", r"anklets?|payals?|pajeb"),
-        ("Bracelets", r"bracelets?|cuffs?\b"),
+        ("Bracelets", r"bracelets?|wedding\s+ga+n+a|cuffs?\b"),
         ("Bangles", r"bangles?|kadas?\b|karas?\b|chudi|choodi"),
         ("Charms & beads", r"charms?|ceramic\s+beads?"),
     ],
@@ -1141,7 +1141,8 @@ ATTR_RULES.update({
         ("Ties & bow ties", r"neck[\s-]?ties?|ascots?|cravats?|(?<!hair\s)(?<!side\s)(?<!waist\s)ties?\b(?!\s*-?\s*(?:up|dye|&|and\s+dye))"),
         ("Pocket squares", r"pocket[\s-]?squares?"),
         ("Cufflinks & buttons", r"cuff\s?links?|kurta\s+buttons?|buttons?\s+sets?|sherwani\s+buttons?"),
-        ("Turbans & safas", r"turbans?(?!\s?(?:bands?|pins?|needles?))|pagris?|pagdis?|safas?|dastars?|patkas?|parnas?|dumall?as?|topis?"),
+        ("Turbans & safas", r"turbans?(?!\s?(?:bands?|pins?|needles?))|pagris?|pagdis?|safas?|dastars?|patkas?|parnas?|dumall?as?|topis?|baaj|salai|thatha|fift(?:y|iyan)|malmal\s+f74"),
+        ("Kalgi & sehra", r"kalgis?|sehras?"),
         ("Card & passport holders", r"(?:card|passport)\s?holders?"),
         ("Phone cords & straps", r"phone\s?(?:cords?|straps?|&)|bead(?:ed)?\s?cords?|threadwrapped\s?cords?|cords?\b"),
         ("Kaleeras", r"kalee?ra\w*|kali?ra\w*"),
@@ -2213,6 +2214,49 @@ def widen_gender(r):
         r["gender"] = "Women|Men"
 
 
+# Shops whose own sections are clearer than their product names ("Tie Product ID: 132", "Kara Product ID-114"):
+# section -> (category, gender). First match wins; sections not listed go by the normal rules. Hand fixes still win.
+_SECTIONS = {"Sikh Accessories": [(_R(a), c, g) for a, c, g in [
+    # not clothes or accessories: prayer items, food, kitchen, beard care, underwear, blades and combat sticks
+    (r"kirpan|gatra|gatka|rumala|pleasantino|utensils|shahi chithi|chaur|chabba|hazooria|wedding (thali|kauli|garvi|glass|chowki)|masale|"
+     r"dry fruit|papad|pickles|snacks|sweet box|golden temple|gutka|nishan sahib|beard|kachera|simrana|surmedani|^general$", "Home & gifts", "Women"),
+    (r"turban|malmal f74|patka|parna|dumala|fift[iy]|thatha|baaj|stocking cap|combo packs|kalgi|sehra|brooches for men|^ties$|cravats", "Accessories", "Men"),
+    (r"wedding brooches|^kanga$", "Accessories", "Women|Men"),
+    (r"chura cover", "Accessories", "Women"),
+    (r"^kara$|wedding gaana", "Jewellery", "Women|Men"),
+    (r"kaintha|groom mala|milni mala", "Jewellery", "Men"),
+    (r"pashmina shawls", "Dupattas", "Women|Men"),
+    (r"nihang chola", "Kurtas", "Men"),
+    (r"kurta pajama", "Kurta sets", "Men"),
+    (r"^short kurta$", "Kurtas", "Men"),
+    (r"^hoodies$", "Unstitched suits", "Women"),   # filed there by the shop: ladies' suit and kurti material
+]]}
+
+
+def by_section(r):
+    """Category and gender from the shop's own section, for shops in _SECTIONS."""
+    title, section = r.get("title") or "", r.get("product_type") or ""
+    if r.get("source") in _SECTIONS and re.search(r"\bpalki\b", title, re.I):
+        section = "General"   # garlands for the palki: a prayer item
+    for rx, cat, gender in _SECTIONS.get(r.get("source"), ()):
+        if not rx.search(section):
+            continue
+        if re.search(r"\btest+\b", title, re.I) or not r.get("price"):
+            cat = "Home & gifts"
+        if cat == "Kurtas" and re.search(r"\bwith\b.*\bpa(j|y)am", title, re.I):
+            cat = "Kurta sets"
+        men, women = (re.search(w, title, re.I) for w in (r"(?<![a-z])(men|men['\u2019]?s|gents)\b", r"\b(women|ladies)\b"))
+        if re.search(r"\b(kids?|baby(?!\s+(pink|blue)))\b", f"{title} {section}", re.I):
+            gender = "Kids"
+        elif women and not men:
+            gender = "Women"
+        elif men and not women:
+            gender = "Men"
+        r["category"], r["gender"] = cat, gender
+        return True
+    return False
+
+
 _MEN_BRANDS = set()
 _KID_BRANDS = set()
 BRAND_LINES = "data/brand_lines.json"
@@ -2265,7 +2309,8 @@ def settle(r):
             r["category"] = "Footwear"      # "Gold Studded Lace Wedge"
     if r["category"] == "Home & gifts" and not ov:
         r["category"] = not_home_after_all(r) or ("Other" if park_in_other(r) else r["category"])
-    widen_gender(r)
+    if ov or not by_section(r):
+        widen_gender(r)
     r.pop("utype", None)
     if r["category"] in ("Fabrics", UNSTITCHED):
         r["utype"], r["category"] = r["category"], FABRIC_CAT
