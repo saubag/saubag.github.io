@@ -255,19 +255,33 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---------------- header: Categories / Brands tabs with a thumbnail row (Myntra-style) ---------------- */
+// women-only categories never shown under Men, even if a product is mis-tagged
+const MEN_NOT = new Set(["Sarees", "Lehengas", "Dresses", "Skirts", "Dupattas", "Jewellery", "Co-ord sets", "Fabrics"]);
 function renderThumbs(cc, used) {
   const nav = $("catnav"); if (!nav) return;
-  const any = pickImg(q => !!q.image, used);
-  const cats = `<a class="th" href="#/shop"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All styles</a>` +
-    HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c, used);
-      return `<a class="th" href="${shopLink({ cat: c })}"><span class="ti">${p ? imgTag(p.image, "") : ""}</span>${esc(catLabel(c))}</a>`; }).join("");
+  // gender tabs (Women | Men | Kids): category counts per gender from the product data
+  const G = ["Women", "Men", "Kids"], gc = Object.fromEntries(G.map(g => [g, {}])), gt = { Women: 0, Men: 0, Kids: 0 };
+  for (const p of ALL) { if (!p.inStock) continue; const g = (p.A.gender && p.A.gender[0]) || "Women"; if (!gc[g]) continue; gc[g][p.category] = (gc[g][p.category] || 0) + 1; gt[g]++; }
+  const panel = g => {
+    const any = pickImg(q => ((q.A.gender && q.A.gender[0]) || "Women") === g && !!q.image, used);
+    const cats = Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other" && !(g === "Men" && MEN_NOT.has(c))).sort((x, y) => {
+      const ix = HOME_CATS.indexOf(x), iy = HOME_CATS.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || gc[g][y] - gc[g][x]; });
+    return `<a class="th" href="${shopLink({ a: "gender:" + g })}"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All ${g.toLowerCase()}</a>` +
+      cats.map(c => { const p = pickImg(q => q.category === c && ((q.A.gender && q.A.gender[0]) || "Women") === g, used);
+        return `<a class="th" href="${shopLink({ cat: c, a: "gender:" + g })}"><span class="ti">${p ? imgTag(p.image, "") : ""}</span>${esc(catLabel(c))}</a>`; }).join("");
+  };
   const brands = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 40).map(b =>
       `<a class="th" href="#/brand/${esc(b.slug)}"><span class="ti logo-ti">${logoTag(b)}</span>${esc(b.n)}</a>`).join("") +
     `<a class="th" href="#/brands"><span class="ti more-ti">All</span>All brands</a>`;
-  nav.innerHTML = `<div class="thumbs" data-panel="cats">${cats}</div><div class="thumbs" data-panel="brands" hidden>${brands}</div>`;
-  const tabs = document.querySelectorAll("nav.top .tab");
-  tabs.forEach(t => t.onclick = () => {
-    tabs.forEach(x => x.setAttribute("aria-pressed", x === t));
-    nav.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
+  nav.innerHTML = G.map((g, i) => `<div class="thumbs" data-panel="g-${g}"${i ? " hidden" : ""}>${panel(g)}</div>`).join("") +
+    `<div class="thumbs" data-panel="brands" hidden>${brands}</div>`;
+  const tabs = document.querySelectorAll("nav.top .tab[data-tab]");
+  tabs.forEach(t => {
+    const g = t.dataset.tab.startsWith("g-") ? t.dataset.tab.slice(2) : null;
+    t.hidden = !!g && g !== "Women" && !gt[g];
+    t.onclick = () => {
+      tabs.forEach(x => x.setAttribute("aria-pressed", x === t));
+      nav.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
+    };
   });
 }

@@ -25,6 +25,8 @@ const rs = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const split = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 
 let ALL = [];
+// Luxe (25 Dec): designer list loaded only when #/luxe opens; ALL/BY_I point at whichever list is on screen
+let MAIN = [], LUXE = null, LUXE_LOADING = null, MODE = "main";
 const st = { cats: new Set(), brands: new Set(), price: "all", disc: 0, sizes: new Set(), colours: new Set(), stock: true, q: "", sort: "rel", shown: PAGE_SIZE, bq: "", allBrands: false, attr: {} };
 let META = { labels: {}, order: {}, groupsFor: {} };  // Indian-wear detail groups, from products.json
 // Shopify images can be resized by the CDN: ask for ~500px instead of full size
@@ -79,13 +81,15 @@ async function load() {
   } catch (e) {}
   let started = false;
   const start = list => {
-    ALL = list; BY_I = list;
+    MAIN = list;
+    if (MODE === "main") { ALL = list; BY_I = list; }
     if (!started) {
       started = true;
       bind(); cmpBind(); simBind();
       window.addEventListener("hashchange", route);
       route();
-    } else if (VIEW === "home") renderHome();
+    } else if (MODE === "luxe") {}
+    else if (VIEW === "home") renderHome();
     else if (VIEW === "shop") render();
     cmpRestore();
   };
@@ -105,6 +109,31 @@ async function load() {
     if (!started) { $("title").textContent = "Couldn't load products"; $("sub").textContent = "The product file is missing or unreadable."; }
   }
   $("loading").hidden = true;
+}
+
+/* ---------------- Luxe: separate product list ---------------- */
+function resetFilters() {
+  st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {}; st.price = "all"; st.disc = 0; st.q = ""; st.shown = PAGE_SIZE; $("q").value = "";
+}
+function setMode(m) {
+  if (m === MODE) return;
+  MODE = m;
+  const list = m === "luxe" ? (LUXE || []) : MAIN;
+  ALL = list; BY_I = list;
+  resetFilters();
+  cmpRestore();
+  if (m === "luxe") loadLuxe();
+}
+function loadLuxe() {
+  if (LUXE_LOADING) return LUXE_LOADING;
+  const opts = { cache: "no-cache" };
+  const use = d => { if (!d || !d.p) return; LUXE = parseCompact(d); if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); document.title = `Luxe | ${SITE_NAME}`; } } };
+  LUXE_LOADING = (async () => {
+    const full = fetch("luxe.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
+    use(await fetch("luxe-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null));
+    use(await full);
+  })();
+  return LUXE_LOADING;
 }
 
 /* ---------------- compare (up to 4 styles) ---------------- */
@@ -178,13 +207,16 @@ function route() {
   const [path, qs] = h.split("?");
   const params = new URLSearchParams(qs || "");
   let view = "home", brand = null;
-  if (path === "shop") view = "shop";
+  const luxe = path === "luxe";
+  setMode(luxe ? "luxe" : "main");
+  if (path === "shop" || luxe) view = "shop";
   else if (path === "brands") view = "brands";
   else if (path.startsWith("brand/")) { view = "shop"; brand = BRAND_BY[decodeURIComponent(path.slice(6))] || null; }
   else if (new URLSearchParams(location.search).get("category")) { view = "shop"; params.set("cat", new URLSearchParams(location.search).get("category")); }
   VIEW = view;
   ["home", "brands", "shop"].forEach(v => $("view-" + v).hidden = v !== view);
-  const cur = brand ? "brands" : view;
+  const cur = luxe ? "luxe" : brand ? "brands" : view;
+  $("luxehead").hidden = !luxe;
   document.querySelectorAll("nav.top a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (view === "shop") {
     const fromLink = brand || [...params.keys()].length;
@@ -200,6 +232,7 @@ function route() {
     }
     renderBrandHead(brand);
     render();
+    if (luxe) document.title = `Luxe | ${SITE_NAME}`;
   } else if (view === "home") { renderHome(); document.title = `${SITE_NAME} | India's ethnic-wear brands, in one place`; }
   else { renderBrandsPage(); document.title = `Brands | ${SITE_NAME}`; }
   if (route.last !== location.hash) window.scrollTo(0, 0);
