@@ -115,7 +115,8 @@ D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user acc
 ## Luxe section (C, 25 Dec) – chat A builds the page
 Garima's decisions: Luxe = designer labels + a price floor; Luxe products show ONLY in Luxe; chat A builds the page.
 - Data (C, done): `scraper.py` writes `docs/luxe.json` + `docs/luxe-first.json`, same compact format as products.json (`parseCompact` reads it).
-  Rule: `LUXE_SOURCES` (23 labels) or price >= `LUXE_MIN_PRICE` (Rs 25,000 is a placeholder, Garima to confirm).
+  Rule: `LUXE_SOURCES` (25 labels) or price at/above the category floor in `LUXE_MIN_PRICE`
+  (Garima: kurtas and kurta sets Rs 25,000, sarees Rs 1,00,000, lehengas Rs 3,00,000; other categories by label only).
 - Page (A): `#/luxe` route + a Luxe link in the header; load luxe-first.json, then luxe.json, only when Luxe is opened.
   The Shop grid and filters should work on the Luxe list while Luxe is open and go back to the main list on leaving.
 - `LUXE_SEPARATE` is False, so designer pieces stay on the main pages for now. Set it to True only once the Luxe page is live.

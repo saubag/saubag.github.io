@@ -281,6 +281,8 @@ SOURCES = [
     {"source": "Varun Bahl", "type": "shopify", "base": "https://varunbahl.com"},
     {"source": "Itrh", "type": "shopify", "base": "https://itrh.co"},
     {"source": "Aisha Rao", "type": "shopify", "base": "https://aisharao.com"},
+    {"source": "Punit Balana", "type": "shopify", "base": "https://www.punitbalana.in"},
+    {"source": "Gaurav Gupta", "type": "shopify", "base": "https://gauravguptastudio.com"},
     {"source": "The House of Rare", "type": "shopify", "base": "https://thehouseofrare.com"},
     {"source": "Prashanti Sarees", "type": "shopify", "base": "https://prashantisarees.com"},
     {"source": "Fabindia", "type": "shopify", "base": "https://fabindia.com"},
@@ -1961,22 +1963,26 @@ def group_colours(rows):
 FIRST_PART = 1500
 SITE_DATA = "docs/products.json"   # what the website loads
 LUXE_DATA = "docs/luxe.json"       # 25 Dec: Luxe section, same format as products.json
-# Luxe = a designer label below, or any product priced at/above LUXE_MIN_PRICE.
+# Luxe = a designer label below, or a product priced at/above its category's floor in LUXE_MIN_PRICE.
 LUXE_SOURCES = {
     "Manish Malhotra", "Tarun Tahiliani", "Rahul Mishra", "Raw Mango", "Ridhi Mehra",
     "Papa Don't Preach", "Sheetal Batra",
     "Amit Aggarwal", "Dhruv Kapoor", "JADE by Monica and Karishma", "Jayanti Reddy", "Kresha Bajaj",
     "Mishru", "Nikasha", "Payal Singhal", "Rimzim Dadu", "Rohit Bal", "Seema Gujral",
-    "Shantanu & Nikhil", "Torani", "Varun Bahl", "Itrh", "Aisha Rao",
+    "Shantanu & Nikhil", "Torani", "Varun Bahl", "Itrh", "Aisha Rao", "Punit Balana", "Gaurav Gupta",
 }
-LUXE_MIN_PRICE = 25000  # PLACEHOLDER until Garima confirms the price floor
+# Garima, 25 Dec: price floors per category; every other category gets into Luxe by label only.
+LUXE_MIN_PRICE = {"Kurtas": 25000, "Kurta sets": 25000, "Sarees": 100000, "Lehengas": 300000}
 # Garima: Luxe products show ONLY in the Luxe section. Keep False until chat A's Luxe page
 # is live (else designer pieces vanish from the site with nowhere to show); then set True.
 LUXE_SEPARATE = False
 
 
 def is_luxe(r):
-    return r.get("source") in LUXE_SOURCES or (r.get("price") or 0) >= LUXE_MIN_PRICE
+    if r.get("source") in LUXE_SOURCES:
+        return True
+    floor = LUXE_MIN_PRICE.get(r.get("category"))
+    return floor is not None and (r.get("price") or 0) >= floor
 
 
 
