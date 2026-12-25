@@ -490,3 +490,13 @@
     .hero.evergreen .hsub { font-size: 17px; line-height: 1.5; }
   }
   @media (max-width: 560px) { .slide .cap { flex-direction: column; align-items: flex-start; gap: 2px; } .slide .cap b { font-size: 24px; } }
+
+  /* ===== Luxe ===== */
+  nav.top .luxe-tab { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: var(--serif); font-size: 19px; font-style: italic; color: var(--gold-text); }
+  nav.top .luxe-tab[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .luxehead { text-align: center; padding: clamp(28px, 4vw, 56px) 20px; margin-bottom: 18px; border-radius: 22px; color: #F6EBDD;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--gold) 28%, transparent), transparent 60%), #1C1418; }
+  .luxehead .eyebrow { color: var(--gold); margin-bottom: 6px; }
+  .luxehead h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(44px, 4.5vw, 84px); letter-spacing: .04em; color: #F7DC8E; }
+  .luxehead p:last-child { max-width: 36em; margin: 10px auto 0; font-size: 16px; line-height: 1.5; color: #E7D9C8; }
+  nav.top .luxe-tab, nav.top .luxe-tab[aria-current="page"] { background: none; }
