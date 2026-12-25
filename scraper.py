@@ -525,7 +525,7 @@ _G = {
     "lehenga": _R(r"\blehe?n?ga|\bghagras?\b|\bchaniya\b"),
     "saree": _R(r"\bsarees?\b|\bsaris?\b"),
     "material": _R(r"\bdress\s?materials?\b|\bsuit\s?(materials?|pieces?|fabric)\b|\bunstitched\b|\bsemi[- ]?stitched\b"),
-    "kurta": _R(r"\b(kurtas?|kurtis?|anarkalis?|kameez|angrakhas?|kaftans?|afghani|chogas?|pherans?|phirans?)\b"),
+    "kurta": _R(r"\b(kurtas?|kurtis?|anarkalis?|kameez|angrakhas?|ka+ftans?|chaugas?|afghani(?!\s+(pants?|trousers?|salwars?|shalwars?|bottoms?))|chogas?|pherans?|phirans?)\b"),
     "suit": _R(r"\bpant\s?suits?\b|\b(salwar\s+)?suits?\b|\bpatiala\b"),
     "top": _R(r"\b(tops?|shirts?|sweaters?|sweatshirts?|pullovers?|hoodies?|tunics?|blouses?|crop|peplums?|cuffs?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
     "bottom": _R(r"\b(pants?|palazzos?|plazzos?|pallazos?|trousers?|sharara|gharara|salwar|churidars?|skirts?|dhoti|leggings?|"
@@ -626,8 +626,9 @@ def _what(text):
             return "Kurta sets"
         if re.search(r"\bsets?\b", t, re.I) and not _MULTIPACK.search(t):
             return "Kurta sets" if re.search(r"\b(salwar|sharara|gharara|farshi|farsi|churidars?|patiala)\b", t, re.I) or g["dupatta"] else "Co-ord sets"
-        if re.search(r"\b(salwar|sharara|gharara)\b.*\b(with|&|and)\b|\b(with|&|and)\b.*\b(salwar|sharara|gharara)\b", t, re.I):
-            return "Kurta sets"
+        if re.search(r"\b(salwar|sharara|gharara)\b", t, re.I) and (
+                g["dupatta"] or re.search(r"\b(tops?|choli|blouse|tunic|kurti|yoke|bottom|neck|neckline|v-neck|sleeves?|material|unstitched)\b", t, re.I)):
+            return "Kurta sets"  # "Sharara with Dupatta"; not "Sharara With Pleats" (25 Dec)
         return "Skirts" if re.search(r"\bskirts?\b", t, re.I) else "Pants"
     return None
 
@@ -1712,6 +1713,8 @@ def write_out(rows, out):
             r["category"] = "Kidswear"
         elif r["category"] == "Other":
             r["category"] = placed_from_description_or_photo(r) or "Other"
+        if not ov and r["source"] == "Shrus" and r["category"] == "Pants" and re.search(r"\bsalwar\b", r.get("title") or "", re.I):
+            r["category"] = "Kurta sets"  # Shrus calls its salwar suits "Salwar"
         if not ov and r.get("url") in _photo_fix():
             r["category"] = _PHOTO_FIX[r["url"]]  # trained photo, only for pairs where it beat the title rules
         set_gender(r)
