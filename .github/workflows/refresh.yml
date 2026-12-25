@@ -13,7 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: refresh
+  # pushes have their own queue: in a shared one, every push cancelled the waiting full refresh (25 Dec)
+  group: ${{ github.event_name == 'push' && 'refresh-push' || 'refresh' }}
   cancel-in-progress: false
 
 jobs:
