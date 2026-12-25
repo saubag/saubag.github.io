@@ -123,3 +123,11 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
 - (was) `LUXE_SEPARATE` False, so designer pieces stayed on the main pages. Set it to True only once the Luxe page is live.
   Before that, check what reads products.json only: brand pages, compare, similar styles, and golive.py's landing pages.
 - Preview first, then ask Garima before going live.
+
+## Category clean-up (C, 25 Dec, from Garima's cheapest-first check)
+- New category "Unstitched suits": unstitched suits, dress material, kurta material (`is_unstitched`). Semi-stitched stays in its garment category.
+  Listed in CATEGORIES, CATEGORY_ORDER (core.js) and HOME_CATS (layout.js), live and preview.
+- Off the site: baby care and the whole "Oh Baby" infant line, slips, perfume, test listings, add-on services, gift wrap (`_NOT_PRODUCT`, `_BABY_CARE`, `_slip_only`).
+- Nalli items tagged "International" (London / Dallas stock) are dropped: dollar prices showed as rupees.
+- "3 piece" alone no longer means kurta set. A sure photo (>= 90%) of jewellery, footwear or home goods beats noisy tags when the title names no garment (`photo_says_not_clothes`).
+- Quick check after any rule change: sort each category by price, low to high, and read the first 10.
