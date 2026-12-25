@@ -182,3 +182,6 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 - To work on the data: `curl -L -o data/listings.json.gz https://github.com/saubag/saubag.github.io/releases/download/product-data/listings.json.gz`
 - Clone with `git clone --depth 1`: the full history is the 2.7 GB.
 - A refresh re-applies the rules if scraper.py or data/ changed while it was running, so it no longer publishes old categories over new ones.
+
+## Side folder: docs/french (not part of saubag)
+- `docs/french/` is Garima's separate French course (saubag.in/french), owned by its own chat. Other chats: don't edit or remove it. It uses its own Firebase project (french-course), not saubag's accounts.

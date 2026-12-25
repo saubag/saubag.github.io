@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Learners</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<header><div class="wrap"><h1>Learners</h1><p style="margin:0">Who is using the French course, and how far each person has got.</p></div></header>
+<main class="wrap">
+<p id="msg" class="mut">Loading…</p>
+<p><button id="signin" hidden>Sign in with Google</button> <button id="signout" class="q" hidden>Sign out</button></p>
+<div id="out"></div>
+</main>
+<script type="module">
+import { ready, db, signIn, logOut, onUser } from "./fb.js";
+import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lv = l => l === "N" ? "Native" : (l || "–");
+const ago = d => { if (!d) return "–"; const m = Math.round((Date.now() - d) / 6e4); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+if (!ready) { $("msg").textContent = "Firebase isn't set up yet. Paste your settings into firebase-config.js."; }
+else {
+  $("signin").onclick = () => signIn().catch(() => { $("msg").textContent = "Sign-in didn't finish. Try again."; });
+  $("signout").onclick = () => logOut();
+  onUser(async u => {
+    $("out").innerHTML = "";
+    $("signin").hidden = !!u; $("signout").hidden = !u;
+    if (!u) { $("msg").textContent = "Sign in with the Google account you set as the creator."; return; }
+    $("msg").textContent = "Loading learners…";
+    try {
+      const snap = await getDocs(query(collection(db, "learners"), orderBy("lastActive", "desc")));
+      const rows = snap.docs.map(d => { const x = d.data(); return { ...x, t: x.lastActive?.toDate?.() || null, s: x.stats || {} }; });
+      const week = rows.filter(r => r.t && Date.now() - r.t < 7 * 864e5).length;
+      const units = rows.reduce((a, r) => a + (r.s.units || 0), 0);
+      $("msg").textContent = "Signed in as " + (u.email || "") + ".";
+      $("out").innerHTML = `<div class="cols"><div><b>${rows.length}</b>learners</div><div><b>${week}</b>active in the last 7 days</div><div><b>${units}</b>lessons done in total</div></div>
+      <div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Level</th><th>Lessons done</th><th>Cards learned</th><th>Cards started</th><th>Quizzes taken</th><th>Reads done</th><th>Last active</th></tr></thead><tbody>${
+        rows.map(r => `<tr><td>${esc(r.name || "–")}</td><td>${esc(r.email)}</td><td>${esc(lv(r.s.lvl))}</td><td>${r.s.units || 0}</td><td>${r.s.cards || 0}</td><td>${r.s.started || 0}</td><td>${r.s.quizzes || 0}</td><td>${r.s.reads || 0}</td><td>${esc(ago(r.t))}</td></tr>`).join("")
+      }</tbody></table></div>`;
+      if (!rows.length) $("out").innerHTML += `<p class="mut">No one has signed in yet.</p>`;
+    } catch (e) {
+      $("msg").textContent = e.code === "permission-denied" ? "This page is only for the site's creator." : "Couldn't load learners. Check your connection.";
+    }
+  });
+}
+</script>
+</body>
+</html>

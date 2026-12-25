@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>French from A1 to native</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1220);--ink:light-dark(#121826,#e7ebf4);--mut:light-dark(#5b6476,#9aa4b8);--line:light-dark(#e3e7ef,#243049);--soft:light-dark(#f3f6fb,#141c2f);--blue:#0055A4;--band:light-dark(#0055A4,#0b2c5c);--red:#EF4135;--ok:light-dark(#0f7b45,#4cc785)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:light-dark(var(--blue),#7fb2ff)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:22px 0 0}
+#acct{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;margin-bottom:6px}#acct button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600}
+footer{padding:28px 0 40px;font-size:14px}footer a{color:inherit}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.sub{opacity:.85;margin:6px 0 16px;font-size:15px}
+.ladder{display:flex;align-items:flex-end;gap:6px;height:190px}
+.step{flex:1;border:0;border-radius:8px 8px 0 0;background:rgba(255,255,255,.14);color:#fff;text-align:left;padding:8px;display:flex;flex-direction:column;justify-content:flex-start;min-height:44px}
+.step b{font-family:Outfit;font-size:20px;line-height:1}
+.step span{font-size:12px;opacity:.85}
+.step.on{background:#fff;color:var(--blue)}
+.step.on span{opacity:1}
+.step .pg{margin-top:auto;height:4px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.step.on .pg{background:#dbe6f5}
+.step .pg i{display:block;height:100%;background:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mut);padding:14px 12px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;min-height:44px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--red)}
+main{padding:22px 0 60px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.box{background:var(--soft);border-radius:12px;padding:16px}
+.box h3{font-size:18px;margin-bottom:8px}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+.lead{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;margin-bottom:16px}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Outfit;font-size:clamp(28px,4vw,40px);font-weight:800;color:light-dark(var(--blue),#7fb2ff)}
+.mut{color:var(--mut);font-size:14px}
+.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{perspective:1200px;max-width:640px;margin:8px auto 0}
+.face{min-height:260px;border-radius:16px;background:var(--band);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:0;width:100%;font-size:clamp(26px,4.5vw,40px);font-family:Outfit;font-weight:600;position:relative}
+.face.back{background:var(--bg);color:var(--ink);border:2px solid var(--blue)}
+.face small{font:500 13px Inter;opacity:.8;position:absolute;top:12px;left:16px}
+.face .hint{font:13px Inter;opacity:.75;position:absolute;bottom:12px}
+.conj{font:17px/1.6 Inter;text-align:left;border-collapse:collapse}
+.conj td{padding:2px 12px 2px 0}.conj td:first-child{color:var(--mut)}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:600;background:var(--soft);color:var(--ink)}
+.btn.p{background:var(--blue);color:#fff}.btn.r{background:var(--red);color:#fff}.btn.g{background:var(--ok);color:#fff}
+.stat{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:6px 0;font-size:14px;color:var(--mut)}
+.stat b{color:var(--ink)}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:44px}
+.opts button.ok{border-color:var(--ok);background:light-dark(#e7f6ee,#12301f)}
+.opts button.no{border-color:var(--red);background:light-dark(#fdeceb,#3a1615)}
+.q{font-size:20px;font-weight:600;margin:6px 0}
+.expl{background:var(--soft);border-left:4px solid var(--blue);padding:10px 12px;border-radius:6px;margin:8px 0}
+input[type=text]{font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;max-width:420px}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.keys button{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.item b{font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--blue)}
+table.prog{width:100%;border-collapse:collapse;font-size:15px}
+table.prog th,table.prog td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.prog th{color:var(--mut);font-weight:500;font-size:13px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.ladder{height:150px;gap:3px}.step{padding:6px 4px}.step b{font-size:16px}.step span{font-size:10px}.step .nm{display:none}}
+.scroll{overflow-x:auto}
+.units{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.unit{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:14px;text-align:left;min-height:44px}
+.unit b{font-family:Outfit;font-size:18px;display:block;margin:2px 0 4px}
+.unit.done{border-color:var(--ok)}
+.unit .n{font-size:13px;color:var(--mut)}
+.sec{margin:26px 0 0}.sec>h3{font-size:22px;margin-bottom:10px}
+.lines{display:grid;gap:8px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--soft);border-radius:10px;padding:10px 12px}
+.line .fr{font-size:18px}.line .en{color:var(--mut);font-size:15px;margin-top:2px}
+.say{border:0;background:none;color:light-dark(var(--blue),#7fb2ff);font-weight:600;min-height:36px;padding:4px 8px}
+table.voc{width:100%;border-collapse:collapse}table.voc td,table.voc th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.voc th{color:var(--mut);font-weight:500;font-size:13px}
+.ex{padding:12px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
+.ex .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ex .row button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px}
+.ex .row button.sel{border-color:var(--blue);background:light-dark(#e6effa,#132a4d)}
+.mk{font-size:14px;margin-top:6px}.mk.ok{color:var(--ok)}.mk.no{color:var(--red)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.face{transition:transform .15s}.face:active{transform:scale(.99)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<div id="acct"><span id="who">Progress saves in this browser.</span><button id="signin" hidden>Sign in with Google</button><button id="signout" hidden>Sign out</button></div>
+<h1>French, from A1 to native</h1>
+<p class="sub">A course in lessons, from your first words to native level. It opens at A1. Tap a level to switch every tab.</p>
+<div class="ladder" id="ladder"></div>
+</div></header>
+<nav><div class="wrap tabs" id="tabs"></div></nav>
+<main><div class="wrap" id="v"></div></main>
+<script src="lessons-A1.js"></script>
+<script src="lessons-A2.js"></script>
+<script src="lessons-B1.js"></script>
+<script src="lessons-B2.js"></script>
+<script src="lessons-C1.js"></script>
+<script src="lessons-C2.js"></script>
+<script src="lessons-N.js"></script>
+<script>
+{
+const LV=['A1','A2','B1','B2','C1','C2','N'];
+const L={
+A1:{name:'Découverte',hours:'60–100 h',mo:3,exam:'DELF A1',
+goals:['Introduce yourself and others, and say where you live and work','Ask and answer simple questions about people, places and things','Order food, buy a ticket, ask prices and times','Fill in a simple form and write a short postcard','Understand slow, clear speech on familiar topics'],
+gram:['Articles un/une/des, le/la/l\'/les','Gender and plural of nouns','être and avoir, present tense','Regular -er, -ir, -re verbs, present','Negation ne… pas','Questions: est-ce que, inversion, question words','Adjective agreement and position','Possessives mon/ma/mes…','à/en/au with cities and countries','Partitive du/de la/des','il y a, numbers, telling the time']},
+A2:{name:'Survie',hours:'160–200 h',mo:7,exam:'DELF A2',
+goals:['Talk about past events and habits','Describe your routine, family, studies and job','Handle shops, travel, appointments and the doctor','Write a short email or message','Understand short announcements and simple news headlines'],
+gram:['Passé composé with avoir and être, agreement','Imparfait, and imparfait vs passé composé','Futur proche (aller + infinitive)','Futur simple','Pronominal verbs (se lever…)','Object pronouns le/la/les, lui/leur','y and en','Comparatives and superlatives','Relative pronouns qui and que','depuis, il y a, pendant','Imperative']},
+B1:{name:'Seuil',hours:'350–400 h',mo:13,exam:'DELF B1',
+goals:['Tell a story and give reasons and opinions','Deal with most travel and work situations','Follow the main points of news on familiar topics','Write a connected text: a letter, a blog post, a short opinion'],
+gram:['Conditionnel présent','Si-clauses: si + présent, si + imparfait','Plus-que-parfait','Relatives dont, où, ce qui, ce que','Double pronouns (je le lui donne)','Gérondif (en + -ant)','Reported speech in the present','Past participle agreement after avoir','Intro to the passive','First look at the subjonctif after il faut que']},
+B2:{name:'Avancé',hours:'550–650 h',mo:22,exam:'DELF B2',
+goals:['Discuss abstract and technical topics in your field','Argue a point of view with pros and cons','Talk with native speakers without strain on either side','Write detailed essays and formal letters'],
+gram:['Subjonctif présent: necessity, emotion, doubt','Conjunctions + subjunctive (bien que, pour que, avant que)','Conditionnel passé, si + plus-que-parfait','Reported speech in the past (concordance des temps)','Passive voice','lequel, auquel, duquel','Connectors of cause, consequence, opposition, concession','Participe présent']},
+C1:{name:'Autonome',hours:'800–1,000 h',mo:33,exam:'DALF C1',
+goals:['Understand long, demanding texts and implied meaning','Speak fluently without searching for words','Use French flexibly for work and study','Write clear, well-structured syntheses and essays'],
+gram:['Subjonctif passé','Indicative vs subjunctive nuances','Passé simple (to read literature)','Ne explétif','Mise en relief (c\'est… qui/que)','Journalistic conditional (aurait démissionné)','Agreement of pronominal past participles','faire / laisser + infinitive','Adjectif verbal vs participe présent','Nominalisation for formal writing']},
+C2:{name:'Maîtrise',hours:'1,000–1,200 h',mo:40,exam:'DALF C2',
+goals:['Understand virtually everything heard or read','Summarise and rebuild arguments from several sources','Express fine shades of meaning precisely','Move easily between literary, formal and familiar registers'],
+gram:['Imparfait and plus-que-parfait du subjonctif (recognition)','Passé antérieur','Literary inversion (peut-être a-t-il…)','Figures of style (litote, oxymore…)','tout / quelque / même agreement','Register shifts: soutenu, courant, familier','Complex concordance des temps']},
+N:{name:'Natif',hours:'1,200 h + immersion',mo:0,exam:'',
+goals:['Follow fast, colloquial speech and regional accents','Understand slang, verlan, jokes and wordplay','Catch cultural references in films, TV and the press','Switch register naturally, as natives do'],
+gram:['Spoken French: dropped ne (je sais pas → chais pas)','on for nous, t\'es, y a','Verlan (meuf, relou, chelou)','Idioms and expressions imagées','Regional and Francophone variants (Québec, Belgique, Afrique)']}
+};
+const TENSES={pres:'présent',pc:'passé composé',imp:'imparfait',fut:'futur simple',cond:'conditionnel présent',pqp:'plus-que-parfait',subj:'subjonctif présent',condp:'conditionnel passé',subjp:'subjonctif passé'};
+const NEWT={A1:['pres'],A2:['pres','pc','imp','fut'],B1:['cond','pqp'],B2:['subj','condp'],C1:['subjp'],C2:[],N:[]};
+const A1V=['être','avoir','aller','faire','parler','finir','vendre','venir','prendre','vouloir','pouvoir','devoir','savoir','dire'];
+// verb: present | future stem | past participle | aux | subjunctive | english
+const VB=`être|suis,es,est,sommes,êtes,sont|ser|été|a|sois,sois,soit,soyons,soyez,soient|to be
+avoir|ai,as,a,avons,avez,ont|aur|eu|a|aie,aies,ait,ayons,ayez,aient|to have
+aller|vais,vas,va,allons,allez,vont|ir|allé|e|aille,ailles,aille,allions,alliez,aillent|to go
+faire|fais,fais,fait,faisons,faites,font|fer|fait|a|fasse,fasses,fasse,fassions,fassiez,fassent|to do / make
+parler|parle,parles,parle,parlons,parlez,parlent|parler|parlé|a|parle,parles,parle,parlions,parliez,parlent|to speak
+finir|finis,finis,finit,finissons,finissez,finissent|finir|fini|a|finisse,finisses,finisse,finissions,finissiez,finissent|to finish
+vendre|vends,vends,vend,vendons,vendez,vendent|vendr|vendu|a|vende,vendes,vende,vendions,vendiez,vendent|to sell
+venir|viens,viens,vient,venons,venez,viennent|viendr|venu|e|vienne,viennes,vienne,venions,veniez,viennent|to come
+prendre|prends,prends,prend,prenons,prenez,prennent|prendr|pris|a|prenne,prennes,prenne,prenions,preniez,prennent|to take
+vouloir|veux,veux,veut,voulons,voulez,veulent|voudr|voulu|a|veuille,veuilles,veuille,voulions,vouliez,veuillent|to want
+pouvoir|peux,peux,peut,pouvons,pouvez,peuvent|pourr|pu|a|puisse,puisses,puisse,puissions,puissiez,puissent|to be able to
+devoir|dois,dois,doit,devons,devez,doivent|devr|dû|a|doive,doives,doive,devions,deviez,doivent|to have to / owe
+savoir|sais,sais,sait,savons,savez,savent|saur|su|a|sache,saches,sache,sachions,sachiez,sachent|to know (a fact)
+dire|dis,dis,dit,disons,dites,disent|dir|dit|a|dise,dises,dise,disions,disiez,disent|to say
+voir|vois,vois,voit,voyons,voyez,voient|verr|vu|a|voie,voies,voie,voyions,voyiez,voient|to see
+mettre|mets,mets,met,mettons,mettez,mettent|mettr|mis|a|mette,mettes,mette,mettions,mettiez,mettent|to put
+partir|pars,pars,part,partons,partez,partent|partir|parti|e|parte,partes,parte,partions,partiez,partent|to leave
+connaître|connais,connais,connaît,connaissons,connaissez,connaissent|connaîtr|connu|a|connaisse,connaisses,connaisse,connaissions,connaissiez,connaissent|to know (a person, place)
+croire|crois,crois,croit,croyons,croyez,croient|croir|cru|a|croie,croies,croie,croyions,croyiez,croient|to believe
+boire|bois,bois,boit,buvons,buvez,boivent|boir|bu|a|boive,boives,boive,buvions,buviez,boivent|to drink
+écrire|écris,écris,écrit,écrivons,écrivez,écrivent|écrir|écrit|a|écrive,écrives,écrive,écrivions,écriviez,écrivent|to write
+lire|lis,lis,lit,lisons,lisez,lisent|lir|lu|a|lise,lises,lise,lisions,lisiez,lisent|to read
+recevoir|reçois,reçois,reçoit,recevons,recevez,reçoivent|recevr|reçu|a|reçoive,reçoives,reçoive,recevions,receviez,reçoivent|to receive
+vivre|vis,vis,vit,vivons,vivez,vivent|vivr|vécu|a|vive,vives,vive,vivions,viviez,vivent|to live
+ouvrir|ouvre,ouvres,ouvre,ouvrons,ouvrez,ouvrent|ouvrir|ouvert|a|ouvre,ouvres,ouvre,ouvrions,ouvriez,ouvrent|to open
+tenir|tiens,tiens,tient,tenons,tenez,tiennent|tiendr|tenu|a|tienne,tiennes,tienne,tenions,teniez,tiennent|to hold`.split('\n').map(l=>{const[inf,pr,fs,pp,aux,sj,en]=l.split('|');return{inf,pr:pr.split(','),fs,pp,aux,sj:sj.split(','),en}});
+const VM=Object.fromEntries(VB.map(v=>[v.inf,v]));
+const PRO=['je','tu','il/elle','nous','vous','ils/elles'];
+const vow=s=>/^[aeéèêiîoôuûh]/i.test(s);
+const jp=(f,i)=>i===0&&vow(f)?"j'"+f:PRO[i]+' '+f;
+const que=(f,i)=>{const p=jp(f,i);return /^(il|ils)/.test(p)?"qu'"+p:'que '+p};
+const end1=['ai','as','a','ons','ez','ont'],end2=['ais','ais','ait','ions','iez','aient'];
+const ppf=(v,i)=>v.aux==='e'?v.pp+(i<3?'(e)':'(e)s'):v.pp;
+const auxF={pres:VM['avoir'].pr,imp:null,cond:null,subj:VM['avoir'].sj};
+function forms(v,t){
+ const imps=v.inf==='être'?'ét':v.pr[3].replace(/ons$/,'');
+ const A=v.aux==='e'?VM['être']:VM['avoir'];
+ const aimp=A.inf==='être'?'ét':A.pr[3].replace(/ons$/,'');
+ switch(t){
+ case'pres':return v.pr.map(jp);
+ case'imp':return end2.map((e,i)=>jp(imps+e,i));
+ case'fut':return end1.map((e,i)=>jp(v.fs+e,i));
+ case'cond':return end2.map((e,i)=>jp(v.fs+e,i));
+ case'subj':return v.sj.map(que);
+ case'pc':return A.pr.map((a,i)=>jp(a,i)+' '+ppf(v,i));
+ case'pqp':return end2.map((e,i)=>jp(aimp+e,i)+' '+ppf(v,i));
+ case'condp':return end2.map((e,i)=>jp(A.fs+e,i)+' '+ppf(v,i));
+ case'subjp':return A.sj.map((a,i)=>que(a,i)+' '+ppf(v,i));}
+}
+// vocab: theme|french|english
+const VO={
+A1:`Greetings|bonjour|hello / good morning
+Greetings|bonsoir|good evening
+Greetings|salut|hi / bye (informal)
+Greetings|au revoir|goodbye
+Greetings|merci|thank you
+Greetings|s'il vous plaît|please (formal)
+Greetings|excusez-moi|excuse me
+Greetings|enchanté(e)|nice to meet you
+Greetings|à bientôt|see you soon
+Greetings|je m'appelle…|my name is…
+Numbers|onze|eleven
+Numbers|seize|sixteen
+Numbers|vingt|twenty
+Numbers|soixante-dix|seventy
+Numbers|quatre-vingts|eighty
+Numbers|quatre-vingt-dix|ninety
+Numbers|cent|one hundred
+Numbers|mille|one thousand
+Family|la mère|mother
+Family|le père|father
+Family|la sœur|sister
+Family|le frère|brother
+Family|les parents|parents
+Family|l'enfant (m/f)|child
+Family|le mari|husband
+Family|la femme|wife / woman
+Family|le fils|son
+Family|la fille|daughter / girl
+Food|le pain|bread
+Food|l'eau (f)|water
+Food|le fromage|cheese
+Food|la pomme|apple
+Food|le lait|milk
+Food|le riz|rice
+Food|la viande|meat
+Food|les légumes (m)|vegetables
+Food|le poulet|chicken
+Food|l'addition (f)|the bill (restaurant)
+Time|lundi|Monday
+Time|mardi|Tuesday
+Time|mercredi|Wednesday
+Time|jeudi|Thursday
+Time|vendredi|Friday
+Time|samedi|Saturday
+Time|dimanche|Sunday
+Time|aujourd'hui|today
+Time|demain|tomorrow
+Time|hier|yesterday
+Time|le matin|morning
+Time|le soir|evening
+Time|la semaine|week
+Time|l'année (f)|year
+Colours|rouge|red
+Colours|bleu(e)|blue
+Colours|vert(e)|green
+Colours|jaune|yellow
+Colours|noir(e)|black
+Colours|blanc (blanche)|white
+Home|la maison|house
+Home|l'appartement (m)|flat / apartment
+Home|la cuisine|kitchen
+Home|la chambre|bedroom
+Home|la salle de bains|bathroom
+Home|la fenêtre|window
+Home|le lit|bed
+City|la rue|street
+City|la gare|train station
+City|la boulangerie|bakery
+City|l'école (f)|school
+City|le magasin|shop
+City|le marché|market`,
+A2:`Travel|le billet|ticket
+Travel|l'avion (m)|plane
+Travel|la valise|suitcase
+Travel|le voyage|trip / journey
+Travel|réserver|to book
+Travel|l'aller-retour (m)|return ticket
+Travel|le quai|platform
+Travel|partir en vacances|to go on holiday
+Health|la tête|head
+Health|le bras|arm
+Health|la jambe|leg
+Health|le ventre|stomach / belly
+Health|avoir mal à…|to have a pain in…
+Health|le médecin|doctor
+Health|malade|ill
+Health|fatigué(e)|tired
+Health|un rhume|a cold
+Work|le travail|work
+Work|le bureau|office / desk
+Work|le/la collègue|colleague
+Work|la réunion|meeting
+Work|le patron / la patronne|boss
+Work|gagner|to earn / to win
+Work|le salaire|salary
+Weather|il fait beau|the weather is nice
+Weather|il pleut|it is raining
+Weather|il neige|it is snowing
+Weather|il fait froid|it is cold
+Weather|il fait chaud|it is hot
+Weather|le nuage|cloud
+Shopping|la chemise|shirt
+Shopping|le pantalon|trousers
+Shopping|la robe|dress
+Shopping|les chaussures (f)|shoes
+Shopping|la taille|size
+Shopping|combien ça coûte ?|how much is it?
+Shopping|cher (chère)|expensive
+Shopping|les soldes (m)|the sales
+Routine|se lever|to get up
+Routine|se coucher|to go to bed
+Routine|se réveiller|to wake up
+Routine|prendre une douche|to take a shower
+Routine|heureux (heureuse)|happy
+Routine|triste|sad
+Routine|avoir peur|to be afraid
+Routine|s'ennuyer|to be bored
+Linkers|d'abord|first
+Linkers|ensuite|then / next
+Linkers|enfin|finally
+Linkers|parce que|because
+Linkers|donc|so / therefore
+Linkers|souvent|often
+Linkers|parfois|sometimes
+Linkers|ne… jamais|never`,
+B1:`Opinion|à mon avis|in my opinion
+Opinion|je trouve que|I think that
+Opinion|par contre|on the other hand
+Opinion|en revanche|on the other hand / however
+Opinion|cependant|however
+Opinion|pourtant|and yet / still
+Opinion|c'est-à-dire|that is to say
+Society|l'environnement (m)|environment
+Society|le réchauffement climatique|global warming
+Society|les déchets (m)|waste
+Society|recycler|to recycle
+Society|le chômage|unemployment
+Society|la société|society / company
+Society|le citoyen / la citoyenne|citizen
+Society|voter|to vote
+Media|les infos (f)|the news
+Media|le journal|newspaper / news bulletin
+Media|l'émission (f)|programme (TV, radio)
+Media|la chaîne|channel
+Media|les réseaux sociaux (m)|social media
+Work|le stage|internship
+Work|le CV|CV / résumé
+Work|l'entretien d'embauche (m)|job interview
+Work|postuler|to apply (for a job)
+Work|l'entreprise (f)|company
+Work|la formation|training
+Work|le diplôme|degree / diploma
+Work|démissionner|to resign
+People|tomber amoureux (amoureuse)|to fall in love
+People|se disputer|to argue
+People|s'entendre bien avec|to get on well with
+People|rompre|to break up
+People|faire confiance à|to trust
+False friends|actuellement|currently (not 'actually')
+False friends|la librairie|bookshop (not 'library')
+False friends|sensible|sensitive (not 'sensible')
+False friends|rester|to stay (not 'to rest')
+False friends|assister à|to attend
+False friends|attendre|to wait for
+False friends|éventuellement|possibly (not 'eventually')
+False friends|la monnaie|change (coins) / currency`,
+B2:`Argument|en outre|furthermore
+Argument|d'ailleurs|besides / moreover
+Argument|néanmoins|nevertheless
+Argument|or|now / yet (in an argument)
+Argument|bien que (+ subj.)|although
+Argument|afin que (+ subj.)|so that
+Argument|quant à|as for
+Argument|en effet|indeed
+Argument|certes|admittedly
+Politics|la croissance|growth
+Politics|la dette|debt
+Politics|les impôts (m)|taxes
+Politics|la grève|strike
+Politics|le/la député(e)|member of parliament
+Politics|la loi|law
+Politics|le pouvoir d'achat|purchasing power
+Politics|l'inégalité (f)|inequality
+Abstract|l'enjeu (m)|what is at stake
+Abstract|le défi|challenge
+Abstract|la démarche|approach / process
+Abstract|le bilan|assessment / outcome
+Abstract|la mise en œuvre|implementation
+Abstract|le recul|hindsight / perspective
+Abstract|l'essor (m)|rise / boom
+Verbs|aborder|to tackle (a topic)
+Verbs|souligner|to stress / underline
+Verbs|constater|to note / observe
+Verbs|mettre en avant|to highlight
+Verbs|remettre en question|to call into question
+Verbs|empêcher|to prevent
+Verbs|entraîner|to lead to / cause
+Verbs|susciter|to give rise to
+Phrases|avoir du mal à|to struggle to
+Phrases|il s'agit de|it is about
+Phrases|faire face à|to face / deal with
+Phrases|tenir compte de|to take into account
+Phrases|être à l'aise|to be comfortable`,
+C1:`Verbs|nuancer|to qualify (an opinion)
+Verbs|étayer|to back up (an argument)
+Verbs|prôner|to advocate
+Verbs|dénoncer|to condemn / expose
+Verbs|minimiser|to play down
+Verbs|préconiser|to recommend
+Verbs|s'avérer|to turn out (to be)
+Verbs|découler de|to stem from
+Verbs|relever de|to fall under / be a matter of
+Nouns|la lacune|gap (in knowledge)
+Nouns|le bien-fondé|validity / merits
+Nouns|la pérennité|lasting nature / long-term survival
+Nouns|l'atout (m)|asset / advantage
+Nouns|l'écueil (m)|pitfall
+Nouns|le clivage|divide / split
+Nouns|la pénurie|shortage
+Linkers|dans la mesure où|insofar as
+Linkers|quitte à|even if it means
+Linkers|faute de|for lack of
+Linkers|à l'instar de|like / following the example of
+Linkers|en dépit de|in spite of
+Linkers|compte tenu de|given / considering
+Idioms|mettre les points sur les i|to make things crystal clear
+Idioms|ne pas y aller par quatre chemins|to get straight to the point
+Idioms|jeter l'éponge|to throw in the towel
+Idioms|prendre le taureau par les cornes|to take the bull by the horns
+Idioms|tirer son épingle du jeu|to get out of a tricky situation well
+Idioms|avoir le dernier mot|to have the last word`,
+C2:`Formal|nonobstant|notwithstanding
+Formal|derechef|once again (literary)
+Formal|naguère|not long ago / formerly
+Formal|jadis|in times past
+Formal|d'emblée|straight away
+Formal|sciemment|knowingly
+Formal|subrepticement|surreptitiously
+Nouns|l'aporie (f)|aporia / logical dead end
+Nouns|la vacuité|emptiness
+Nouns|l'atermoiement (m)|delay / procrastination
+Nouns|la gageure|challenge / near-impossible feat
+Nouns|l'apanage (m)|prerogative / preserve
+Nouns|la velléité|vague intention / whim
+Verbs|obvier à|to remedy / prevent
+Verbs|s'enquérir de|to enquire about
+Verbs|se targuer de|to pride oneself on / boast of
+Verbs|vilipender|to vilify
+Verbs|atermoyer|to procrastinate
+Verbs|corroborer|to corroborate
+Adjectives|abscons|abstruse
+Adjectives|idoine|appropriate / fitting
+Adjectives|prolixe|verbose
+Adjectives|laconique|terse
+Adjectives|fallacieux (fallacieuse)|misleading / fallacious
+Adjectives|ubuesque|grotesquely absurd (from Ubu roi)`,
+N:`Slang|la meuf|woman / girlfriend (verlan of femme)
+Slang|le mec|guy
+Slang|chelou|weird (verlan of louche)
+Slang|ouf|crazy / amazing (verlan of fou)
+Slang|relou|annoying (verlan of lourd)
+Slang|kiffer|to really like / love
+Slang|la bouffe|food
+Slang|bosser|to work
+Slang|le boulot|job
+Slang|la bagnole|car
+Slang|le fric / le pognon|money
+Slang|flipper|to freak out
+Slang|ça me saoule|it gets on my nerves
+Slang|avoir la flemme|can't be bothered
+Slang|avoir le seum|to be gutted / annoyed
+Idioms|avoir le cafard|to feel down
+Idioms|poser un lapin|to stand someone up
+Idioms|coûter les yeux de la tête|to cost an arm and a leg
+Idioms|tomber dans les pommes|to faint
+Idioms|il pleut des cordes|it is pouring
+Idioms|avoir un poil dans la main|to be lazy
+Idioms|chercher midi à quatorze heures|to overcomplicate things
+Idioms|avoir la pêche|to be full of energy
+Idioms|casser les pieds à quelqu'un|to annoy someone
+Idioms|en avoir ras le bol|to be fed up
+Idioms|ça vaut le coup|it is worth it
+Idioms|faire la grasse matinée|to sleep in`};
+const VOC={};for(const l of LV)VOC[l]=VO[l].split('\n').map((s,i)=>{const[th,fr,en]=s.split('|');return{id:'v-'+l+'-'+i,th,fr,en}});
+// grammar questions: q | options ; separated | answer index | explanation
+const GQ={
+A1:`___ pomme (an apple)|un;une;le;des|1|Pomme is feminine, so une pomme.
+Je ___ étudiante.|ai;es;suis;est|2|être: je suis.
+Nous ___ deux enfants.|sommes;avons;ont;avez|1|avoir: nous avons.
+Elle ___ (parler) français.|parles;parlent;parle;parlez|2|-er verbs: il/elle parle.
+Je ne parle ___ anglais.|rien;pas;plus;jamais|1|Basic negation is ne… pas.
+Je vais ___ Inde.|à;au;en;dans|2|Feminine countries take en: en Inde, en France.
+Il habite ___ Paris.|en;à;au;dans|1|Cities take à: à Paris, à Delhi.
+J'aime ___ chocolat.|du;un;le;de|2|Likes and dislikes use the definite article: j'aime le chocolat.
+Je voudrais ___ pain, s'il vous plaît.|le;du;de la;des|1|Some (an unspecified amount) of a masculine noun: du pain.
+Comment ___ appelles-tu ?|te;t';tu;toi|1|te becomes t' before a vowel: tu t'appelles.
+C'est ___ amie Léa.|ma;mon;mes;ta|1|Before a vowel, feminine nouns take mon: mon amie.
+une voiture ___ (vert)|vert;verts;verte;vertes|2|Adjectives agree: une voiture verte.`,
+A2:`Elle ___ partie hier.|a;est;était;ai|1|partir takes être in the passé composé: elle est partie.
+Hier, nous ___ mangé au restaurant.|sommes;avons;avions;ont|1|Most verbs take avoir: nous avons mangé.
+Quand j'étais petit, je ___ au foot tous les samedis.|ai joué;jouais;jouerai;joue|1|Repeated past habit: imparfait.
+Je ___ quand le téléphone a sonné.|ai dormi;dormais;dors;dormirai|1|Background action interrupted: imparfait (dormais) + passé composé (a sonné).
+Demain, je ___ voyager.|vais;suis;vas;irai|0|Futur proche: aller + infinitive.
+Tu vois Marie ? Oui, je ___ vois.|le;la;lui;leur|1|Direct object, feminine: la.
+Tu parles à ton père ? Oui, je ___ parle.|le;lui;leur;y|1|parler à quelqu'un: indirect object, singular: lui.
+Tu vas à Lyon ? Oui, j'___ vais.|en;y;le;lui|1|y replaces à + a place.
+Tu veux du café ? Oui, j'___ veux.|y;le;en;lui|2|en replaces du/de la/des + noun.
+Paris est ___ grand que Lyon.|plus;très;aussi que;le plus|0|Comparative: plus… que.
+J'apprends le français ___ deux mois (and still am).|il y a;pendant;depuis;dans|2|Ongoing action that started in the past: depuis.
+Le livre ___ je lis est génial.|qui;que;dont;où|1|que replaces the object of the verb (je lis le livre).`,
+B1:`Quand j'___ (avoir) le temps, je t'appellerai.|ai;aurai;avais;aurais|1|After quand with a future meaning, French uses the futur: quand j'aurai.
+Si j'avais de l'argent, je ___ le monde.|voyagerai;voyagerais;voyageais;voyage|1|si + imparfait → conditionnel présent.
+Quand je suis arrivé, le film ___ déjà commencé.|a;avait;aura;était|1|An action before another past action: plus-que-parfait.
+C'est le film ___ je t'ai parlé.|que;qui;dont;où|2|parler de → dont.
+La ville ___ je suis née.|dont;que;où;qui|2|Place: où.
+Les lettres ? Je les ai ___ (écrire).|écrit;écrite;écrits;écrites|3|With avoir, the participle agrees with a direct object placed before it (les = les lettres, fem. pl.).
+Il donne le livre à Marie. → Il ___ donne.|lui le;le lui;la lui;lui en|1|Order: le/la/les before lui/leur.
+Il écoute de la musique ___ (travailler).|travaillant;en travaillant;à travailler;travaillé|1|Two actions at once: gérondif, en + -ant.
+Il dit : « Je suis fatigué. » → Il dit qu'il ___ fatigué.|était;est;sera;soit|1|Reporting verb in the present: no tense change.
+J'ai vécu à Lyon ___ trois ans (finished).|depuis;pendant;il y a;dans|1|A finished duration: pendant.
+Je ___ un café, s'il vous plaît (polite).|veux;voudrais;voulais;voudrai|1|The conditional makes requests polite.
+Ce ___ me plaît, c'est le calme.|que;qui;dont;quoi|1|ce qui is the subject of plaît.`,
+B2:`Il faut que tu ___ (venir).|viens;viennes;viendras;venais|1|il faut que + subjonctif.
+Je suis content que vous ___ là.|êtes;soyez;serez;étiez|1|Emotion + que → subjonctif.
+Bien qu'il ___ (pleuvoir), nous sortons.|pleut;pleuve;pleuvra;pleuvait|1|bien que always takes the subjonctif.
+Je ne pense pas qu'il ___ raison.|a;ait;aura;avait|1|Negative opinion expresses doubt → subjonctif.
+Je pense qu'il ___ raison.|a;ait;aurait eu;eût|0|Positive opinion → indicatif.
+Si j'avais su, je ___ venu.|serai;serais;suis;étais|1|si + plus-que-parfait → conditionnel passé.
+Il a dit qu'il ___ le lendemain (venir).|vient;viendra;viendrait;venait|2|Future in the past after a past reporting verb: conditionnel.
+La lettre ___ écrite par Marie (present passive).|a;est;était;sera|1|Passive = être + past participle.
+La table sur ___ j'ai posé le livre.|lequel;laquelle;quoi;qui|1|After a preposition, for a feminine thing: laquelle.
+Il est malade ; ___, il travaille.|donc;pourtant;car;ainsi|1|Opposition: pourtant.
+Après qu'il ___ parti, nous avons dîné.|soit;est;fût;sera|1|Standard French uses the indicatif after après que (many speakers say soit, but it is not the norm).
+Partons avant qu'il ne ___ trop tard.|est;soit;sera;était|1|avant que + subjonctif (the ne is optional and formal).`,
+C1:`Je suis ravi que tu ___ réussi.|as;aies;avais;auras|1|A completed action after emotion: subjonctif passé.
+___ tu dises, je ne changerai pas d'avis.|Quoique;Quoi que;Bien que;Quand|1|Quoi que (two words) = whatever. Quoique (one word) = although.
+des arguments ___ (convaincre)|convainquants;convaincants;convaincant;convainquant|1|Adjectif verbal: agrees and is spelt -cant(s); the participe présent is convainquant.
+Formal register: « Je crains qu'il ___ pleuve. » (no negation meant)|ne;ne… pas;pas;y|0|Ne explétif after verbs of fear; optional, and it does not negate.
+Literary narrative: « Il ___ (venir) le lendemain. »|venit;vint;vînt;venait|1|Passé simple of venir: il vint.
+Il a beau ___, il n'y arrive pas.|essayer;essayé;essaie;essayant|0|avoir beau + infinitive = however much he tries.
+Ce sont eux qui ___ raison.|a;ont;avez;est|1|In c'est… qui, the verb agrees with the stressed word (eux → ont).
+Selon nos sources, le ministre ___ démissionné.|a;aurait;avait;aura|1|Journalistic conditional: an unconfirmed report.
+Elles se sont ___ les mains.|lavé;lavées;lavés;laver|0|The direct object (les mains) comes after the verb, so no agreement.
+Elles se sont ___ (laver, themselves).|lavé;lavées;lavés;laver|1|se is the direct object here, placed before: agreement, lavées.
+Je ___ réparer ma voiture (by a mechanic).|fais;laisse;ai;suis|0|faire + infinitive: to have something done.
+C'est le meilleur film que j'___ vu.|ai;aie;avais;aurai|1|After a superlative, the subjonctif is standard in careful French (j'aie vu).`,
+C2:`Literary: « Il fallait qu'il ___ (venir). »|vint;vînt;vienne;venait|1|Imparfait du subjonctif: qu'il vînt. Everyday French uses vienne.
+Dès qu'il ___ fini, il sortit.|eut;a;avait;ait|0|Passé antérieur (eut fini) pairs with the passé simple.
+Si tant est qu'il ___ raison…|a;ait;aura;aurait|1|si tant est que takes the subjonctif.
+Formal written French: « Peut-être ___ raison. »|il a;a-t-il;a-il;il ait|1|Sentence-initial peut-être triggers inversion in writing.
+« Je ne saurais vous dire. » means:|I don't know how to tell you;I couldn't possibly tell you (polite);I won't tell you;I didn't know|1|savoir in the conditional with ne alone is a polite way to say you cannot.
+___ intelligents qu'ils soient, ils se trompent.|Quelques;Quelque;Quels que;Quelles|1|quelque + adjective + que is an adverb: invariable.
+Elles sont ___ contentes.|tout;toute;toutes;tous|2|tout agrees before a feminine adjective starting with a consonant.
+The register of « bosser » is:|soutenu;courant;familier;littéraire|2|bosser = travailler, in familiar speech.
+« Cette obscure clarté qui tombe des étoiles » (Corneille) is:|une métaphore;un oxymore;une litote;une hyperbole|1|Two opposite words joined: obscure clarté.
+« Va, je ne te hais point » (Le Cid) is:|une litote;un euphémisme;une antithèse;une ironie|0|Saying less to mean more: Chimène means she still loves him.
+C'est le seul qui ___ me comprendre.|peut;puisse;pourra;pouvait|1|After le seul… qui, the subjonctif is standard.
+Soutenu: « Je voulais qu'il ___ (partir). »|parte;partît;partait;partirait|1|Strict concordance in formal writing: imparfait du subjonctif, partît.`,
+N:`In casual speech « Je ne sais pas » usually sounds like:|Chais pas;Je sais;Ne sais pas;Je ne sais|0|ne is dropped and je sais is squeezed into chais.
+« On y va ? » means:|Shall we go?;Is it there?;We went;Are you going?|0|on often replaces nous in speech.
+« T'inquiète » means:|Are you worried?;Don't worry;You worry me;Be careful|1|Short for ne t'inquiète pas.
+« Du coup » means:|suddenly;so / as a result;of course;by chance|1|A very common filler for so.
+« Bref » means:|briefly;anyway / in short;quickly;at last|1|Used to wrap up a story.
+« Je suis grave d'accord » means:|I seriously disagree;I totally agree;It is serious;I agree, sadly|1|grave as an adverb = totally.
+Verlan of « fou » is:|ouf;foué;oufo;fouf|0|Syllables flipped: fou → ouf.
+« Laisse tomber » means:|Drop it on the floor;Forget it;Let it fall slowly;Leave now|1|An everyday way to say never mind.
+« Ça marche » after a plan means:|It walks;OK, that works;It is working out badly;It is far|1|Agreement, like sounds good.
+« J'ai la flemme » means:|I am on fire;I can't be bothered;I am in love;I am hungry|1|flemme = laziness.
+« Avoir le seum » means:|to be gutted / annoyed;to be sleepy;to be lucky;to be rich|0|Slang from Arabic, used widely by young people.
+« C'est pas grave » means:|It's serious;It's no big deal;It's not heavy;It's not funny|1|Dropped ne is normal in speech.`};
+const GR={};for(const l of LV)GR[l]=GQ[l].split('\n').map(s=>{const[q,o,a,e]=s.split('|');return{q,o:o.split(';'),a:+a,e}});
+const FEI='https://www.france-education-international.fr/';
+const RD={
+A1:{how:{s:'Read a page a day aloud. Look up only words that repeat.',n:'Full novels are too hard at A1. Start with short novels written for learners at your level, and French children\'s picture books.',w:'Listen to the 10-minute RFI bulletin twice: once cold, once with the transcript.'},
+s:[['Short Stories in French for Beginners','Olly Richards'],['Easy French Reader','R. de Roussy de Sales']],
+n:[['La Belle et la Bête (learner edition, A1)','Lectures CLE en français facile, CLE International'],['Une étrange disparition (learner novel, A1)','Lectures CLE en français facile, CLE International'],['Enquête capitale (learner novel, A1)','Marine de Courtis, Lire en français facile, Hachette'],['La Chenille qui fait des trous (picture book)','Eric Carle, Mijade'],['Le Loup qui voulait changer de couleur (picture book)','Orianne Lallemand, Auzou'],['Petit Ours Brun (picture book series)','Bayard Jeunesse']],
+w:[['Journal en français facile','RFI, daily, slow French with transcript','https://francaisfacile.rfi.fr/'],['1jour1actu','News for children, short and clear','https://www.1jour1actu.com/'],['Apprendre le français','TV5MONDE, news videos with A1 exercises','https://apprendre.tv5monde.com/']]},
+A2:{how:{s:'One short chapter a day. Note 5 words in your own notebook.',n:'Your first real book: read it slowly, a few pages a day.',w:'RFI bulletin daily. Retell one story in 3 sentences out loud.'},
+s:[['Contes populaires québécois (learner edition, A2)','Lectures CLE en français facile, CLE International'],['Louis XIV, le Roi-Soleil (learner edition, A2)','Lectures CLE en français facile, CLE International'],['Le Grand Meaulnes (learner edition, A2)','Lectures CLE en français facile, CLE International']],
+n:[['Le Petit Prince','Antoine de Saint-Exupéry']],
+w:[['Journal en français facile','RFI','https://francaisfacile.rfi.fr/'],['Apprendre le français, A2','TV5MONDE','https://apprendre.tv5monde.com/'],['Coffee Break French (podcast)','Radio Lingua','https://coffeebreaklanguages.com/']]},
+B1:{how:{s:'Read without a dictionary first, then go back for 10 words. Comics help: pictures carry the meaning.',n:'Short, modern novels in plain style. One a month.',w:'One article a day. Summarise it in French in 3 lines.'},
+s:[['Short Stories in French for Intermediate Learners','Olly Richards'],['Le Petit Nicolas','René Goscinny and Jean-Jacques Sempé'],['Les Aventures de Tintin','Hergé']],
+n:[['Oscar et la dame rose','Éric-Emmanuel Schmitt'],['Monsieur Ibrahim et les fleurs du Coran','Éric-Emmanuel Schmitt']],
+w:[['20 minutes','Short daily news articles','https://www.20minutes.fr/'],['Franceinfo','Public news, text and video','https://www.francetvinfo.fr/'],['Les mots de l\'actualité','RFI, one news word explained a day','https://francaisfacile.rfi.fr/'],['innerFrench (podcast)','Hugo Cotton, slow natural French','https://innerfrench.com/']]},
+B2:{how:{s:'Classic short stories: read one in a sitting.',n:'Modern novels. Underline useful phrases and grammar patterns, not just new words.',w:'Le Monde front page daily. Write a 150-word opinion on one story each week.'},
+s:[['La Parure','Guy de Maupassant'],['Contes du lundi','Alphonse Daudet']],
+n:[['L\'Étranger','Albert Camus'],['Bonjour tristesse','Françoise Sagan'],['No et moi','Delphine de Vigan'],['Stupeur et tremblements','Amélie Nothomb']],
+w:[['Le Monde','Daily national paper','https://www.lemonde.fr/'],['France Inter','Public radio, morning news shows','https://www.radiofrance.fr/franceinter'],['France 24 en français','24-hour news','https://www.france24.com/fr/']]},
+C1:{how:{s:'Read for style: how the writer builds suspense.',n:'Longer, denser novels. Keep a list of idioms, and note where the tone switches between formal and casual.',w:'Read an editorial, then write a 250-word synthèse of two sources (the DALF task).'},
+s:[['Le Horla','Guy de Maupassant'],['Les Maigret (any)','Georges Simenon']],
+n:[['La Peste','Albert Camus'],['L\'Élégance du hérisson','Muriel Barbery'],['Chanson douce','Leïla Slimani'],['Le Comte de Monte-Cristo','Alexandre Dumas']],
+w:[['Le Monde, éditoriaux','Opinion pages','https://www.lemonde.fr/'],['Courrier international','World press in French','https://www.courrierinternational.com/'],['France Culture','Debates and documentaries','https://www.radiofrance.fr/franceculture']]},
+C2:{how:{s:'Read the classics in an annotated edition (such as Folio classique) that explains old words.',n:'Hard literature with very long sentences: read 10 pages a day and reread one passage aloud.',w:'Compare how two papers cover one story. Note bias and register.'},
+s:[['Trois contes','Gustave Flaubert'],['Exercices de style','Raymond Queneau']],
+n:[['Madame Bovary','Gustave Flaubert'],['Du côté de chez Swann','Marcel Proust'],['Les Misérables','Victor Hugo'],['Les Années','Annie Ernaux']],
+w:[['Le Monde diplomatique','Long-form analysis','https://www.monde-diplomatique.fr/'],['Libération','Daily paper, different editorial line from Le Monde','https://www.liberation.fr/'],['France Culture','Philosophy and ideas programmes','https://www.radiofrance.fr/franceculture']]},
+N:{how:{s:'Read writers who write the way people talk.',n:'Novels full of slang, spoken rhythm and wordplay.',w:'Satire: if you get the joke without help, you read like a native.'},
+s:[['Zazie dans le métro','Raymond Queneau'],['Astérix, unaided, catching the puns','Goscinny and Uderzo']],
+n:[['Kiffe kiffe demain','Faïza Guène'],['Voyage au bout de la nuit','Louis-Ferdinand Céline']],
+w:[['Le Gorafi','Satirical fake news','https://www.legorafi.fr/'],['Le Canard enchaîné','Weekly satirical paper','https://www.lecanardenchaine.fr/'],['Dix pour cent (Call My Agent!) and Lupin, without subtitles','French TV series on Netflix']]}};
+const ROUTINE=[['Mon','Start the next lesson: read the text and learn the words, 30 min','Lesson words flashcards, 10 min'],['Tue','Finish the lesson: grammar and exercises, 30 min','Verb flashcards, 10 min'],['Wed','News refresh, 20 min (Reading tab)','Note 5 new words'],['Thu','Read a story or novel, 30 min'],['Fri','Grammar quiz','Write 6–8 sentences using this week\'s grammar'],['Sat','One exam section from a sample paper','Speak aloud 10 min: shadow the RFI bulletin'],['Sun','Clear due flashcards','Vocab quiz, then check Progress']];
+
+// ---------- state ----------
+const KEY='fr-plan-v1';
+let S={lvl:'A1',srs:{},quiz:{},read:{},week:{},dir:'fe',done:{},exs:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S={...S,...x}}catch(e){}
+let tab='learn',timer=null;
+const today=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
+const IV=[0,1,3,7,16,35];
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(!window.cloudSave)return;clearTimeout(timer);
+ timer=setTimeout(()=>{timer=null;window.cloudSave(JSON.parse(JSON.stringify(S)))},5000);
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&window.cloudSave&&timer){clearTimeout(timer);timer=null;window.cloudSave(JSON.parse(JSON.stringify(S)))}});
+// cloud sync hooks, set by cloud.js once someone signs in with Google
+window.cloudSave=null;
+window.applyCloud=d=>{if(d){S={...S,...d,srs:{...S.srs,...(d.srs||{})},quiz:{...S.quiz,...(d.quiz||{})},read:{...S.read,...(d.read||{})},week:{...S.week,...(d.week||{})},done:{...S.done,...(d.done||{})},exs:{...S.exs,...(d.exs||{})}};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}ladder();render();return JSON.parse(JSON.stringify(S))};
+window.statsOf=()=>({lvl:S.lvl,units:Object.values(S.done).filter(Boolean).length,cards:Object.values(S.srs).filter(x=>x[0]>=3).length,started:Object.keys(S.srs).length,quizzes:Object.keys(S.quiz).length,reads:Object.values(S.read).filter(Boolean).length});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const lvName=l=>l==='N'?'Native':l;
+const canSay='speechSynthesis' in window;
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/…/g,''));u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+// cards
+function verbCards(l){const idx=LV.indexOf(l);const out=[];for(const t of NEWT[l]){const list=(l==='A1')?A1V:(l==='A2'&&t==='pres')?VB.map(v=>v.inf).filter(v=>!A1V.includes(v)):VB.map(v=>v.inf);for(const inf of list)out.push({id:'c-'+inf+'-'+t,inf,t})}return out}
+const LS=l=>(window.LESSONS||{})[l]||[];
+function unitCards(l,ui){const out=[];LS(l).forEach((u,i)=>{if(ui!=null&&i!==ui)return;u.vocab.forEach((v,j)=>out.push({id:'u-'+l+'-'+i+'-'+j,fr:v[0],gn:v[1],en:v[2],xf:v[3],xe:v[4],th:'Unit '+(i+1)}))});return out}
+const learned=id=>(S.srs[id]?.[0]||0)>=3;
+const isDue=id=>!S.srs[id]||S.srs[id][1]<=today();
+function levelStats(l){const v=[...VOC[l],...unitCards(l)],c=verbCards(l),r=['s','n','w'].flatMap(k=>RD[l][k].map((_,i)=>l+k+i));
+ const n=v.length+c.length,k=v.filter(x=>learned(x.id)).length+c.filter(x=>learned(x.id)).length;
+ const U=LS(l);return{u:U.length,ud:U.filter((_,i)=>S.done[l+'-'+i]).length,v:v.length,vl:v.filter(x=>learned(x.id)).length,c:c.length,cl:c.filter(x=>learned(x.id)).length,r:r.length,rd:r.filter(x=>S.read[x]).length,pct:n?Math.round(k/n*100):0}}
+
+function ladder(){$('#ladder').innerHTML=LV.map((l,i)=>{const st=levelStats(l);return`<button class="step${S.lvl===l?' on':''}" data-l="${l}" style="height:${30+i*11.5}%" aria-pressed="${S.lvl===l}"><b>${lvName(l)}</b><span class="nm">${L[l].name}</span><span>${L[l].hours}</span><span class="pg"><i style="width:${st.pct}%"></i></span></button>`}).join('');}
+const TABS=[['learn','Lessons'],['plan','Plan'],['cards','Flashcards'],['quiz','Quiz'],['read','Reading & news'],['week','This week'],['prog','Progress']];
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}
+
+// ---------- views ----------
+function vPlan(){const d=L[S.lvl],l=S.lvl,st=levelStats(l);
+ const tn=NEWT[l].map(t=>TENSES[t]);const themes=[...new Set(VOC[l].map(x=>x.th))];
+ const exam=d.exam?`<div class="box"><h3>Exam that marks this level</h3><p class="big" style="margin:0">${d.exam}</p><p>${l==='C2'?'Two papers: listening with speaking, and reading with writing. Each is marked out of 50. You pass with 50/100 and at least 10/50 in each.':'Four parts: listening, reading, writing, speaking. Each is marked out of 25. You pass with 50/100 and at least 5/25 in every part.'}${l==='C1'||l==='C2'?' You choose a subject area: arts and humanities, or sciences.':''} The diploma never expires.</p><p class="mut">Alternatives: TCF or TEF give one score on the A1–C2 scale, valid for 2 years (TCF/TEF Canada for immigration). In India, Alliance Française centres run DELF and DALF. Sample papers: <a href="${FEI}">France Éducation international</a>.</p></div>`:`<div class="box"><h3>No exam beyond C2</h3><p>Benchmarks instead: a film with no subtitles, a France Culture debate at full speed, a Céline novel, laughing at Le Gorafi.</p></div>`;
+ return`<div class="lead"><div><span class="pill">${lvName(l)} · ${d.name}</span><h2 style="font-size:clamp(28px,4vw,40px);margin:10px 0 6px">What ${lvName(l)} looks like</h2><ul>${d.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+ <p class="mut" style="margin-top:10px">${d.mo?`About ${d.hours} of study in total from zero. At 1 hour a day that is roughly month ${d.mo}. These are the usual guided-learning estimates; your pace will differ.`:'Years of daily contact with French: media, people, work.'}</p></div>${exam}</div>
+ <div class="grid"><div class="box"><h3>Grammar</h3><ul>${d.gram.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>
+ <div class="box"><h3>Vocab and verbs</h3><p><b>${st.v} cards</b> in ${themes.length} themes: ${themes.map(esc).join(', ')}.</p><p>${tn.length?`<b>${st.c} verb cards</b>, tenses: ${tn.join(', ')}.`:'No new tenses: drill all tenses together in the Quiz.'}</p><div class="acts" style="justify-content:flex-start">${st.u?`<button class="btn p" data-go="learn">Open ${st.u} lessons</button>`:''}<button class="btn" data-go="cards">Flashcards</button><button class="btn" data-go="quiz">Take a quiz</button></div></div>
+ <div class="box"><h3>Your ${lvName(l)} progress</h3><p>${st.u?`${st.ud} of ${st.u} lessons done · `:''}${st.vl+st.cl} of ${st.v+st.c} cards learned · ${st.rd} of ${st.r} reads done</p><div class="bar"><i style="width:${st.pct}%"></i></div><p class="mut" style="margin-top:8px">Move up when you know about 80% of the cards and score 80% or more on the grammar quiz.</p></div></div>`}
+
+let deck={kind:'u',filter:'all',q:[],flip:false,key:''};
+function buildDeck(){const l=S.lvl;let all=deck.kind==='v'?VOC[l]:deck.kind==='u'?unitCards(l):verbCards(l);
+ if(deck.filter!=='all')all=all.filter(x=>deck.kind==='c'?x.t===deck.filter:x.th===deck.filter);
+ const due=all.filter(x=>isDue(x.id));const seen=due.filter(x=>S.srs[x.id]),fresh=due.filter(x=>!S.srs[x.id]);
+ deck.q=[...shuf(seen),...fresh];deck.all=all;deck.flip=false;deck.key=l+deck.kind+deck.filter}
+function vCards(){const l=S.lvl;if(deck.kind==='u'&&!LS(l).length){deck.kind='v';deck.filter='all'}if(deck.key!==l+deck.kind+deck.filter)buildDeck();
+ const fl=deck.kind==='v'?['all',...new Set(VOC[l].map(x=>x.th))]:deck.kind==='u'?['all',...LS(l).map((_,i)=>'Unit '+(i+1))]:['all',...NEWT[l]];
+ const head=`<div class="chips">${LS(l).length?`<button data-dk="u" class="${deck.kind==='u'?'on':''}">Lesson words</button>`:''}<button data-dk="v" class="${deck.kind==='v'?'on':''}">Vocab</button><button data-dk="c" class="${deck.kind==='c'?'on':''}">Verbs</button><span style="width:12px"></span>${deck.kind!=='c'?`<button data-dir class="">${S.dir==='fe'?'French → English':'English → French'}</button>`:''}</div>
+ <div class="chips">${fl.map(f=>`<button data-df="${esc(f)}" class="${deck.filter===f?'on':''}">${f==='all'?'All':esc(TENSES[f]||f)}</button>`).join('')}</div>`;
+ const lc=deck.all.filter(x=>learned(x.id)).length;
+ const stat=`<div class="stat"><span>Left today <b>${deck.q.length}</b></span><span>Learned <b>${lc}/${deck.all.length}</b></span></div>`;
+ if(!deck.all.length)return head+`<div class="empty">No new verb tenses at ${lvName(l)}. Use the conjugation drill in Quiz to mix every tense.</div>`;
+ if(!deck.q.length)return head+stat+`<div class="empty">All done for today. Cards come back on a spaced schedule: 1, 3, 7, 16 and 35 days.<div class="acts"><button class="btn" data-again-all>Review them all anyway</button></div></div>`;
+ const c=deck.q[0];let front,back,sayT;
+ if(deck.kind==='v'){const fe=S.dir==='fe';front=fe?c.fr:c.en;back=fe?c.en:c.fr;sayT=c.fr}
+ else if(deck.kind==='u'){const fe=S.dir==='fe';const ex=`<span style="font:400 16px Inter;opacity:.85;margin-top:10px">${esc(c.xf)}<br>${esc(c.xe)}</span>`;front=fe?`${esc(c.fr)}<span style="font:500 14px Inter;opacity:.8;margin-top:4px">${esc(c.gn)}</span>`:esc(c.en);back=(fe?esc(c.en):`${esc(c.fr)}<span style="font:500 14px Inter;opacity:.8">${esc(c.gn)}</span>`)+ex;sayT=c.fr}
+ else{const v=VM[c.inf];front=`${c.inf}<span style="font:500 16px Inter;opacity:.85;margin-top:6px">${TENSES[c.t]} · ${esc(v.en)}</span>`;back=`<table class="conj">${forms(v,c.t).map(f=>`<tr><td>${esc(f)}</td></tr>`).join('')}</table>`;sayT=forms(v,c.t).join(', ')}
+ return head+stat+`<div class="card"><div class="face${deck.flip?' back':''}" data-flip role="button" tabindex="0"><small>${deck.kind!=='c'?esc(c.th):'Conjugate'}</small>${deck.flip?back:front}<span class="hint">${deck.flip?'':'Tap or press space to flip'}</span></div></div>
+ <div class="acts">${canSay?`<button class="btn" data-say="${esc(sayT)}">Listen</button>`:''}${deck.flip?`<button class="btn r" data-ans="0">Again (1)</button><button class="btn g" data-ans="1">Know it (2)</button>`:`<button class="btn p" data-flip>Show answer</button>`}</div>`}
+function answer(k){const c=deck.q.shift();if(!c)return;const b=S.srs[c.id]?.[0]||0;
+ if(k){const nb=Math.min(5,b+1);S.srs[c.id]=[nb,today()+IV[nb]]}else{S.srs[c.id]=[0,today()];deck.q.splice(Math.min(3,deck.q.length),0,c)}
+ deck.flip=false;save();render();ladder()}
+
+let qz=null;
+const QM=[['g','Grammar'],['c','Conjugation drill'],['v','Vocab']];
+function allTenses(l){return LV.slice(0,LV.indexOf(l)+1).flatMap(x=>NEWT[x])}
+function startQuiz(m){const l=S.lvl;let items;
+ if(m==='g')items=shuf(GR[l]).map(x=>{const o=shuf(x.o.map((t,i)=>({t,ok:i===x.a})));return{q:x.q,o:o.map(y=>y.t),a:o.findIndex(y=>y.ok),e:x.e}});
+ else if(m==='v'){const pool=VOC[l];items=shuf(pool).slice(0,10).map(x=>{const wr=shuf(pool.filter(y=>y.en!==x.en)).slice(0,3).map(y=>y.en);const o=shuf([x.en,...wr]);return{q:`What does « ${x.fr} » mean?`,o,a:o.indexOf(x.en),e:`${x.fr} = ${x.en}`,say:x.fr}})}
+ else{const ts=allTenses(l),vs=l==='A1'?A1V:VB.map(v=>v.inf);items=Array.from({length:10},()=>{const inf=vs[Math.random()*vs.length|0],t=ts[Math.random()*ts.length|0],i=Math.random()*6|0;const full=forms(VM[inf],t)[i];return{inf,t,full,i}})}
+ qz={m,items,n:0,score:0,done:null,typed:''};render()}
+function vQuiz(){const l=S.lvl;
+ const pick=`<div class="chips">${QM.map(([k,n])=>`<button data-qm="${k}" class="${qz?.m===k?'on':''}">${n}${S.quiz[l+':'+k]!=null?` · best ${S.quiz[l+':'+k]}%`:''}</button>`).join('')}</div>`;
+ if(!qz)return pick+`<div class="empty">Pick a quiz above. Grammar has 12 questions for ${lvName(l)}. The drill and vocab quiz draw 10 new questions each time.<br>${l==='A1'?'':`The drill mixes every tense up to ${lvName(l)}: ${allTenses(l).map(t=>TENSES[t]).join(', ')}.`}</div>`;
+ const it=qz.items[qz.n],N=qz.items.length;
+ if(!it){const pct=Math.round(qz.score/N*100);return pick+`<div class="empty"><p class="big">${qz.score}/${N} · ${pct}%</p><p>${pct>=80?'Strong. Try the next quiz or move up a level.':'Review the cards for this level, then try again.'}</p><div class="acts"><button class="btn p" data-qm="${qz.m}">Try again</button></div></div>`}
+ const top=`<div class="stat"><span>Question <b>${qz.n+1}/${N}</b></span><span>Score <b>${qz.score}</b></span></div>`;
+ if(qz.m==='c'){const v=VM[it.inf];const st=qz.done;
+  return pick+top+`<p class="q">${esc(it.inf)} · ${TENSES[it.t]}</p><p>Type the full form for <b>${esc(PRO[it.i])}</b>, with the pronoun (e.g. <i>${esc(forms(VM[it.inf==='parler'?'finir':'parler'],it.t)[it.i])}</i> for ${it.inf==='parler'?'finir':'parler'}).</p>
+  <form id="cf"><input type="text" id="ci" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(qz.typed)}" ${st?'disabled':''} aria-label="Your answer"><div class="keys">${'é è ê à â ç î ô û ù ë ï œ'.split(' ').map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
+  ${st?`<div class="expl">${st==='ok'?'Correct.':st==='acc'?'Right, but check the accents:':'Answer:'} <b>${esc(it.full)}</b></div><button class="btn p" type="button" data-next>Next</button>`:`<button class="btn p" type="submit">Check</button>`}</form>`}
+ return pick+top+`<p class="q">${esc(it.q)}</p><div class="opts">${it.o.map((o,i)=>`<button data-opt="${i}" class="${qz.done!=null?(i===it.a?'ok':i===qz.done?'no':''):''}" ${qz.done!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${qz.done!=null?`<div class="expl">${esc(it.e)}</div><div class="acts" style="justify-content:flex-start">${it.say&&canSay?`<button class="btn" data-say="${esc(it.say)}">Listen</button>`:''}<button class="btn p" data-next>Next</button></div>`:''}`}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe');
+const reOf=(f,fn)=>new RegExp('^'+fn(f).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ils\/elles/,'(ils|elles|ils/elles)').replace(/il\/elle/,'(il|elle|on|il/elle)').replace(/\\\(e\\\)s/g,'e?s?').replace(/\\\(e\\\)/g,'e?')+'$');
+function check(){const it=qz.items[qz.n];const typed=$('#ci').value;qz.typed=typed;
+ const alts=[it.full,it.full.replace(/^que |^qu'(?=ils?\/)/,'')];
+ const ok=alts.some(f=>reOf(f,norm).test(norm(typed)));
+ const acc=!ok&&alts.some(f=>reOf(f,bare).test(bare(typed)));
+ qz.done=ok?'ok':acc?'acc':'no';if(ok||acc)qz.score++;render()}
+function nextQ(){qz.n++;qz.done=null;qz.typed='';if(qz.n>=qz.items.length){const k=S.lvl+':'+qz.m,p=Math.round(qz.score/qz.items.length*100);if(S.quiz[k]==null||p>S.quiz[k]){S.quiz[k]=p;save()}}render()}
+
+function vRead(){const l=S.lvl,r=RD[l];const grp=[['s','Graded readers and stories'],['n','Novels'],['w','News refresh and listening']];
+ return`<p class="mut">Tick what you have finished. Titles are matched to ${lvName(l)}; switch level at the top to see the next rung.</p><div class="grid">${grp.map(([k,n])=>`<div class="box"><h3>${n}</h3><p class="mut" style="margin:0 0 6px">${esc(r.how[k])}</p>${r[k].map((x,i)=>{const id=l+k+i;return`<label class="item"><input type="checkbox" data-rd="${id}" ${S.read[id]?'checked':''}><span><b>${x[2]?`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</b><br><span class="mut">${esc(x[1])}</span></span></label>`}).join('')}</div>`).join('')}</div>`}
+
+function wk(){const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+Math.ceil(((t-y)/864e5+1)/7)}
+function vWeek(){const k=wk(),w=S.week[k]||{};const tot=ROUTINE.reduce((a,r)=>a+r.length-1,0),dn=Object.keys(w).filter(x=>w[x]).length;const r=RD[S.lvl].w[0];
+ return`<div class="lead"><div><h2 style="font-size:28px">This week at ${lvName(S.lvl)}</h2><p class="mut">About 35–45 minutes a day. Ticks reset each week.</p></div><div class="box"><b>${dn} of ${tot} done</b><div class="bar" style="margin-top:8px"><i style="width:${Math.round(dn/tot*100)}%"></i></div><p class="mut" style="margin:8px 0 0">News source for this level: ${esc(r[0])}.</p></div></div>
+ ${ROUTINE.map((d,i)=>`<div class="day"><b>${d[0]}</b><div>${d.slice(1).map((t,j)=>{const id=i+'_'+j;return`<label class="item" style="border:0;padding:4px 0"><input type="checkbox" data-wk="${id}" ${w[id]?'checked':''}><span>${esc(t)}</span></label>`}).join('')}</div></div>`).join('')}`}
+
+function vProg(){const rows=LV.map(l=>{const s=levelStats(l);const q=k=>S.quiz[l+':'+k]!=null?S.quiz[l+':'+k]+'%':'–';return`<tr class="${l===S.lvl?'cur':''}"><td><b>${lvName(l)}</b></td><td>${s.u?s.ud+'/'+s.u:'–'}</td><td>${s.vl}/${s.v}</td><td>${s.c?s.cl+'/'+s.c:'–'}</td><td>${q('g')}</td><td>${q('c')}</td><td>${q('v')}</td><td>${s.rd}/${s.r}</td><td><div class="bar"><i style="width:${s.pct}%"></i></div></td></tr>`}).join('');
+ const tl=Object.values(S.srs).filter(x=>x[0]>=3).length,due=LV.flatMap(l=>[...VOC[l],...unitCards(l),...verbCards(l)]).filter(x=>S.srs[x.id]&&S.srs[x.id][1]<=today()).length;
+ return`<div class="lead"><div><p class="big" style="margin:0">${tl} cards learned</p><p class="mut">A card counts as learned after you mark it "Know it" three times in a row on its schedule. ${due} started cards are due for review today.</p></div><div class="box"><p style="margin:0">Sign in with Google (top of the page) to keep your progress on every device. Without signing in, it stays in this browser only, and clearing browser data loses it.</p></div></div>
+ <table class="prog stack"><thead><tr><th>Level</th><th>Lessons</th><th>Vocab</th><th>Verbs</th><th>Grammar best</th><th>Drill best</th><th>Vocab quiz best</th><th>Reads</th><th>Cards learned</th></tr></thead><tbody>${rows}</tbody></table>
+ <div style="margin-top:24px" id="rs"><button class="btn" data-reset>Reset my progress</button></div>`}
+
+
+let cu=null,showEn=false,lastX=null;const XS={};
+const normx=s=>norm(s).replace(/[.,!?;:«»"]/g,' ').replace(/\s+/g,' ').trim();
+const barex=s=>bare(normx(s));
+const spk=t=>t.replace(/^[^:]{1,24} : /,'');
+function vLearn(){const l=S.lvl,U=LS(l);
+ if(!U.length)return`<div class="empty">No lessons for this level yet.</div>`;
+ if(cu==null||!U[cu]){const st=levelStats(l);return`<div class="lead"><div><h2 style="font-size:clamp(26px,4vw,36px)">${lvName(l)} lessons</h2><p class="mut">Work through the units in order. Each one has a text to read, the new words, a grammar explanation, pronunciation tips and exercises with answers. The words also go into Flashcards under Lesson words.</p></div><div class="box"><b>${st.ud} of ${st.u} units done</b><div class="bar" style="margin-top:8px"><i style="width:${Math.round(st.ud/st.u*100)}%"></i></div></div></div>
+ <div class="units">${U.map((u,i)=>{const d=S.done[l+'-'+i],sc=S.exs[l+'-'+i];return`<button class="unit${d?' done':''}" data-unit="${i}"><span class="n">Unit ${i+1}${d?' · done':''}${sc!=null?` · exercises ${sc}%`:''}</span><b>${esc(u.t)}</b><span class="mut">${esc(u.goal)}</span></button>`}).join('')}</div>`}
+ const u=U[cu],id=l+'-'+cu,xs=XS[id]||(XS[id]={v:{},r:null});
+ const ans=x=>Array.isArray(x.a)?x.a:[x.a];
+ const exHtml=u.ex.map((x,i)=>{const r=xs.r?.[i];let body;
+  if(x.k==='c')body=`<div class="row">${x.o.map((o,j)=>`<button data-xc="${i}:${j}" class="${xs.v[i]===j?'sel':''}">${esc(o)}</button>`).join('')}</div>`;
+  else body=`<div class="row"><input type="text" data-xi="${i}" value="${esc(xs.v[i]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}"></div>`;
+  const mk=r==null?'':r==='ok'?`<div class="mk ok">Correct.${x.k==='t'&&ans(x).length>1?' Also right: '+esc(ans(x).join(' / ')):''}</div>`:r==='acc'?`<div class="mk ok">Right, but check the accents: ${esc(ans(x)[0])}</div>`:`<div class="mk no">Answer: ${esc(x.k==='c'?x.o[x.a]:ans(x).join(' / '))}</div>`;
+  return`<div class="ex"><b>${i+1}.</b> ${x.k==='t'?'Translate: ':''}${esc(x.q)}${body}${mk}</div>`}).join('');
+ const sc=xs.r?xs.r.filter(r=>r!=='no').length:null;const n0=u.pron?1:0;
+ return`<p><button class="say" data-unit="-1">← All ${lvName(l)} lessons</button></p>
+ <span class="pill">Unit ${cu+1} of ${U.length}</span><h2 style="font-size:clamp(28px,4.5vw,42px);margin:10px 0 6px">${esc(u.t)}</h2><p><b>Goal:</b> ${esc(u.goal)}</p>
+ <div class="sec"><h3>1. Read</h3><p class="mut">${esc(u.intro)}</p><div class="acts" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-en>${showEn?'Hide English':'Show English'}</button>${canSay?`<button class="btn" data-say="${esc(u.text.map(t=>spk(t[0])).join(' '))}">Listen to all</button>`:''}</div>
+ <div class="lines">${u.text.map(t=>`<div class="line"><div><div class="fr">${esc(t[0])}</div>${showEn?`<div class="en">${esc(t[1])}</div>`:''}</div>${canSay?`<button class="say" data-say="${esc(spk(t[0]))}">Listen</button>`:''}</div>`).join('')}</div></div>
+ <div class="sec"><h3>2. Words</h3><table class="voc stack"><thead><tr><th>French</th><th>Type</th><th>English</th><th>Example</th></tr></thead><tbody>${u.vocab.map(v=>`<tr><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}<br><span class="mut">${esc(v[4])}</span></td></tr>`).join('')}</tbody></table>
+ <p class="mut">m = masculine, f = feminine, pl. = plural, v. = verb, adj. = adjective, adv. = adverb, conj. = conjunction, pron. = pronoun, expr. = expression.</p></div>
+ <div class="sec"><h3>3. Grammar: ${esc(u.g.t)}</h3>${u.g.p.map(p=>`<p>${esc(p)}</p>`).join('')}
+ ${u.g.tb?`<div class="box" style="max-width:680px"><table class="voc">${u.g.tb.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
+ ${u.g.ex?`<p style="margin-top:12px"><b>Examples</b></p><ul>${u.g.ex.map(e=>`<li>${esc(e[0])} <span class="mut">${esc(e[1])}</span></li>`).join('')}</ul>`:''}</div>
+ ${u.pron?`<div class="sec"><h3>4. Pronunciation</h3><div class="expl">${esc(u.pron)}</div></div>`:''}
+ <div class="sec"><h3>${4+n0}. Practice</h3><p class="mut">Answer every question, then check them all at once. Tap an accent key to add it to the box you are typing in.</p><div class="keys">${'é è ê à â ç î ô û ù ë ï œ'.split(' ').map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>${exHtml}
+ <div class="acts" style="justify-content:flex-start"><button class="btn p" data-check>Check answers</button>${xs.r?`<button class="btn" data-xreset>Try again</button>`:''}</div>${sc!=null?`<p class="big" style="font-size:28px">${sc}/${u.ex.length}</p>`:''}</div>
+ <div class="sec"><h3>${5+n0}. Review</h3><p>Learn this unit's ${u.vocab.length} words as flashcards, then test yourself with the ${lvName(l)} grammar quiz.</p><div class="acts" style="justify-content:flex-start"><button class="btn" data-ucards>Unit ${cu+1} flashcards</button><button class="btn" data-uquiz>${lvName(l)} grammar quiz</button><button class="btn ${S.done[id]?'g':'p'}" data-udone>${S.done[id]?'Done ✓':'Mark unit done'}</button></div></div>
+ <div class="pager">${cu>0?`<button class="btn" data-unit="${cu-1}">← Unit ${cu}</button>`:'<span></span>'}${cu<U.length-1?`<button class="btn p" data-unit="${cu+1}">Unit ${cu+2} →</button>`:''}</div>`}
+function checkUnit(){const l=S.lvl,u=LS(l)[cu],id=l+'-'+cu,xs=XS[id];
+ xs.r=u.ex.map((x,i)=>{const v=xs.v[i];if(x.k==='c')return v===x.a?'ok':'no';const a=Array.isArray(x.a)?x.a:[x.a];if(!v)return'no';
+  if(a.some(t=>normx(t)===normx(v)))return'ok';if(a.some(t=>barex(t)===barex(v)))return'acc';return'no'});
+ const p=Math.round(xs.r.filter(r=>r!=='no').length/u.ex.length*100);if(S.exs[id]==null||p>S.exs[id]){S.exs[id]=p;save()}render()}
+function render(){tabs();const v={learn:vLearn,plan:vPlan,cards:vCards,quiz:vQuiz,read:vRead,week:vWeek,prog:vProg}[tab]();$('#v').innerHTML=v;const ci=$('#ci');if(ci&&!ci.disabled)ci.focus({preventScroll:true})}
+function setLvl(l){if(S.lvl===l)return;S.lvl=l;qz=null;cu=null;deck.filter='all';save();ladder();render()}
+function setTab(t){tab=t;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render();window.claude?.hot?.snapshot?.(()=>({tab}))}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-flip]');if(!b)return;const d=b.dataset;
+ if(d.unit!=null){cu=+d.unit<0?null:+d.unit;render();window.scrollTo(0,0);return}
+ if('en' in d){showEn=!showEn;return render()}
+ if(d.xc){const[i,j]=d.xc.split(':').map(Number);const id=S.lvl+'-'+cu;XS[id].v[i]=j;return render()}
+ if('check' in d)return checkUnit();
+ if('xreset' in d){XS[S.lvl+'-'+cu]={v:{},r:null};return render()}
+ if('ucards' in d){deck.kind='u';deck.filter='Unit '+(cu+1);deck.key='';return setTab('cards')}
+ if('uquiz' in d){setTab('quiz');return startQuiz('g')}
+ if('udone' in d){const id=S.lvl+'-'+cu;S.done[id]=S.done[id]?0:1;save();ladder();return render()}
+ if(d.l)return setLvl(d.l);if(d.t)return setTab(d.t);if(d.go)return setTab(d.go);
+ if(d.dk){deck.kind=d.dk;deck.filter='all';return render()}
+ if(d.df!=null){deck.filter=d.df;return render()}
+ if('dir' in d){S.dir=S.dir==='fe'?'ef':'fe';deck.flip=false;save();return render()}
+ if('flip' in d){deck.flip=!deck.flip;return render()}
+ if(d.ans!=null)return answer(+d.ans);
+ if(d.say)return say(d.say);
+ if('againAll' in d){deck.q=shuf(deck.all);deck.flip=false;return render()}
+ if(d.qm)return startQuiz(d.qm);
+ if(d.opt!=null&&qz&&qz.done==null){const it=qz.items[qz.n];qz.done=+d.opt;if(+d.opt===it.a)qz.score++;return render()}
+ if('next' in d)return nextQ();
+ if(d.k&&tab==='learn'&&lastX){const i=lastX;const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+d.k+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1);XS[S.lvl+'-'+cu].v[+i.dataset.xi]=i.value;return}
+ if(d.k){const i=$('#ci');if(i){const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+d.k+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1);if(qz)qz.typed=i.value}return}
+ if('reset' in d){$('#rs').innerHTML='<span>Clear your cards, scores and ticks? This only affects you. </span><button class="btn r" data-reset-yes>Yes, reset</button> <button class="btn" data-reset-no>Keep</button>';return}
+ if('resetYes' in d){S={lvl:S.lvl,srs:{},quiz:{},read:{},week:{},dir:S.dir,done:{},exs:{}};deck.key='';save();ladder();return render()}
+ if('resetNo' in d)return render();
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.rd){S.read[t.dataset.rd]=t.checked?1:0;save();ladder()}if(t.dataset.wk){const k=wk();S.week[k]={...(S.week[k]||{}),[t.dataset.wk]:t.checked?1:0};save();render()}});
+document.addEventListener('submit',e=>{if(e.target.id==='cf'){e.preventDefault();check()}});
+document.addEventListener('input',e=>{if(e.target.id==='ci'&&qz)qz.typed=e.target.value;if(e.target.dataset.xi!=null){XS[S.lvl+'-'+cu].v[+e.target.dataset.xi]=e.target.value;lastX=e.target}});
+document.addEventListener('focusin',e=>{if(e.target.dataset?.xi!=null)lastX=e.target});
+document.addEventListener('keydown',e=>{if(/^(INPUT|BUTTON|A)$/.test(e.target.tagName))return;
+ if(tab==='cards'&&deck.q.length){if(e.key===' '){e.preventDefault();deck.flip=!deck.flip;render()}else if(deck.flip&&e.key==='1')answer(0);else if(deck.flip&&e.key==='2')answer(1)}
+ if(tab==='quiz'&&qz?.done!=null&&e.key==='Enter')nextQ()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+const start=(d)=>{const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:(d?.tab||'learn');ladder();render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab}));if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script>
+<footer><div class="wrap mut">A free French course. <a href="privacy.html">Privacy</a></div></footer>
+<script type="module" src="cloud.js"></script>
+</body>
+</html>
