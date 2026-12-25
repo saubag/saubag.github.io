@@ -76,7 +76,7 @@ SOURCES = [
     {"source": "Suta", "type": "shopify", "base": "https://suta.in"},
     {"source": "Okhai", "type": "shopify", "base": "https://okhai.org"},
     {"source": "Shobitam", "type": "shopify", "base": "https://shobitam.com"},
-    {"source": "Kalki Fashion", "type": "shopify", "base": "https://www.kalkifashion.com"},  # shows $ abroad; rupee check guards
+    {"source": "Kalki Fashion", "type": "shopify", "base": "https://in.kalkifashion.com"},  # India store, rupees (the main site shows $ abroad)
     {"source": "Posh Affair", "type": "shopify", "base": "https://poshaffair.co"},
     {"source": "Seher Jaipur", "type": "shopify", "base": "https://seherjaipur.com"},
     {"source": "The Gaima Label", "type": "shopify", "base": "https://thegaimalabel.com"},
