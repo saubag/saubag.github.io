@@ -1819,6 +1819,43 @@ def photo_says_not_clothes(r):
     return _PHOTO_NOT_CLOTHES.get(res[0]) if res and res[1] >= 0.9 else None
 
 
+# Two signals beat one word in the title (25 Dec). The photo check had flagged rings and perfume, but only in a report.
+# 1. The brand's own type names jewellery / bags / footwear / home goods and no garment: "Ear Tops" (type Earrings).
+# 2. A sure photo (>= 90%) agrees with an item word in the title or type: "The Midi Disco" (type Bags, photo: bag).
+_CUFF = _R(r"\b(cuffs?|ear\s?tops?|ear\s?cuffs?|jada\s?billai)\b")
+_HOME_ITEM = _R(r"\b(fridge|(table|farsi)\s+runners?|wall\s?hooks?|lampshades?|tissue\s+box(es)?|side\s+tables?|beds?\s+with(out)?\s+storage|paper\s+bags?(?!.*\b(trousers?|pants?)\b))\b")
+
+
+def item_from_type_or_photo(r):
+    if r["category"] not in _CLOTHES:
+        return None
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    if _HOME_ITEM.search(f"{title} {ptype}"):
+        return "Home & gifts"
+    garment_type = any(_G[k].search(ptype) for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "night"))
+    if ptype and not garment_type:
+        for rx, cat in ((_JEWEL_ITEM, "Jewellery"), (_BAGS, "Bags"), (_FOOTWEAR, "Footwear")):
+            if rx.search(ptype):
+                if cat == "Bags" and any(_G[k].search(title) for k in ("kurta", "suit", "bottom", "dress", "top")) and not (
+                        _BAGS.search(title) and not _G["bottom"].search(title)):
+                    continue  # "Farshi Set with Potli" filed under Handbag; the photo decides below
+                return cat
+    placed_from_description_or_photo(r)  # loads the photo results
+    res = _PHOTO.get(_img_key(r.get("image") or ""))
+    if res and res[1] >= 0.9:
+        words = f"{title} {ptype}"
+        if res[0] == "Jewellery" and (_JEWELLERY.search(words) or _CUFF.search(words)):
+            return "Jewellery"
+        if res[0] == "Bag" and _BAGS.search(words) and not _G["bottom"].search(title):
+            return "Bags"
+        if res[0] == "Footwear" and _FOOTWEAR.search(words):
+            return "Footwear"
+        if res[0] == "Home" and _HOME.search(words) and not garment_type and not any(
+                _G[k].search(title) for k in ("lehenga", "saree", "material", "kurta", "suit", "dress")):
+            return "Home & gifts"
+    return None
+
+
 # ---------------------------------------------------------------------------
 # UNSTITCHED (Garima, 25 Dec): unstitched suits and dress material are their own category, not Kurta sets.
 # Semi-stitched styles stay where they are (Stitching filter).
@@ -1935,7 +1972,7 @@ def write_out(rows, out):
         if r["category"] == "Other" and r["gender"] != "Women":
             r["category"] = placed_from_description_or_photo(r) or "Other"
         if not ov:
-            r["category"] = photo_says_not_clothes(r) or r["category"]
+            r["category"] = item_from_type_or_photo(r) or photo_says_not_clothes(r) or r["category"]
             if is_unstitched(r):
                 r["category"] = UNSTITCHED
         if r["category"] in EXCLUDED_CATEGORIES or r["source"] in REMOVED_SOURCES:

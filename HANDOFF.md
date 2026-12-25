@@ -131,3 +131,5 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
 - Nalli items tagged "International" (London / Dallas stock) are dropped: dollar prices showed as rupees.
 - "3 piece" alone no longer means kurta set. A sure photo (>= 90%) of jewellery, footwear or home goods beats noisy tags when the title names no garment (`photo_says_not_clothes`).
 - Quick check after any rule change: sort each category by price, low to high, and read the first 10.
+- The photo check now acts, not just reports (`item_from_type_or_photo`): brand type naming jewellery/bags/footwear, or a sure photo that agrees
+  with an item word in the title/type, overrides the title rule. The photo alone never moves a garment (it reads blouses as innerwear, folded sarees as bags).

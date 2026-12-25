@@ -112,6 +112,14 @@ def fetch(url):
 def main():
     d = json.load(open("docs/products.json"))
     cats, src = d["cats"], [s["n"] for s in d["sources"]]
+    try:  # Luxe products live in their own file since 25 Dec
+        lx = json.load(open("docs/luxe.json"))
+        off = len(src)
+        src += [s["n"] for s in lx["sources"]]
+        ix = {c: i for i, c in enumerate(cats)}
+        d["p"] += [[r[0] + off, ix[lx["cats"][r[1]]]] + r[2:] for r in lx["p"] if lx["cats"][r[1]] in ix]
+    except (OSError, ValueError):
+        pass
     rows = [r for r in d["p"] if r[8] == 1 and r[9]]
     try:
         cache = json.load(gzip.open(CACHE, "rt"))
