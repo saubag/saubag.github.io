@@ -267,7 +267,7 @@ function renderThumbs(cc, used) {
     const cats = Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other").sort((x, y) => {
       const ix = HOME_CATS.indexOf(x), iy = HOME_CATS.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || gc[g][y] - gc[g][x]; });
     return `<a class="th" href="${shopLink({ a: "gender:" + g })}"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All ${g.toLowerCase()}</a>` +
-      cats.map(c => { const p = pickImg(q => q.category === c && ((q.A.gender && q.A.gender[0]) || "Women") === g, used);
+      cats.map(c => { const p = pickImg(q => q.category === c && tileOk(q) && ((q.A.gender && q.A.gender[0]) || "Women") === g, used);
         return `<a class="th" href="${shopLink({ cat: c, a: "gender:" + g })}"><span class="ti">${p ? imgTag(p.image, "") : ""}</span>${esc(catLabel(c))}</a>`; }).join("");
   };
   const brands = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 40).map(b =>
