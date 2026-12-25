@@ -127,7 +127,7 @@ function setMode(m) {
 function loadLuxe() {
   if (LUXE_LOADING) return LUXE_LOADING;
   const opts = { cache: "no-cache" };
-  const use = d => { if (!d || !d.p) return; LUXE = parseCompact(d); if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); document.title = `Luxe | ${SITE_NAME}`; } } };
+  const use = d => { if (!d || !d.p) return; LUXE = parseCompact(d); if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); renderLuxeHead(); document.title = `Luxe | ${SITE_NAME}`; } } };
   LUXE_LOADING = (async () => {
     const full = fetch("luxe.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
     use(await fetch("luxe-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null));
@@ -218,6 +218,7 @@ function route() {
   ["home", "brands", "shop"].forEach(v => $("view-" + v).hidden = v !== view);
   const cur = luxe ? "luxe" : brand ? "brands" : view;
   $("luxehead").hidden = !luxe;
+  $("view-shop").classList.toggle("luxe-on", luxe);
   document.querySelectorAll("nav.top a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (view === "shop") {
     const fromLink = brand || [...params.keys()].length;
@@ -233,7 +234,7 @@ function route() {
     }
     renderBrandHead(brand);
     render();
-    if (luxe) document.title = `Luxe | ${SITE_NAME}`;
+    if (luxe) { document.title = `Luxe | ${SITE_NAME}`; renderLuxeHead(); }
   } else if (view === "home") { renderHome(); document.title = `${SITE_NAME} | India's ethnic-wear brands, in one place`; }
   else { renderBrandsPage(); document.title = `Brands | ${SITE_NAME}`; }
   if (route.last !== location.hash) window.scrollTo(0, 0);

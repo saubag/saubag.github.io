@@ -258,6 +258,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---------------- header: Categories / Brands tabs with a thumbnail row (Myntra-style) ---------------- */
+// women-only categories never shown under Men, even if a product is mis-tagged
+const MEN_NOT = new Set(["Sarees", "Lehengas", "Dresses", "Skirts", "Dupattas", "Jewellery", "Co-ord sets", "Fabrics & unstitched suits"]);
 function renderThumbs(cc, used) {
   const nav = $("catnav"); if (!nav) return;
   // gender tabs (Women | Men | Kids): category counts per gender from the product data
@@ -265,7 +267,7 @@ function renderThumbs(cc, used) {
   for (const p of ALL) { if (!p.inStock) continue; const g = (p.A.gender && p.A.gender[0]) || "Women"; if (!gc[g]) continue; gc[g][p.category] = (gc[g][p.category] || 0) + 1; gt[g]++; }
   const panel = g => {
     const any = pickImg(q => ((q.A.gender && q.A.gender[0]) || "Women") === g && !!q.image, used);
-    const cats = Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other").sort((x, y) => {
+    const cats = Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other" && !(g === "Men" && MEN_NOT.has(c))).sort((x, y) => {
       const ix = HOME_CATS.indexOf(x), iy = HOME_CATS.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || gc[g][y] - gc[g][x]; });
     return `<a class="th" href="${shopLink({ a: "gender:" + g })}"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All ${g.toLowerCase()}</a>` +
       cats.map(c => { const p = pickImg(q => q.category === c && tileOk(q) && ((q.A.gender && q.A.gender[0]) || "Women") === g, used);
@@ -286,3 +288,31 @@ function renderThumbs(cc, used) {
     };
   });
 }
+
+/* ---------------- Luxe: slim designer strip, products straight below (Garima's option 15, 25 Dec) ---------------- */
+const LUXE_ORDER = ["Manish Malhotra", "Tarun Tahiliani", "Rahul Mishra", "Raw Mango", "Gaurav Gupta", "Ridhi Mehra", "Papa Don't Preach", "Sheetal Batra",
+  "Seema Gujral", "Amit Aggarwal", "Rohit Bal", "Shantanu & Nikhil", "Torani", "Jayanti Reddy", "Varun Bahl", "Payal Singhal", "Punit Balana", "Aisha Rao",
+  "Rimzim Dadu", "JADE by Monica and Karishma", "Dhruv Kapoor", "Kresha Bajaj", "Mishru", "Nikasha", "Itrh"];
+function renderLuxeHead() {
+  const el = $("luxehead"); if (!el || el.hidden) return;
+  const pic = {}, strong = {};
+  for (const p of ALL) {   // one photo per designer: an outfit if there is one
+    if (!p.inStock || !p.image || strong[p.source] || !LUXE_ORDER.includes(p.source)) continue;
+    const fit = /Lehengas|Sarees|Kurta sets|Dresses|Co-ord sets/.test(p.category);
+    if (fit || !pic[p.source]) pic[p.source] = p.image;
+    if (fit) strong[p.source] = 1;
+  }
+  const names = LUXE_ORDER.filter(n => pic[n]), at = el.querySelector(".dstrip") ? el.querySelector(".dstrip").scrollLeft : 0;
+  el.innerHTML = `<h2>Luxe</h2><nav class="dstrip" aria-label="Luxe designers"><a class="dchip dall" href="#/luxe?all=1"><span class="dpic">All</span><span>designers</span></a>` +
+    names.map(n => `<a class="dchip" data-n="${esc(n)}" href="#/luxe?brand=${encodeURIComponent(n)}"><span class="dpic"><img src="${esc(safeUrl(imgUrl(pic[n]).replace("width=500", "width=200")))}" alt="" loading="lazy" onerror="this.remove()"></span><span>${esc(n)}</span></a>`).join("") + `</nav>`;
+  el.querySelector(".dstrip").scrollLeft = at;
+  markLuxe();
+}
+// keep the strip in step with the Brand filter, whichever of the two was used
+function markLuxe() {
+  document.querySelectorAll("#luxehead .dchip").forEach(a => {
+    const on = a.dataset.n ? st.brands.has(a.dataset.n) : !st.brands.size;
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  });
+}
+["click", "change"].forEach(t => document.getElementById("view-shop").addEventListener(t, () => setTimeout(markLuxe, 0)));
