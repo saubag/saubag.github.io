@@ -50,7 +50,7 @@ const DISCOUNTS = [[0, "Any discount"], [20, "20% off or more"], [40, "40% off o
 
 // Shown when no category is picked; the rest appear once a category is chosen
 // Craft replaces the old "Work & embroidery" and "Print & craft" groups
-const ATTR_DEFAULT_GROUPS = ["craft", "fabric", "occasion"];
+const ATTR_DEFAULT_GROUPS = ["craft", "stitch", "items", "topfab", "fabric", "sleeve", "occasion"];
 const ATTR_OPEN = new Set(["craft"]);
 const ATTR_HIDDEN = new Set(["work", "print"]);
 
@@ -275,7 +275,7 @@ function renderFilters() {
 
 /* ---------------- similar styles ---------------- */
 // Similar = same category, then shared craft details, colour, price band and title words.
-const SIM_W = { work: 3, print: 3, silhouette: 2.5, fabric: 2, bottom: 1.5, neck: 1, sleeve: 1, occasion: 0.5, dupatta: 0.5 };
+const SIM_W = { work: 3, print: 3, silhouette: 2.5, fabric: 2, topfab: 2, botfab: 1, bottom: 1.5, neck: 1, sleeve: 1, occasion: 0.5, dupatta: 0.5 };
 const SIM_N = 12, SIM_PER_BRAND = 3;
 const STOP = new Set("a an and the with for of in on by set sets kurta kurtas kurti kurtis suit suits women womens woman pc pcs piece dupatta pant pants palazzo co ord coord style new".split(" "));
 let BY_I = [];

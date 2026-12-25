@@ -106,3 +106,8 @@ D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user acc
   "Menswear"/"Kidswear") now set the gender; the style is filed under its garment category (men's kurta pyjama -> Kurta sets, sherwani ->
   Jackets & overlays, turban/kirpan -> Accessories). It reaches the site as the attr group `gender` ("Gender" filter, first in the column).
 - Rows hidden before 25 Dec are not in the saved record, so they come back with the next full scrape, not with a rebuild.
+
+## Stitching, items, closure, fabric by part (B, 25 Dec)
+- New attr groups: `stitch`, `items`, `closure`, `topfab`, `botfab`, `dupfab`. `fabric` (label "Fabric") stays only on Sarees, Dresses, Dupattas, Fabrics.
+- Stitched garments default to "Ready to wear" (not Sarees/Lehengas). Co-ord sets default to 2 items, single garments to 1. Closure and part fabrics are never guessed.
+- Details stated only in descriptions arrive with the next full scrape (`desc_attrs`), not with a rebuild.

@@ -941,9 +941,9 @@ ATTR_RULES = {
     ],
     "sleeve": [
         ("Sleeveless", r"sleeveless|sleeve\s?less|strappy"),
-        ("Short sleeves", r"short\s?sleeve\w*|half\s?sleeve\w*|cap\s?sleeve\w*"),
-        ("3/4 sleeves", r"3\s?/\s?4|three[- ]quarter|elbow"),
-        ("Full sleeves", r"full\s?sleeve\w*|long\s?sleeve\w*"),
+        ("Half & short sleeves", r"(?:short|half|cap|elbow)[\s-]?(?:length\s)?sleeve\w*|sleeves?(?:\s(?:length|type|style))?\s?[:\-–]\s?(?:short|half|cap|elbow)"),
+        ("3/4 (quarter) sleeves", r"3\s?/\s?4|three[\s-]*(?:quarter|fourth)|quarter[\s-]?sleeve\w*"),
+        ("Full sleeves", r"(?:full|long)[\s-]?(?:length\s)?sleeve\w*|sleeves?(?:\s(?:length|type|style))?\s?[:\-–]\s?(?:full|long)"),
         ("Bell & flared sleeves", r"bell\s?sleeve\w*|flared\s?sleeve\w*|bell\b"),
         ("Puff sleeves", r"puff\w*\s?sleeve\w*|puff\b|bishop|balloon"),
     ],
@@ -954,8 +954,12 @@ ATTR_RULES = {
         ("Office", r"office|work\s?wear|workwear|formal"),
         ("Casual & daily", r"casual|daily|everyday|lounge|comfort|summer essential|basics?"),
     ],
-    "stitch": [
-        ("Unstitched", r"unstitch\w*|un-stitch\w*|dress\s?material|ready\s?to\s?stitch|semi[- ]stitch\w*|fabric\s?set"),
+    "stitch": [  # "Ready to wear" is also the default for stitched garments, see product_attrs
+        ("Ready to wear", r"ready[\s-]to[\s-]wear|pre[\s-]?stitch\w*|pre[\s-]?draped|(?<!un)(?<!un-)(?<!semi-)(?<!semi )stitched\s+(?:suit|kurta|salwar|dress)"),
+        ("Semi-stitched", r"semi[\s-]?(?:un)?stitch\w*"),
+        ("Unstitched", r"(?<!semi\s)(?<!semi-)un[\s-]?stitch\w*(?!\s+blouse)|dress\s?material|suit\s?material|salwar\s?material|ready\s?to\s?stitch|fabric\s?set"),
+        ("Made to measure", r"made[\s-]to[\s-]measure|bespoke|custom[\s-]?(?:size|fit|stitch|made|tailor)\w*|customi[sz]ed\s+(?:size|fit|stitch)\w*|your\s+measurements"),
+        ("Customisable", r"customi[sz]able|customi[sz]ations?|can\s+be\s+customi[sz]ed"),
     ],
 }
 COMPILED = None  # built after ATTR_RULES is complete (below)
@@ -1050,25 +1054,34 @@ ATTR_LABELS_EXTRA = {"ntype": "Type", "jtype": "Type", "metal": "Base metal", "e
                      "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
 _OTHERS_GROUPS = ("jtype", "atype", "hair", "belt", "hat")  # nothing matched -> "Others"
 
+# 25 Dec: fabric per garment part, number of items, closure of the bottom
+for _g in ("topfab", "botfab", "dupfab"):
+    ATTR_RULES[_g] = ATTR_RULES["fabric"]
+ATTR_RULES["closure"] = [
+    ("Zip", r"zip\w*"),
+    ("Drawstring", r"draw[\s-]?strings?|naa?das?\b|tie[\s-]?up\s+waist"),
+    ("Slip-on / elasticated", r"slip[\s-]?on|pull[\s-]?on|elastic\w*"),
+]
+ATTR_RULES["items"] = [(v, r"(?!x)x") for v in ("1 item", "2 items", "3 items", "4 or more items")]  # counted by n_items()
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
 _RULE_VALUES = {g: {v for v, _ in rules} for g, rules in ATTR_RULES.items()}
 _FIRST_ONLY = ("ntype", "jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
 
 # Which groups are shown / computed for which categories
 GROUPS_FOR = {
-    "Kurta sets": ["work", "print", "fabric", "silhouette", "bottom", "dupatta", "neck", "sleeve", "occasion", "stitch"],
-    "Kurtas": ["work", "print", "fabric", "silhouette", "neck", "sleeve", "occasion"],
-    "Co-ord sets": ["work", "print", "fabric", "bottom", "neck", "sleeve", "occasion"],
-    "Dresses": ["work", "print", "fabric", "neck", "sleeve", "occasion"],
-    "Tops & shirts": ["work", "print", "fabric", "neck", "sleeve", "occasion"],
-    "Lehengas": ["work", "print", "fabric", "occasion"],
-    "Sarees": ["work", "print", "fabric", "occasion"],
-    "Pants": ["work", "print", "fabric", "bottom"],
-    "Skirts": ["work", "print", "fabric"],
-    "Jackets & overlays": ["work", "print", "fabric", "sleeve", "occasion"],
-    "Dupattas": ["fabric", "work", "print"],
+    "Kurta sets": ["work", "print", "stitch", "items", "topfab", "botfab", "dupfab", "sleeve", "neck", "silhouette", "bottom", "closure", "dupatta", "occasion"],
+    "Kurtas": ["work", "print", "stitch", "items", "topfab", "sleeve", "neck", "silhouette", "occasion"],
+    "Co-ord sets": ["work", "print", "stitch", "items", "topfab", "botfab", "sleeve", "neck", "bottom", "closure", "occasion"],
+    "Dresses": ["work", "print", "stitch", "items", "fabric", "sleeve", "neck", "occasion"],
+    "Tops & shirts": ["work", "print", "stitch", "items", "topfab", "sleeve", "neck", "occasion"],
+    "Lehengas": ["work", "print", "stitch", "items", "topfab", "botfab", "dupfab", "sleeve", "closure", "occasion"],
+    "Sarees": ["work", "print", "stitch", "items", "fabric", "occasion"],
+    "Pants": ["work", "print", "stitch", "items", "botfab", "bottom", "closure"],
+    "Skirts": ["work", "print", "stitch", "items", "botfab", "closure"],
+    "Jackets & overlays": ["work", "print", "stitch", "items", "topfab", "sleeve", "occasion"],
+    "Dupattas": ["items", "fabric", "work", "print"],
     "Fabrics": ["fabric", "print"],
-    "Nightwear & loungewear": ["ntype", "fabric", "print"],
+    "Nightwear & loungewear": ["ntype", "stitch", "items", "topfab", "botfab", "sleeve", "closure", "print"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
     "Accessories": ["atype", "hair", "belt", "hat"],
 }
@@ -1100,16 +1113,81 @@ def match_group(group, text):
 
 
 # Which groups count for which categories (others get no attributes)
-ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "fabric": "Base fabric", "gender": "Gender",
+ATTR_LABELS = {**ATTR_LABELS_EXTRA, "work": "Work & embroidery", "print": "Print & craft", "stitch": "Stitching", "items": "Number of items",
+               "fabric": "Fabric", "topfab": "Topwear fabric", "botfab": "Bottom fabric", "dupfab": "Dupatta fabric", "gender": "Gender",
                "silhouette": "Shape", "bottom": "Bottom style", "dupatta": "Dupatta",
-               "neck": "Neckline", "sleeve": "Sleeves", "occasion": "Occasion", "stitch": "Stitching"}
+               "neck": "Neckline", "sleeve": "Sleeves", "closure": "Bottom closure", "occasion": "Occasion"}
 # From the title + product type only. Brand tags are too often store-wide
 # collection labels ("Gota Patti Kurtis" on a plain kurta), so they are used
 # only for occasion and unstitched.
 _TAG_GROUPS = ("occasion", "stitch")
 # Description text is used for these when the title doesn't say
-_DESC_GROUPS = ("neck", "sleeve", "fabric", "metal")
+_DESC_GROUPS = ("neck", "sleeve", "fabric", "metal", "closure")
 _FABRIC_LINE = re.compile(r"(?:fabric|material|composition)\s*[:\-–]?\s*([^.;\n]{2,80})", re.I)
+
+
+_PART = re.compile(r"\b(?:(?P<topfab>kurtas?|kurtis?|tops?|topwear|shirts?|blouses?|cholis?|tunics?|jackets?|kameez|anarkalis?|koti|shrugs?|capes?|suits?)"
+                   r"|(?P<botfab>bottoms?(?:wear)?|pants?|palazzos?|trousers?|salwars?|shararas?|ghararas?|churidars?|leggings?|skirts?|lehengas?|ghagras?|dhotis?|pyjamas?|pajamas?|shorts)"
+                   r"|(?P<dupfab>dupattas?|stoles?|odhnis?|chunnis?))\b", re.I)
+_BOTTOM_CATS = {"Pants", "Skirts", "Lehengas"}
+
+
+def title_fabrics(title, cat):
+    """'Chanderi Kurta with Cotton Pants & Organza Dupatta' -> fabric per part. A fabric belongs to the garment named
+    after it in the same phrase, else the one before it, else the main garment."""
+    out = {}
+    main = "botfab" if cat in _BOTTOM_CATS else "topfab"
+    for seg in re.split(r"\b(?:with|and|paired)\b|[&+,;|/]", title or "", flags=re.I):
+        parts = [(m.start(), m.lastgroup) for m in _PART.finditer(seg)]
+        for v, rx in COMPILED["fabric"]:
+            for m in rx.finditer(seg):
+                after = [g for i, g in parts if i >= m.end()]
+                before = [g for i, g in parts if i < m.start()]
+                g = after[0] if after else before[-1] if before else main
+                if v not in out.setdefault(g, []):
+                    out[g].append(v)
+    return out
+
+
+def desc_fabrics(text):
+    """'Kurta Fabric: Cotton, Bottom: Rayon' / 'Dupatta - Chiffon' -> fabric per part."""
+    out, hits = {}, list(_PART.finditer(text))
+    for n, m in enumerate(hits):
+        end = min(m.end() + 70, hits[n + 1].start() if n + 1 < len(hits) else len(text))
+        sep = re.match(r"\s*(?:fabric|material)?\s*(?:[:\-–]|\bis\b|\bin\b|\bmade\b)\s*([^.;\n]*)", text[m.end():end], re.I)
+        for v in match_group("fabric", sep.group(1)) if sep else []:
+            if v not in out.setdefault(m.lastgroup, []):
+                out[m.lastgroup].append(v)
+    return out
+
+
+_NUM = {"one": 1, "single": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+_N = r"([1-9]|one|single|two|three|four|five)"
+_ITEMS_RX = re.compile(rf"\b{_N}\s?-?\s?(?:pcs?|pieces?)\b|\b(?:set|pack|combo)\s+of\s+{_N}\b|"
+                       rf"\b(?:number|no\.?)\s+of\s+(?:items?|pieces?|components?|products?)\s*[:\-–]?\s*{_N}\b", re.I)
+
+
+def n_stated(text):
+    m = _ITEMS_RX.search(text or "")
+    w = next((x for x in m.groups() if x), "").lower() if m else ""
+    return int(w) if w.isdigit() else _NUM.get(w)
+
+
+def n_items(r, desc_n=None):
+    """Items in the product: the number the brand states, else the garments the title names, else 1 for single garments."""
+    title, cat = r.get("title") or "", r.get("category")
+    n = n_stated(title) or desc_n
+    if not n:
+        parts = {m.lastgroup for m in _PART.finditer(title)}
+        if cat == "Kurta sets":
+            n = 3 if "dupfab" in parts else 2 if "botfab" in parts and "topfab" in parts else None
+        elif cat == "Co-ord sets":
+            n = 3 if "dupfab" in parts else 2
+        elif cat == "Sarees":
+            n = 2 if re.search(r"\b(with|&|and)\b.*\bblouse\b", title, re.I) else None
+        elif cat in ("Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Jackets & overlays", "Dupattas"):
+            n = 1 if not re.search(r"\bsets?\b|\bcombo\b|\bpack\b", title, re.I) else None
+    return None if not n else "1 item" if n == 1 else f"{n} items" if n < 4 else "4 or more items"
 
 
 def desc_attrs(html):
@@ -1120,6 +1198,17 @@ def desc_attrs(html):
     found = []
     for g in ("neck", "sleeve", "metal"):
         found += [f"{g}:{v}" for v in match_group(g, text)]
+    found += [f"{g}:{v}" for g, vs in desc_fabrics(text).items() for v in vs]
+    found += [f"stitch:{v}" for v in match_group("stitch", re.sub(r"(?i)(un|semi)[\s-]?(un)?stitched\s+blouse|blouse[^.;:]{0,30}(un|semi)[\s-]?stitched", " ", text)) if v != "Ready to wear"]
+    # closure: "bot" when said about the bottom or waist, "any" otherwise (used only for pants and skirts)
+    for v, rx in COMPILED["closure"]:
+        for m in rx.finditer(text):
+            near = text[max(0, m.start() - 50):m.end() + 40]
+            bot = re.search(r"waist|\b(bottoms?|pants?|palazzos?|trousers?|salwar|sharara|skirt|lehenga|churidar|pyjamas?)\b", near, re.I)
+            found.append(f"{'closure' if bot else 'closure_any'}:{v}")
+    n = n_stated(text)
+    if n:
+        found.append(f"n:{n}")
     fab = " ".join(m.group(1) for m in _FABRIC_LINE.finditer(text))
     found += [f"fabric:{v}" for v in match_group("fabric", fab)]
     found += [f"craft:{i}" for i in match_crafts(text)]
@@ -1129,7 +1218,10 @@ def desc_attrs(html):
     cat = _what(first) or _what(text[:600])
     if cat:
         found.append(f"cat:{cat}")
-    return "|".join(found)
+    return "|".join(dict.fromkeys(found))
+
+
+_OLD_VALUES = {"Short sleeves": "Half & short sleeves", "3/4 sleeves": "3/4 (quarter) sleeves"}  # saved before 25 Dec
 
 
 def product_attrs(r):
@@ -1144,12 +1236,26 @@ def product_attrs(r):
     for item in (r.get("desc_attrs") or "").split("|"):
         if ":" in item:
             g, v = item.split(":", 1)
+            v = _OLD_VALUES.get(v, v)
             if g in ATTR_RULES and v not in _RULE_VALUES[g]:
                 continue  # value saved by an older rule (e.g. fabric "Banarasi" before 25 Dec)
             from_desc.setdefault(g, []).append(v)
     out = []
     jtype = atype = None
+    cat, tfab = r.get("category"), None
     for g in groups:
+        if g == "items":
+            n = n_items(r, int(from_desc["n"][0]) if from_desc.get("n") else None)
+            out += [f"items:{n}"] if n else []
+            continue
+        if g in ("topfab", "botfab", "dupfab"):
+            tfab = title_fabrics(r.get("title"), cat) if tfab is None else tfab
+            vals = tfab.get(g) or from_desc.get(g) or []
+            whole = from_desc.get("fabric", [])  # one fabric for the whole product: the main garment's
+            if not vals and len(whole) == 1 and g == ("botfab" if cat in _BOTTOM_CATS else "topfab"):
+                vals = whole
+            out += [f"{g}:{v}" for v in vals]
+            continue
         if g == "bangle_size":
             if jtype != "Bangles":
                 continue
@@ -1169,8 +1275,19 @@ def product_attrs(r):
             atype = vals[0]
         if not vals and g in _DESC_GROUPS:
             vals = from_desc.get(g, [])
-        if g == "stitch" and not vals and r.get("category") in ("Kurta sets", "Kurtas", "Co-ord sets"):
-            vals = ["Ready to wear"]
+        if g == "closure" and not vals and cat in ("Pants", "Skirts"):
+            vals = from_desc.get("closure_any", [])
+        if g == "stitch":
+            if cat == "Sarees":  # "with unstitched blouse" is about the blouse
+                vals = [v for v in vals if v not in ("Unstitched", "Semi-stitched")]
+                extra = [v for v in from_desc.get(g, []) if v in ("Made to measure", "Customisable")]
+            else:
+                extra = from_desc.get(g, [])
+            if "Unstitched" in vals or "Semi-stitched" in vals:
+                extra = [v for v in extra if v not in ("Unstitched", "Semi-stitched")]
+            vals = list(dict.fromkeys(vals + extra))
+            if cat not in ("Sarees", "Lehengas") and not {"Unstitched", "Semi-stitched", "Ready to wear"} & set(vals):
+                vals = ["Ready to wear"] + vals
         out += [f"{g}:{v}" for v in vals]
     out += [f"craft:{CRAFT_NAME[i]}" for i in product_crafts(r)]
     return gender + out
@@ -1875,7 +1992,7 @@ def write_site_data(rows, path):
                          mask, stock, img, ai, vs])
     data = {"v": 2, "updated": now(), "sources": sources, "cats": cats, "colours": colours,
             "sizes": SIZE_ORDER, "attrs": attrs, "attr_labels": dict(ATTR_LABELS, craft="Craft"),
-            "attr_order": dict({g: [v for v, _ in rules] + (["Ready to wear"] if g == "stitch" else [])
+            "attr_order": dict({g: [v for v, _ in rules]
                                 for g, rules in ATTR_RULES.items()}, craft=CRAFT_ORDER),
             "groups_for": GROUPS_FOR,
             "fields": ["source", "cat", "title", "url", "price", "mrp", "colour", "sizes", "stock", "image", "attrs", "colour_versions"],
