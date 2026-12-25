@@ -119,6 +119,7 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
   (Garima: kurtas and kurta sets Rs 25,000, sarees Rs 1,00,000, lehengas Rs 3,00,000; other categories by label only).
 - Page (A): `#/luxe` route + a Luxe link in the header; load luxe-first.json, then luxe.json, only when Luxe is opened.
   The Shop grid and filters should work on the Luxe list while Luxe is open and go back to the main list on leaving.
-- `LUXE_SEPARATE` is False, so designer pieces stay on the main pages for now. Set it to True only once the Luxe page is live.
+- 25 Dec: Luxe page is live (#/luxe, header tab) and `LUXE_SEPARATE` is now True: Luxe products show only in Luxe.
+- (was) `LUXE_SEPARATE` False, so designer pieces stayed on the main pages. Set it to True only once the Luxe page is live.
   Before that, check what reads products.json only: brand pages, compare, similar styles, and golive.py's landing pages.
 - Preview first, then ask Garima before going live.

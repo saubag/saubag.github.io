@@ -1974,7 +1974,7 @@ LUXE_SOURCES = {
 LUXE_MIN_PRICE = {"Kurtas": 25000, "Kurta sets": 25000, "Sarees": 100000, "Lehengas": 300000}
 # Garima: Luxe products show ONLY in the Luxe section. Keep False until chat A's Luxe page
 # is live (else designer pieces vanish from the site with nowhere to show); then set True.
-LUXE_SEPARATE = False
+LUXE_SEPARATE = True
 
 
 def is_luxe(r):
