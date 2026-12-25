@@ -2271,7 +2271,7 @@ def settle(r):
         r["utype"], r["category"] = r["category"], FABRIC_CAT
     # letter sizes worked out from a bust chart are wrong for shoes (38 is not "M") and men's trousers (32 is not "XXS")
     if r["category"] == "Footwear" or (r["category"] == "Pants" and r["gender"] == "Men"
-                                       and (r.get("sizes_num") or "XXS" in (r.get("sizes_all") or ""))):
+                                       and (r.get("sizes_num") or (r.get("sizes_num") is None and "XXS" in (r.get("sizes_all") or "")))):
         r["sizes_available"] = r["sizes_all"] = ""
     if (r.get("mrp") or 0) > MRP_MAX_TIMES * (r.get("price") or 0):   # typing mistakes: "Rs 1,949, was Rs 639,90,06,399"
         r["mrp"], r["discount_pct"] = r.get("price"), 0
