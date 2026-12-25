@@ -1907,7 +1907,13 @@ _OTHER_RULES = [(_R(p), c) for p, c in (
     (r"\bslips?\b|\bcamisoles?\b|\bnursing\s+covers?\b", "Innerwear"),
     (r"\bswim\s?wear\b|\bswim\s?suits?\b|\bbikinis?\b|\bactive\s?wear\b", "Other"),   # kept in Other until Garima decides
     (r"\b(neck\s?pieces?|lariats?|jaap\s+mala)\b", "Jewellery"),
-    (r"\bfanny\s+packs?\b", "Bags"),
+    (r"\bfanny\s+packs?\b|\bvanity\b|\bwristlets?\b", "Bags"),
+    (r"\bband\s?galas?\b|\bbundgalas?\b|\bboleros?\b|\btux(edos?)?\b", "Jackets & overlays"),
+    (r"\bjumpers?\b|\byorkers?\b|\bbody\s?suits?\b", "Tops & shirts"),
+    (r"\bleather\s+drivers?\b|\bflats\b|\bclogs?\b|\bblock\s+heels?\b", "Footwear"),
+    (r"\bdush?alas?\b", "Dupattas"),
+    (r"\bkaftaans?\b", "Kurtas"),
+    (r"\bafgani\s+sets?\b", "Kurta sets"),
     (r"\b(head\s?bands?|hair\s?bands?|bandanas?|juda|parandis?|charms?|pocket\s+squares?|beanies?|mittens?|mitts|warmers?|bindis?|kaleeras?|kaliras?|"
      r"(card|passport)\s+holders?|spec\s+cases?|(phone\s+)?cords?(?!\s+set))\b", "Accessories"),
     (r"\bpre-?\s?drap(e|ed|ing)\b", "Home & gifts"),
@@ -1937,6 +1943,10 @@ def place_other(r):
         if res and res[1] >= 0.5 and res[0] in _PHOTO_CAT and res[0] != "Footwear" and not _HOME.search(f"{title} {ptype}") and not re.search(
                 r"\b(fall|pico|payment|voucher|appointment|accessory|art\s+prints?|wood|bath\s?mats?|mats?|mirrors?)\b", f"{title} {ptype}", re.I):
             return _PHOTO_CAT[res[0]]
+    # Designers name pieces "The Noor Set", "Look 14" or after the celebrity who wore them: show those, never hide them
+    if r.get("source") in LUXE_SOURCES and r.get("price") and not re.search(
+            r"\b(payment|appointment|voucher|gift\s?cards?|customi[sz]ation|alterations?)\b", title, re.I):
+        return "Kurta sets" if re.search(r"\bsets?\b", title, re.I) else "Other"
     return "Home & gifts"
 
 
