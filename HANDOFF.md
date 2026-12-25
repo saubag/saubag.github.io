@@ -183,9 +183,6 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 - Clone with `git clone --depth 1`: the full history is the 2.7 GB.
 - A refresh re-applies the rules if scraper.py or data/ changed while it was running, so it no longer publishes old categories over new ones.
 
-## Side folder: docs/french (not part of saubag)
-- `docs/french/` is Garima's separate French course (saubag.in/french), owned by its own chat. Other chats: don't edit or remove it. It uses its own Firebase project (french-course), not saubag's accounts.
-
 ## Google pages by occasion, colour, fabric and price (25 Dec, workstream C)
 - golive.py builds /c/<category>/<colour|fabric|occasion|under-price>/ for 6 categories and /occasion/<name>/ (haldi, sangeet, bridal...). Lists: FIND_* at the top.
   A page is built only with 100+ in-stock styles from 8+ brands (occasion pages: 50+). They link from category pages and /brands/, and are in the sitemap.
