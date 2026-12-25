@@ -120,9 +120,11 @@ def analytics_tag():
 # ---------------------------------------------------------------------------
 # data
 # ---------------------------------------------------------------------------
-def products():
-    d = load_json(os.path.join(SRC, "products.json"))
+def products(fname="products.json", required=True):
+    d = load_json(os.path.join(SRC, fname))
     if not d:
+        if not required:
+            return None, []
         sys.exit("docs/products.json missing: run python scraper.py --renormalise first")
     attrs = d.get("attrs", [])
     rows = []
@@ -328,13 +330,16 @@ def main():
     except ValueError:
         updated_h = updated[:10]
     lastmod = updated[:10]
+    # Luxe products live in luxe.json since 25 Dec: without this the designer brands' pages vanish (they were 404 for a morning)
+    luxe_rows = products("luxe.json", required=False)[1]
+    luxe_only = {p["source"] for p in luxe_rows} - {p["source"] for p in rows}
 
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
 
     live = [p for p in rows if p["stock"]]
-    n_brands = len({p["source"] for p in rows})
+    n_brands = len({p["source"] for p in rows} | luxe_only)
     urls = [("", "daily")]
 
     info = info_pages(n_brands, len(rows), updated_h)
@@ -430,10 +435,37 @@ def main():
                              body, root3, ld))
             n_craft += 1
 
+    # ---- Luxe page
+    lx_live = [p for p in luxe_rows if p["stock"] and p["price"]]
+    if len(lx_live) >= MIN_CAT:
+        nb = len({p["source"] for p in lx_live})
+        names = sorted(luxe_only)
+        intro = (f"{len(lx_live):,} styles in stock from Indian designer labels and high-end handloom and occasion wear, "
+                 f"{price_line(lx_live)}. Updated {e(updated_h)}. Buy straight from each label.")
+        chip_html = '<h2 class="gl-h2">Designer labels</h2>' + chips([(n, f"brand/{brands[n]['slug']}/") for n in names if n in brands], "../")
+        body, ld = landing("luxe/", "Luxe: Indian designer labels", intro, [p for p in lx_live if p["source"] in luxe_only] or lx_live,
+                           len(lx_live), "../#/luxe", "Browse Luxe with filters", "../", chip_html)
+        write("luxe", shell("luxe/", f"Indian designer wear online: {len(names)} labels | {SITE_NAME}",
+                            f"Designer lehengas, sarees and kurta sets from {', '.join(names[:4])} and more. {len(lx_live):,} styles in one place.",
+                            body, "../", ld))
+        BUILT_CATS.append(("Luxe", "luxe/", len(lx_live)))
+
+    # ---- old category address -> new one (Fabrics was merged with unstitched suits on 25 Dec)
+    for old, new in (("fabrics", "fabrics-unstitched-suits"),):
+        if os.path.isdir(os.path.join(OUT, "c", new)) and not os.path.exists(os.path.join(OUT, "c", old)):
+            os.makedirs(os.path.join(OUT, "c", old))
+            with open(os.path.join(OUT, "c", old, "index.html"), "w", encoding="utf-8") as fh:
+                fh.write(f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{BASE}/c/{new}/">'
+                         f'<meta http-equiv="refresh" content="0; url=../{new}/"><a href="../{new}/">This page has moved</a>')
+
     # ---- brand pages
     n_brand = 0
+    by_src = {}
+    for p in rows + [p for p in luxe_rows if p["source"] in luxe_only and p["price"]]:
+        by_src.setdefault(p["source"], []).append(p)
     for name, b in brands.items():
-        items = [p for p in rows if p["source"] == name]
+        is_lx = name in luxe_only
+        items = by_src.get(name, [])
         stock = [p for p in items if p["stock"]]
         if not items:
             continue
@@ -455,10 +487,10 @@ def main():
             intro += f'</p><p class="gl-story">{e(b["story"])}' + (
                 f' <a href="{e(b["story_source"])}" rel="nofollow noopener" target="_blank">From the brand\'s site</a>' if b.get("story_source") else "")
         chip_html = '<h2 class="gl-h2">Categories</h2>' + chips(
-            [(f"{c} ({n})", f"#/shop?cat={quote(c)}&brand={quote(name)}") for c, n in sorted(cats.items(), key=lambda x: -x[1]) if c != "Other"], root2) if cats else ""
+            [(f"{c} ({n})", f"#/{'luxe' if is_lx else 'shop'}?cat={quote(c)}&brand={quote(name)}") for c, n in sorted(cats.items(), key=lambda x: -x[1]) if c != "Other"], root2) if cats else ""
         if b.get("site"):
             chip_html += f'<p class="gl-site">Shop the full range on <a href="{e(out_link(b["site"], name))}" rel="nofollow sponsored noopener" target="_blank">{e(re.sub(r"^https?://(www\.)?", "", b["site"]).rstrip("/"))}</a></p>'
-        app = f"{root2}#/brand/{b['slug']}"
+        app = f"{root2}#/luxe?brand={quote(name)}" if is_lx else f"{root2}#/brand/{b['slug']}"
         body, ld = landing(f"brand/{b['slug']}/", name, intro, stock or items, len(items), app,
                            f"Filter all {len(items):,} {name} styles", root2, chip_html, top)
         write(f"brand/{b['slug']}", shell(f"brand/{b['slug']}/", f"{name}: {len(stock):,} styles in stock | {SITE_NAME}",

@@ -2348,7 +2348,7 @@ def write_brand_data(rows, path="docs/brands.json"):
         base = re.match(r"https?://[^/]+", rs[0].get("url") or "")
         out.append({
             "n": name, "slug": slugify(name), "site": i.get("base") or (base.group(0) if base else ""),
-            "styles": len(rs), "in_stock": sum(1 for r in rs if r.get("in_stock")),
+            **({"lx": 1} if LUXE_SEPARATE and name in LUXE_SOURCES else {}), "styles": len(rs), "in_stock": sum(1 for r in rs if r.get("in_stock")),
             "price_min": round(prices[0]) if prices else None,
             "price_med": round(prices[len(prices) // 2]) if prices else None,
             "price_max": round(prices[-1]) if prices else None,

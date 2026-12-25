@@ -207,11 +207,12 @@ function route() {
   const [path, qs] = h.split("?");
   const params = new URLSearchParams(qs || "");
   let view = "home", brand = null;
-  const luxe = path === "luxe";
+  if (path.startsWith("brand/")) brand = BRAND_BY[decodeURIComponent(path.slice(6))] || null;
+  const luxe = path === "luxe" || !!(brand && brand.lx);  // designer labels live only in the Luxe list
   setMode(luxe ? "luxe" : "main");
   if (path === "shop" || luxe) view = "shop";
   else if (path === "brands") view = "brands";
-  else if (path.startsWith("brand/")) { view = "shop"; brand = BRAND_BY[decodeURIComponent(path.slice(6))] || null; }
+  else if (path.startsWith("brand/")) view = "shop";
   else if (new URLSearchParams(location.search).get("category")) { view = "shop"; params.set("cat", new URLSearchParams(location.search).get("category")); }
   VIEW = view;
   ["home", "brands", "shop"].forEach(v => $("view-" + v).hidden = v !== view);
