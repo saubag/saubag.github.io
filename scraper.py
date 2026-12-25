@@ -499,7 +499,7 @@ SKIP_TYPES = re.compile(r"gift ?card|e-?gift|insurance|shipping|donation", re.I)
 # Hand fixes: data/category_overrides.json {"<product url>": "<category>"}.
 # ---------------------------------------------------------------------------
 _R = lambda p: re.compile(p, re.I)
-_INNERWEAR = _R(r"\binner\s?wear\b|\bcamisole\s+inners?\b|\binners?\s+for\b|\bbras?\b|\bbrassieres?\b|\bbralettes?\b|\bshape\s?wear\b|\bshapers?\b|\bpetticoats?\b|\bin[- ]?skirts?\b|"
+_INNERWEAR = _R(r"\binner\s?wear\b|\bcamisole\s+inners?\b|\binners\s+for\b|\bbras?\b|\bbrassieres?\b|\bbralettes?\b|\bshape\s?wear\b|\bshapers?\b|\bpetticoats?\b|\bin[- ]?skirts?\b|"
                 r"\bunder[- ]?skirts?\b|\blingerie\b|\bpant(y|ies)\b|\bsweat\s?pads?\b|\bdress\s?shields?\b|\bintimacy\b|"
                 r"\bthermals?\b|\bvests?\b(?=.*\b(inner|thermal|cotton\s+vest)\b)")
 _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpathani\b|\bachkans?\b|\bjodhpuri\b|"
@@ -541,8 +541,8 @@ _HOME = _R(r"\b(bed\s?(cover|sheet|spread)s?|bedsheets?|cushions?(\s+covers?)?|p
            r"fragrances?|body\s?(oil|lotion|butter)|hair\s?oil|skin\s?care|skincare|glow\s?boosters?|greeting\s?cards?|"
            r"paintings?|scrolls?|brass|wooden|diyas?|idols?|dinner\s?sets?|plates?|bowls?|tea\s?cos(y|ies)|"
            r"bath\s?robes?|candles?|wax|scented|incense|agarbattis?|dhoop|kumkum|vases?|showpieces?|figurines?|wind\s?chimes?|"
-           r"christmas|decorations?|wreaths?|boards?|chopping|carafes?|karaffe|decanters?|bottles?|fridge|handle\s?covers?|"
-           r"toys?|dolls?|puzzles?|games?|pens?|journals?|planners?|calendars?|stickers?|pooja|puja|chowki|ornaments?|ghee\s?pots?|pots?|thali|bookmarks?|magnets?|key\s?holders?)\b")
+           r"christmas|decorations?|wreaths?|boards?|chopping|carafes?|karaffe|decanters?|bottles?(?!\s+green)|fridge|handle\s?covers?|"
+           r"toys?|dolls?|puzzles?|games?|pens?(?!\s+kalamkari)|journals?|planners?|calendars?|stickers?|pooja|puja|chowki|ornaments?|ghee\s?pots?|pots?|thali|bookmarks?|magnets?|key\s?holders?)\b")
 _NONSALE = _R(r"^\W*(\d+\s+)?test(\s+test)*\W*$|\b(at|for)\s+just\s+(₹|rs)|\bon\s+orders\s+above\b|\bgift\s?wraps?\b|\bhampers?\b|\b(stitching|tailoring|alteration)\b|\bsample\s+sarees?\b|\bworking\s+bar\b|\be-?gift\b|\bgift\s?cards?\b")
 _FOOT_RX = _R(r"\b(jut+is?|juti|mojr?is?|mojaris?|mojdis?|khussas?|nagras?|peshawaris?|bellies|loafers?|mules|sandals?|heels|"
               r"shoes?|kolhapuris?|footwear|slippers?|chappals?|sneakers?|boots?|wedges|stilettos?|flip[- ]?flops?)\b")
@@ -658,6 +658,8 @@ def _what(text):
             return "Footwear"
         if g["dupatta"] or g["stole"]:  # "Gift Box of Pashmina Stole" is a stole
             return "Dupattas"
+        if re.search(r"\bpavadai\b", t, re.I):
+            return "Lehengas"
         if _HOME.search(t):  # before Fabrics: "Kalamkari Fabric Cover Notebook"; before phulkari: "Bagh Print Bedsheet"
             return "Home & gifts"
         if re.search(r"\bneck\s?ties?\b|\bcuff\s?links?\b", t, re.I):
