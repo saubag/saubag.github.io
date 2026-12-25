@@ -152,3 +152,8 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
    Not server.url: Capacitor says it is not for production.
    Before any store launch: products.json (503,526 styles, 140 MB, 32 MB zipped) loads in full on every phone;
    measured 24 Dec on a simulated mid-range phone (4x slower CPU, 20 Mbps): 1.2 s to first 1,500 styles, 30 s and 767 MB memory for all.
+
+## Analytics (E, 25 Dec)
+- GA4 property "saubag.in" belongs to office@saubag.in (not the personal Gmail accounts). ID is in site_config.json; the website and the app share it.
+- Events are in docs/js/app.js: app_open, app_installed, view_item_list (category/brand/craft opened), search, filter_<name>, sort_used, compare_open, select_item (click to a brand).
+  Never send names, phone numbers or emails to it (matters once D's logins exist).

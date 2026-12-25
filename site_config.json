@@ -14,7 +14,7 @@
   "_analytics_help": "provider: cloudflare (id = beacon token), ga4 (id = G-XXXX measurement ID), goatcounter (id = your code). Analytics stays off until id is filled in. GA4 counts outbound clicks to brand sites automatically (Enhanced measurement).",
   "analytics": {
     "provider": "ga4",
-    "id": ""
+    "id": "G-WGG1BWHQ7V"
   },
   "_android_help": "Play Store app. sha256_fingerprints come from Play Console > App signing (add the upload key's too). Until filled in, the Android app shows a browser bar on top.",
   "android_app": {

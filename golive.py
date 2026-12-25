@@ -281,13 +281,13 @@ f'''<p>Right now, links on {SITE_NAME} go straight to each brand's website and {
 <p>{SITE_NAME} has no accounts, no sign-up and no forms. It does not ask for your name, phone number, email or address.</p>
 <h2>What is stored on your device</h2>
 <ul><li>Styles you add to Compare are saved in your browser's local storage, so they are still there when you come back. They never leave your device. Clearing your browser data removes them.</li>
-<li>{SITE_NAME} itself sets no cookies.</li></ul>
+{f'<li>{an_name} sets cookies to tell a returning visitor from a new one.</li>' if analytics == "ga4" else f'<li>{SITE_NAME} itself sets no cookies.</li>'}</ul>
 <h2>Other services your browser talks to</h2>
 <ul>
 <li><b>GitHub Pages</b> hosts the site and, like any web host, receives your IP address and browser details when pages load.</li>
 <li><b>Google Fonts</b> serves the typefaces.</li>
 <li><b>Brand websites and their image servers</b> supply product photos, and you go to the brand's site when you click a product. Their privacy policies apply there.</li>
-{f'<li><b>{an_name}</b> counts visits and pages viewed, to see what is useful. It does not identify you personally.</li>' if an_name else '<li>No analytics or tracking tools are used at the moment. This page will be updated before any are added.</li>'}
+{f'<li><b>{an_name}</b> counts visits, pages viewed, searches typed, filters used, app installs and clicks to brand sites, to see what is useful. {SITE_NAME} does not send it your name, phone number or email.</li>' if an_name else '<li>No analytics or tracking tools are used at the moment. This page will be updated before any are added.</li>'}
 {f'<li><b>Affiliate networks</b>: some product links pass through an affiliate network, which may set its own cookie to record that the visit came from {SITE_NAME}.</li>' if AFF_ON else ''}
 </ul>
 <h2>Contact</h2>

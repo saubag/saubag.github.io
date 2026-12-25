@@ -25,6 +25,40 @@
   window.addEventListener("appinstalled", () => { const p = document.getElementById("getapp"); if (p) p.remove(); });
   if (iPhone) ready(addLink);
 
+  /* Usage counts for Google Analytics. Only runs when golive.py has added the GA tag (site_config.json > analytics). */
+  const track = (name, data) => { if (typeof gtag === "function") gtag("event", name, data || {}); };
+  if (inApp) track("app_open");
+  window.addEventListener("appinstalled", () => track("app_installed"));
+  function seen() {   // which category, brand or craft page was opened
+    const [path, qs] = location.hash.replace(/^#\/?/, "").split("?"), q = new URLSearchParams(qs || "");
+    const list = path.startsWith("brand/") ? "Brand: " + decodeURIComponent(path.slice(6)) : [...q.getAll("cat"), ...q.getAll("a")].join(" + ") || path;
+    if (list) track("view_item_list", { item_list_name: list.slice(0, 100) });
+  }
+  seen(); window.addEventListener("hashchange", seen);
+  let typing, last = "";
+  document.addEventListener("input", e => {
+    if (e.target.id !== "q") return;
+    clearTimeout(typing);
+    typing = setTimeout(() => {   // count the finished word, not every letter; skip anything that looks like an email or phone number
+      const t = e.target.value.trim().toLowerCase();
+      if (t.length > 1 && t !== last && !/@|\d{6,}/.test(t)) { last = t; track("search", { search_term: t.slice(0, 100) }); }
+    }, 1500);
+  });
+  document.addEventListener("change", e => {
+    if (e.target.name && e.target.closest("#filters")) track("filter_" + e.target.name.replace(/^a-/, "").replace(/\W/g, "_").slice(0, 30));
+    else if (e.target.id === "sort") track("sort_used");
+  }, true);   // before filters.js redraws the list and removes the ticked box
+  document.addEventListener("click", e => {
+    if (e.target.closest("#cmpgo")) track("compare_open");
+    const a = e.target.closest(".card a[target=_blank], .gl-card a, #cmptable a.go");   // going to a brand's site
+    if (!a) return;
+    const box = a.closest(".card, .gl-card"), text = q => box && box.querySelector(q) ? box.querySelector(q).textContent.trim() : "";
+    const key = box ? box.querySelector(".cmpbtn") : a.parentElement.querySelector("[data-cmp]");
+    const p = key && typeof ALL !== "undefined" ? ALL.find(x => x.url === key.dataset.cmp) : null;
+    track("select_item", { items: [p ? { item_name: p.title.slice(0, 100), item_brand: p.source, item_category: p.category, price: p.price }
+      : { item_name: text("h3, .gl-t").slice(0, 100), item_brand: text(".src, .gl-src") }] });
+  });
+
   function net() {
     let bar = document.getElementById("offline");
     if (navigator.onLine) { if (bar) bar.remove(); return; }
