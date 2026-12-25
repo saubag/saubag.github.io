@@ -4,7 +4,8 @@ Copies docs/ to _site/ and adds, using only real data from docs/products.json an
   - js/site-config.js + golive.js/golive.css hooked into index.html (affiliate links, footer links)
   - canonical / Open Graph / JSON-LD tags and optional analytics in index.html
   - info pages: about, disclosure (always); privacy, takedown (only once contact_email is set)
-  - crawlable landing pages: /c/<category>/, /c/<category>/<craft>/, /brand/<brand>/
+  - crawlable landing pages: /c/<category>/, /c/<category>/<craft>/, /brand/<brand>/,
+    and what people search for: /c/<category>/<colour | fabric | occasion | under-price>/, /occasion/<occasion>/
   - app layer: icons/manifest/app.js on every page, .well-known/assetlinks.json (once android_app is filled in)
   - sitemap.xml, robots.txt, CNAME (only once a domain is set), 404.html
 
@@ -27,6 +28,21 @@ SRC, OUT = "docs", "_site"
 PER_PAGE = 60            # products shown on each landing page
 MIN_CRAFT = 30           # a category + craft page needs at least this many in-stock styles
 MIN_CAT = 20             # a category page needs at least this many in-stock styles
+# Pages for real searches ("red lehenga", "cotton kurta set", "saree under 2000"), 25 Dec. A page is built only with enough choice.
+MIN_FIND, MIN_FIND_BRANDS = 100, 8
+FIND_COLOURS = ["Red", "Pink", "Yellow", "Green", "Blue", "Black", "White", "Purple", "Orange", "Maroon"]
+FIND_FABRICS = ["Silk", "Cotton", "Cotton silk", "Linen", "Georgette", "Chiffon", "Organza", "Rayon & viscose", "Velvet", "Muslin"]
+FIND_OCCASIONS = {"Wedding & bridal": ("wedding", "{} for weddings"), "Festive": ("festive", "Festive {}"),
+                  "Party": ("party-wear", "Party wear {}"), "Office": ("office-wear", "Office wear {}")}
+FIND_IN = {   # category: price limits
+    "Kurta sets": [1000, 2000, 3000, 5000], "Kurtas": [500, 1000, 2000], "Sarees": [1000, 2000, 5000, 10000],
+    "Lehengas": [5000, 10000, 20000, 50000], "Co-ord sets": [1000, 2000, 3000], "Dresses": [1000, 2000, 3000]}
+# Occasions people name; matched on the product name only, across all clothing categories
+WORN = {"Kurta sets", "Kurtas", "Sarees", "Lehengas", "Co-ord sets", "Dresses", "Tops & shirts", "Fabrics & unstitched suits", "Jackets & overlays", "Skirts"}
+FIND_EVENTS = [("haldi", "Haldi outfits", r"\bhaldi\b"), ("mehendi", "Mehendi outfits", r"\bmeh[ea]?ndi\s+(?:wear|ceremony|function|special|night|party|outfit|look)|haldi\W+(?:and\W+)?meh[ea]?ndi"),
+               ("sangeet", "Sangeet outfits", r"\bsangeet\b"), ("bridal", "Bridal wear", r"\bbrid(?:al|e)\b"),
+               ("navratri", "Navratri outfits", r"\b(?:navratri|garba|dandiya)\b"), ("diwali", "Diwali outfits", r"\bdiwali\b"),
+               ("eid", "Eid outfits", r"\beid\b"), ("onam", "Onam outfits", r"\b(?:onam|kasavu)\b")]
 e = html.escape
 
 
@@ -136,6 +152,10 @@ def products(fname="products.json", required=True):
             "url": url if url.startswith("http") else src["b"] + url,
             "price": price, "mrp": mrp or price, "stock": stock == 1 or any(v[3] for v in vs),
             "image": img_url(image), "attrs": [attrs[k] for k in ai if k < len(attrs)],
+            "colour": d["colours"][co],
+            # colour -> (link, photo) of that colour's version, in stock ones only
+            "colours": {d["colours"][c]: (u if u.startswith("http") else src["b"] + u, img_url(im))
+                        for c, u, im, st in [*vs, [co, url, image, stock]] if st == 1},
         })
     return d, rows
 
@@ -225,6 +245,42 @@ def landing(path, h1, intro, items, total, app_href, app_label, root, chips_html
 def price_line(items):
     ps = sorted(p["price"] for p in items)
     return f"{rs(ps[0])} to {rs(ps[-1])}" if ps else ""
+
+
+def find_facts(ps, cat=None):
+    """One line of real numbers about the styles on a page, so each page says something of its own."""
+    prices = sorted(p["price"] for p in ps)
+    n = {}
+    for p in ps:
+        n[p["source"]] = n.get(p["source"], 0) + 1
+    top = [b for b, _ in sorted(n.items(), key=lambda x: -x[1])[:3]]
+    crafts = {}
+    for p in ps:
+        for a in p["attrs"]:
+            if a.startswith("craft:") and a[6:] in CRAFT_BY_NAME and "(other)" not in a:
+                crafts[a[6:]] = crafts.get(a[6:], 0) + 1
+    seen = [c for c, k in sorted(crafts.items(), key=lambda x: -x[1])[:3] if k >= 10]
+    return (f"Half of them cost {rs(prices[len(prices) // 2])} or less. The widest choice is from {e(', '.join(top[:-1]))} and {e(top[-1])}."
+            + (f" Crafts you will see most: {e(', '.join(seen))}." if seen else ""))
+
+
+def find_pages(cat, items):
+    """[(group, slug, heading, chip label, app filter, products)] for one category."""
+    low, out = cat.lower(), []
+    for c in FIND_COLOURS:
+        ps = [dict(p, url=p["colours"][c][0], image=p["colours"][c][1] or p["image"]) for p in items if c in p["colours"]]
+        ps.sort(key=lambda p: (c.lower() not in p["title"].lower(), p["colour"] != c))   # named after this colour first
+        out.append(("colour", slugify(c), f"{c} {low}", c, f"colour={quote(c)}", ps))
+    for f in FIND_FABRICS:
+        g = next((g for g in ("fabric", "topfab") if any(f"{g}:{f}" in p["attrs"] for p in items)), None)
+        if g:
+            out.append(("fabric", slugify(f), f"{f} {low}", f, f"a={quote(f'{g}:{f}')}", [p for p in items if f"{g}:{f}" in p["attrs"]]))
+    for v, (slug, name) in FIND_OCCASIONS.items():
+        h1 = name.format(low)
+        out.append(("occasion", slug, h1[0].upper() + h1[1:], v, f"a={quote(f'occasion:{v}')}", [p for p in items if f"occasion:{v}" in p["attrs"]]))
+    for m in FIND_IN[cat]:
+        out.append(("price", f"under-{m}", f"{cat} under {rs(m)}", f"Under {rs(m)}", f"price=u{m}", [p for p in items if p["price"] < m]))
+    return [x for x in out if len(x[5]) >= MIN_FIND and len({p["source"] for p in x[5]}) >= MIN_FIND_BRANDS]
 
 
 def chips(pairs, root):
@@ -383,7 +439,7 @@ def main():
 
     # ---- category pages + category x craft pages
     root2, root3 = "../../", "../../../"
-    n_cat = n_craft = 0
+    n_cat = n_craft = n_find = 0
     for cat in d["cats"]:
         items = [p for p in live if p["cat"] == cat]
         if cat == "Other" or len(items) < MIN_CAT:
@@ -405,6 +461,14 @@ def main():
         chip_html = ""
         if craft_pages:
             chip_html += '<h2 class="gl-h2">By craft</h2>' + chips([(f"{v} ({len(ps)})", f"c/{cslug}/{CRAFT_BY_NAME[v]['id']}/") for a, v, ps in craft_pages], root2)
+        finds = find_pages(cat, items) if cat in FIND_IN else []
+        clash = {x[1] for x in finds} & {CRAFT_BY_NAME[v]["id"] for a, v, ps in craft_pages}
+        if clash:
+            sys.exit(f"{cat}: a colour/fabric/occasion page has the same address as a craft page: {clash}")
+        find_html = lambda here, r: "".join(
+            f'<h2 class="gl-h2">By {g}</h2>' + chips([(f"{x[3]} ({len(x[5]):,})", f"c/{cslug}/{x[1]}/") for x in finds if x[0] == g and x[1] != here], r)
+            for g in ("occasion", "colour", "fabric", "price") if any(x[0] == g and x[1] != here for x in finds))
+        chip_html += find_html("", root2)
         chip_html += '<h2 class="gl-h2">Top brands</h2>' + chips([(f"{b} ({n})", f"brand/{slugify(b)}/") for b, n in top_brands if b in brands], root2)
         app = f"{root2}#/shop?cat={quote(cat)}"
         body, ld = landing(f"c/{cslug}/", cat, intro, items, len(items), app, f"Filter all {len(items):,} {cat.lower()}", root2, chip_html)
@@ -430,6 +494,40 @@ def main():
                              f"{len(ps):,} {h1.lower()} from {nb} Indian brands in one place. Prices {price_line(ps)}.",
                              body, root3, ld))
             n_craft += 1
+
+        for g, slug, h1, label, flt, ps in finds:
+            nb = len({p["source"] for p in ps})
+            intro = f"{len(ps):,} {e(h1[0].lower() + h1[1:])} in stock from {nb} Indian brands. {find_facts(ps)} Updated {e(updated_h)}."
+            body, ld = landing("", h1, intro, ps, len(ps), f"{root3}#/shop?cat={quote(cat)}&{flt}", f"Filter all {len(ps):,}", root3)
+            body += find_html(slug, root3)   # links below the products, so shoppers see styles first
+            body = re.sub(r'^<nav class="gl-crumbs".*?</nav>', lambda _: f'<nav class="gl-crumbs" aria-label="Breadcrumb"><a href="{root3}#/">Home</a> / '
+                          f'<a href="{root3}c/{cslug}/">{e(cat)}</a> / <span>{e(label)}</span></nav>', body, count=1, flags=re.S)
+            rel = f"c/{cslug}/{slug}"
+            write(rel, shell(rel + "/", f"{h1} from {nb} Indian brands | {SITE_NAME}",
+                             f"Compare {len(ps):,} {h1[0].lower() + h1[1:]} from {nb} Indian brands in one place. Prices {price_line(ps)}. Buy straight from the brand.",
+                             body, root3, ld))
+            n_find += 1
+
+    # ---- occasion pages across categories (haldi, sangeet, Eid...)
+    worn = [p for p in live if p["cat"] in WORN]
+    events = []
+    for slug, h1, rx in FIND_EVENTS:
+        ps = [p for p in worn if re.search(rx, p["title"], re.I)]
+        if len(ps) >= MIN_FIND // 2 and len({p["source"] for p in ps}) >= MIN_FIND_BRANDS:
+            events.append((slug, h1, ps))
+    for slug, h1, ps in events:
+        nb, n = len({p["source"] for p in ps}), {}
+        for p in ps:
+            n[p["cat"]] = n.get(p["cat"], 0) + 1
+        mix = ", ".join(f"{k:,} {c.lower()}" for c, k in sorted(n.items(), key=lambda x: -x[1])[:4])
+        intro = (f"{len(ps):,} in-stock styles from {nb} Indian brands with {e(h1.rsplit(' ', 1)[0])} in the name: {e(mix)}. {find_facts(ps)} Updated {e(updated_h)}.")
+        chip_html = '<h2 class="gl-h2">Other occasions</h2>' + chips([(f"{h} ({len(q):,})", f"occasion/{s}/") for s, h, q in events if s != slug], root2)
+        body, ld = landing("", h1, intro, ps, 0, f"{root2}#/shop?q={slug}", f"Search {slug} on {SITE_NAME}", root2)
+        body += chip_html
+        write(f"occasion/{slug}", shell(f"occasion/{slug}/", f"{h1} from {nb} Indian brands | {SITE_NAME}",
+                                        f"{h1}: {mix} from {nb} Indian brands in one place. Prices {price_line(ps)}. Buy straight from the brand.",
+                                        body, root2, ld))
+        n_find += 1
 
     # ---- Luxe page
     lx_live = [p for p in luxe_rows if p["stock"] and p["price"]]
@@ -496,10 +594,12 @@ def main():
         BUILT_BRANDS.append((name, f"brand/{b['slug']}/", len(stock)))
 
     # ---- crawlable entry points: /brands/ directory page + static links in the homepage footer
+    ev = chips([(f"{h} ({len(q):,})", f"occasion/{s}/") for s, h, q in events], "../")
     body = (f'<nav class="gl-crumbs" aria-label="Breadcrumb"><a href="../#/">Home</a> / <span>All brands</span></nav>'
             f'<h1 class="gl-h1">All brands</h1><p class="gl-intro">{len(BUILT_BRANDS)} Indian ethnic-wear brands on {SITE_NAME}, '
             f'with the number of styles in stock. Updated {e(updated_h)}.</p>'
             '<h2 class="gl-h2">Categories</h2>' + chips([(f"{c} ({n:,})", h) for c, h, n in BUILT_CATS], "../") +
+            ('<h2 class="gl-h2">Occasions</h2>' + ev if ev else "") +
             '<h2 class="gl-h2">Brands</h2>' + chips([(f"{b} ({n:,})", h) for b, h, n in sorted(BUILT_BRANDS, key=lambda x: x[0].lower())], "../"))
     os.makedirs(os.path.join(OUT, "brands"), exist_ok=True)
     with open(os.path.join(OUT, "brands", "index.html"), "w", encoding="utf-8") as fh:
@@ -548,7 +648,7 @@ def main():
             fh.write(DOMAIN + "\n")
 
     print(f"golive: {OUT}/ built for {BASE or '(no base URL)'}: {n_cat} category, {n_craft} category+craft, "
-          f"{n_brand} brand pages, {len(info)} info pages ({', '.join(info)}), {len(urls)} URLs in sitemap")
+          f"{n_find} colour/fabric/occasion/price, {n_brand} brand pages, {len(info)} info pages ({', '.join(info)}), {len(urls)} URLs in sitemap")
     if not EMAIL:
         print("golive: NOTE privacy.html and takedown.html are not published until contact_email is set in site_config.json")
     if not AFF_ON:

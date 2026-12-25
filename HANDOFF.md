@@ -185,3 +185,9 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 
 ## Side folder: docs/french (not part of saubag)
 - `docs/french/` is Garima's separate French course (saubag.in/french), owned by its own chat. Other chats: don't edit or remove it. It uses its own Firebase project (french-course), not saubag's accounts.
+
+## Google pages by occasion, colour, fabric and price (25 Dec, workstream C)
+- golive.py builds /c/<category>/<colour|fabric|occasion|under-price>/ for 6 categories and /occasion/<name>/ (haldi, sangeet, bridal...). Lists: FIND_* at the top.
+  A page is built only with 100+ in-stock styles from 8+ brands (occasion pages: 50+). They link from category pages and /brands/, and are in the sitemap.
+- "Filter all" opens the shop with the same filters: route() in core.js accepts `colour=Red` and `price=u5000` (any "under" limit).
+- Occasion pages match the product NAME only. "Mehendi" alone is a shade of green, so it needs a word like "wear" or "ceremony" after it.

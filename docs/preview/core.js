@@ -423,7 +423,10 @@ function route() {
     for (const b of params.getAll("brand")) st.brands.add(b);
     if (brand) st.brands.add(brand.n);
     for (const a of params.getAll("a")) { const k = a.indexOf(":"); if (k > 0) (st.attr[a.slice(0, k)] || (st.attr[a.slice(0, k)] = new Set())).add(a.slice(k + 1)); }
-    if (PRICE_BUCKETS.some(b => b.k === params.get("price"))) st.price = params.get("price");
+    for (const c of params.getAll("colour")) if (COLOUR_HEX[c]) st.colours.add(c);
+    const pr = params.get("price"), under = /^u(\d{3,6})$/.exec(pr || "");   // price=u5000 from a Google page: add "Under ₹5,000" to the list
+    if (under && !PRICE_BUCKETS.some(b => b.k === pr)) PRICE_BUCKETS.push({ k: pr, label: `Under ${rs(+under[1])}`, test: p => p.price < +under[1] });
+    if (PRICE_BUCKETS.some(b => b.k === pr)) st.price = pr;
     if (params.get("q")) { st.q = params.get("q"); $("q").value = st.q; }
     renderBrandHead(brand);
     render();
