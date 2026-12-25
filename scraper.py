@@ -159,7 +159,7 @@ SOURCES = [
     {"source": "The Shawl Studio", "type": "shopify", "base": "https://theshawlstudio.in"},
     {"source": "Pashtush", "type": "shopify", "base": "https://pashtush.in"},
     {"source": "Sikh Accessories", "type": "woocommerce", "base": "https://sikhaccessories.com",
-     "keep": r"phulkari"},  # Garima sent the Phulkari section only; rest is turbans, kirpans, men's wear  # WordPress URLs
+     "keep": r"^(?!.*\b(kirpans?|kripans?|siri\s?sahib|gatras?|swords?|talwars?|daggers?|knives|knife)\b)"},  # whole shop since 25 Dec (Garima); only blades left out
     {"source": "Dupatta Bazaar", "type": "shopify", "base": "https://www.dupattabazaar.com"},
     {"source": "Gaatha", "type": "shopify", "base": "https://shop.gaatha.com"},
     {"source": "Rana Phulkari", "type": "shopify", "base": "https://ranaphulkari.com"},
@@ -505,7 +505,7 @@ _INNERWEAR = _R(r"\binner\s?wear\b|\bcamisole\s+inners?\b|\binners\s+for\b|\bbra
                 r"\bunder[- ]?skirts?\b|\blingerie\b|\bpant(y|ies)\b|\bsweat\s?pads?\b|\bdress\s?shields?\b|\bintimacy\b|"
                 r"\bthermals?\b|\bvests?\b(?=.*\b(inner|thermal|cotton\s+vest)\b)")
 _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpathani\b|\bachkans?\b|\bjodhpuri\b|"
-                  r"\bbandh\s?galas?\b|\bturbans?\b|\bpagri\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bkirpans?\b|\bgatra\b|"
+                  r"\bbandh\s?galas?\b|\bturbans?\b|\bpagri\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bparnas?\b|\bdumall?as?\b|\bkirpans?\b|\bgatra\b|"
                   r"\bnihang\b|\bchola\b(?!\s+gown)|\bangavasth?i?rams?\b|\bkanduvas?\b|\bdhotis?\b.*\b\d+\s?x\s?\d|\bfor\s+him\b|\bgroom\b|\bdulha\b|\bhis\s*(and|&|n)\s*hers?\b|\bnehru\s+jacket\b(?=.*\bmen\b)")
 # "Safa" / "Dastar" are also style names ("Safa Skirt Set", "Safa Muslin Kurti") and a side tie, tie-up or tie & dye is
 # not a necktie: these words only count when no garment is named next to them (25 Dec, clothes were landing in Accessories).
@@ -573,12 +573,12 @@ class _FOOTWEAR:
         return _FOOT_RX.search(text or "")
 
 
-_JEWELLERY = _R(r"\b(jewell?e?ry|jewelry|oxidi[sz]ed|earr?ings?|jhumkas?|jhumkis?|studs|necklaces?|chokers?|bangles?|bracelets?|"
+_JEWELLERY = _R(r"\b((?:steel|iron|sarbloh|brass|copper|sikh|singh|khalsa)\s+(?:\w+\s+)?karas?|jewell?e?ry|jewelry|oxidi[sz]ed|earr?ings?|jhumkas?|jhumkis?|studs|necklaces?|chokers?|bangles?|bracelets?|"
                 r"kadas?|(?<!napkin\s)(?<!key\s)rings?|finger\s?rings?|anklets?|payals?|nose\s?(pins?|rings?)|maang\s?tikkas?|ha+th\s?phool|neck\s?pieces?|(?<!ribbed\s)cuffs?|pendants?|kundan|polki)\b")
 _JEWEL_ITEM = _R(r"\b(neck\s?pieces?|ha+th\s?phool|cuffs|hand\s?cuffs?|earr?ings?|jhumk[ai]s?|necklaces?|chokers?|bangles?|bracelets?|rings?|anklets?|pendants?|maang\s?tikkas?)\b")
 _BAGS = _R(r"\b(bags?|bum\s?bags?|handbags?|potlis?|clutch(es)?|totes?|wallets?|purses?|pouch(es)?|slings?|backpacks?|satchels?|batuas?|"
            r"(laptop|i-?pad|tablet|mobile)\s?(sleeves?|covers?|cases?))\b")
-_ACC_FIRST = _R(r"\b(hair|sc?run?chies?|scranchies?|specs?\s+(?:wraps?|covers?)|crochet\s+gajras?|spec\s?chains?|clips?|bows?|neck\s?warmers?|bag\s?charms?|key\s?(chains?|rings?)|keychains?|"
+_ACC_FIRST = _R(r"\b(kangh?as?|hair|sc?run?chies?|scranchies?|specs?\s+(?:wraps?|covers?)|crochet\s+gajras?|spec\s?chains?|clips?|bows?|neck\s?warmers?|bag\s?charms?|key\s?(chains?|rings?)|keychains?|"
                 r"spectacle|chashma|eyewear|sunglasses)\b")
 _BAG_ETC = _R(r"\b(hair|scrunchies?|clips?|masks?|keychains?|belts?|socks|"
               r"caps?|hats?|visors?|gloves|umbrellas?(?!\s+(?:kaft\w*|frill|sleeves?|dress\w*|skirts?|kurta\w*|cut))|brooch(es)?|latkans?|tassels?)\b")
@@ -1117,7 +1117,7 @@ ATTR_RULES.update({
         ("Haath phool", r"ha+th\s?ph?ool|hathphool|hand\s?harness"),
         ("Anklets", r"anklets?|payals?|pajeb"),
         ("Bracelets", r"bracelets?|cuffs?\b"),
-        ("Bangles", r"bangles?|kadas?\b|chudi|choodi"),
+        ("Bangles", r"bangles?|kadas?\b|karas?\b|chudi|choodi"),
         ("Charms & beads", r"charms?|ceramic\s+beads?"),
     ],
     "metal": [  # base metal, as the brand names it (title / type, then the description)
@@ -1139,13 +1139,13 @@ ATTR_RULES.update({
         ("Ties & bow ties", r"neck[\s-]?ties?|ascots?|cravats?|(?<!hair\s)(?<!side\s)(?<!waist\s)ties?\b(?!\s*-?\s*(?:up|dye|&|and\s+dye))"),
         ("Pocket squares", r"pocket[\s-]?squares?"),
         ("Cufflinks & buttons", r"cuff\s?links?|kurta\s+buttons?|buttons?\s+sets?|sherwani\s+buttons?"),
-        ("Turbans & safas", r"turbans?(?!\s?bands?)|pagris?|pagdis?|safas?|dastars?|patkas?|topis?"),
+        ("Turbans & safas", r"turbans?(?!\s?(?:bands?|pins?|needles?))|pagris?|pagdis?|safas?|dastars?|patkas?|parnas?|dumall?as?|topis?"),
         ("Card & passport holders", r"(?:card|passport)\s?holders?"),
         ("Phone cords & straps", r"phone\s?(?:cords?|straps?|&)|bead(?:ed)?\s?cords?|threadwrapped\s?cords?|cords?\b"),
         ("Kaleeras", r"kalee?ra\w*|kali?ra\w*"),
         ("Bindis", r"bindis?"),
         ("Gift sets", r"(?:gift\s+)?sets?\s+for\s+(?:him|men)|gift\s+sets?"),
-        ("Hair accessories", r"hair|scrunchies?|srunchies?|scranchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda|gajras?|juda|tic\s?tac"),
+        ("Hair accessories", r"hair|kangh?as?\b|scrunchies?|srunchies?|scranchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda|gajras?|juda|tic\s?tac"),
         ("Belts", r"belts?\b|beltt|kamarbandh|hip\s?chains?|waist\s?chains?"),
         ("Caps & hats", r"caps?\b|hats?\b|visors?|berets?|beanies?"),
         ("Sunglasses", r"sunglass\w*|(?:aviator|polygonal|rectangular|oval|round|cat[- ]?eye)\s+(?:sun)?glasses"),
@@ -2137,7 +2137,7 @@ _MEN_SPECIAL = [   # first match wins
     (_R(r"\bnehru\s+jackets?\b|\bwaist\s?coats?\b|\bbund[iy]\b"), "Jackets & overlays"),
     (_R(r"\bdhotis?\b.*(\bangavasth?i?rams?\b|\bkanduvas?\b|\b\d+\s?x\s?\d)|\bangavasth?i?rams?\b|\bkanduvas?\b"), "Pants"),
     (_R(r"^(?!.*\bkurtas?\b).*\bindo[- ]?western\b"), "Kurta sets"),
-    (_R(r"\bturbans?\b|\bpagri\b|\bpagdi\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bkirpans?\b|\bgatra\b|\b(neck\s?)?ties?\b|\bcuff\s?links?\b|\bpocket\s?squares?\b"), "Accessories"),
+    (_R(r"\bturbans?\b|\bpagri\b|\bpagdi\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bparnas?\b|\bdumall?as?\b|\bkirpans?\b|\bgatra\b|\b(neck\s?)?ties?\b|\bcuff\s?links?\b|\bpocket\s?squares?\b"), "Accessories"),
 ]
 
 
@@ -2206,7 +2206,7 @@ def widen_gender(r):
     elif re.search(r"\bunisex\b", f"{head} {(r.get('tags') or '').replace('_', ' ')}", re.I) and not _WOMENS_GARMENT.search(head):
         r["gender"] = "Women|Men"
     elif r["gender"] == "Women" and r["category"] in ("Accessories", "Bags", "Footwear", "Jewellery") and re.search(
-            r"(?<!wo)men'?s?[\s_]?accessories", r.get("tags") or "", re.I):
+            r"(?<!wo)men'?s?[\s_]?accessories|\bkara\b|\bkangh?a\b", f"{r.get('tags') or ''} {head}", re.I):
         r["gender"] = "Women|Men"
 
 

@@ -58,7 +58,7 @@ B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles 
    EXCLUDED_CATEGORIES; men's and kids' garments: gender), then category from garment words (saree add-ons, saree blouses,
    multipacks, kurta set = kurta/suit + bottom/dupatta or dress material, co-ord = top + bottom, no kurta).
    Kids: "kidswear" word, brand tags (kids-only, Boys, or kids-tagged with no adult size) -> gender Kids.
-   Hand fixes: data/category_overrides.json {url: category}. Per-brand "keep" regex in SOURCES (Sikh Accessories: phulkari only).
+   Hand fixes: data/category_overrides.json {url: category}. Per-brand "keep" regex in SOURCES (Sikh Accessories: whole shop, no kirpans or other blades).
    C: add brands by the section Garima sends (use "keep"), and check the new brand's category mix before it goes live.
    22 Nov CATEGORY NAMES (exact strings in products.json; A: use these in HOME_CATS / menus):
    "Kurta sets", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Lehengas", "Sarees",
