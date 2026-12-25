@@ -513,7 +513,7 @@ _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpatha
                   r"\bnihang\b|\bchola\b|\bfor\s+him\b|\bgroom\b|\bdulha\b|\bhis\s*(and|&|n)\s*hers?\b|\bnehru\s+jacket\b(?=.*\bmen\b)")
 _BABY = _R(r"\bbaby\b(?!\s*(pink|blue|yellow|green|doll|lilac|peach))|\bnapp(y|ies)\b|\bnew\s?born\b|\bbibs?\b|\bjhabla\b|\boh\s+baby\b")
 # Baby care, not clothing (25 Dec: "3 Piece" nappies were showing as kurta sets once kids' wear came back)
-_BABY_CARE = _R(r"\bdiapers?\b|\bnapp(y|ies)\b(?!\s+bags?)|\bswaddles?\b|\bbi[bp][- ]vests?\b|\b(infant|baby)\s+(towels?|cloths?|blankets?|wipes?|bibs?)\b")
+_BABY_CARE = _R(r"^(?!.*\bbags?\b).*?(?:\bdiapers?\b|\bnapp(y|ies)\b(?!\s+bags?)|\bswaddles?\b|\bbi[bp][- ]vests?\b|\b(infant|baby)\s+(towels?|cloths?|blankets?|wipes?|bibs?)\b)")
 _HOME = _R(r"\b(bed\s?(cover|sheet|spread)s?|bedsheets?|cushions?(\s+covers?)?|pillows?(\s+covers?)?|curtains?|"
            r"table\s?(cover|runner|cloth|linen|mat)s?|napkins?(\s+rings?)?|towels?|quilts?|dohars?|razai|blankets?|coasters?|"
            r"rugs?|dhurries?|aprons?(?!\s*neck)|wall\s?hangings?|home\s?decor|placemats?|torans?|mugs?|diar(y|ies)|notebooks?|"
