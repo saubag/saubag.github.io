@@ -1103,17 +1103,22 @@ COMPILED = None  # built after ATTR_RULES is complete (below)
 # Jewellery & accessories filters (Garima's QA sheet, Filters tab rows 1036+, 23 Nov)
 ATTR_RULES.update({
     "jtype": [  # order matters: first match wins ("Necklace Set" is a set)
-        ("Jewellery sets", r"(?:jewell?e?ry|necklaces?|chokers?|earr?ings?|bridal|kundan|polki|pendant|mala|haar|temple)\s+sets?|"
+        ("Nose pins & naths", r"nose[\s-]?(?:pins?|rings?|studs?|clips?)|naths?\b|nathnis?|septum"),
+        ("Jewellery sets", r"(?:jewell?e?ry|necklaces?|chokers?|earr?ings?|bridal|kundan|polki|pendant|mala|haar|temple)\s+(?:gift\s+)?sets?|pitaara|"
                             r"(?:necklaces?|chokers?|pendants?|mala|haar)\s+(?:with|&|and|\+)\s+(?:\w+\s+)?(?:earr?ings?|jhumk[ai]s?|studs?)|\bcombos?\b"),
-        ("Earrings", r"earr?ings?|jhumk[ai]s?|studs?\b|chand\s?bal\w*|danglers?|hoops?\b|bugadi|ear\s?cuffs?|\bbalis?\b|drops\b|sui\s?dhaga"),
-        ("Necklaces", r"necklaces?|chokers?|\bmala\b|\bhaar\b|pendants?|mangalsutras?|hasli|chains?\b"),
+        ("Earrings", r"earr?ings?|jh?umk[ai]s?(?!.*neck)|studs?\b|chand\s?bal\w*|dangl(?:er)?s?\b|dangles?\b|hoops?\b|bugadi|ear\s?cuffs?|\bbalis?\b|drops\b|sui\s?dhaga"),
+        ("Necklaces", r"necklaces?|neck\s?pieces?|chokers?|\bmala\b|\bhaa?ra?m?\b|pend[ae]nts?|lariats?|mangalsutras?|hasli|chains?\b"),
         ("Rings", r"(?<!nose\s)rings?\b"),
-        ("Headpieces", r"maang|mang\s?tikka|tikkas?|matha\s?patti|passa|jhoomar|head\s?pieces?|borla|sheesh\s?phool|hair\s?pins?"),
+        ("Headpieces", r"maang|mang\s?tikka|tikkas?|matha\s?patti|passa|jhoomar|head\s?pieces?|borla|sheesh\s?(?:phool|patti)|hair\s?pins?|head\s?bands?|juda\b|jada\b|billais?|gajras?|tiaras?|mang\s?tikk?as?|pasa\b"),
+        ("Ear chains (maatal)", r"maa?tt?als?|(?:ear|kaan)\s?chains?"),
+        ("Watches", r"watch(?:es)?"),
+        ("Brooches", r"brooch(?:es)?"),
         ("Kamar bandh", r"kamar\s?bandh?|kamarband|waist\s?(belts?|chains?)|kardhani|tagdi"),
         ("Haath phool", r"ha+th\s?ph?ool|hathphool|hand\s?harness"),
         ("Anklets", r"anklets?|payals?|pajeb"),
-        ("Bracelets", r"bracelets?"),
+        ("Bracelets", r"bracelets?|cuffs?\b"),
         ("Bangles", r"bangles?|kadas?\b|chudi|choodi"),
+        ("Charms & beads", r"charms?|ceramic\s+beads?"),
     ],
     "metal": [  # base metal, as the brand names it (title / type, then the description)
         ("Silver (925 / sterling)", r"925|sterling|pure\s?silver|silver\s?925"),
@@ -1131,19 +1136,28 @@ ATTR_RULES.update({
     ],
     "bangle_size": [(z, re.escape(z) + r"(?!\d)") for z in ("2.2", "2.4", "2.6", "2.8", "2.10", "2.12")],
     "atype": [  # first match wins
-        ("Hair accessories", r"hair|scrunchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda|gajras?|juda|tic\s?tac"),
+        ("Ties & bow ties", r"neck[\s-]?ties?|ascots?|cravats?|(?<!hair\s)(?<!side\s)(?<!waist\s)ties?\b(?!\s*-?\s*(?:up|dye|&|and\s+dye))"),
+        ("Pocket squares", r"pocket[\s-]?squares?"),
+        ("Cufflinks & buttons", r"cuff\s?links?|kurta\s+buttons?|buttons?\s+sets?|sherwani\s+buttons?"),
+        ("Turbans & safas", r"turbans?(?!\s?bands?)|pagris?|pagdis?|safas?|dastars?|patkas?|topis?"),
+        ("Card & passport holders", r"(?:card|passport)\s?holders?"),
+        ("Phone cords & straps", r"phone\s?(?:cords?|straps?|&)|bead(?:ed)?\s?cords?|threadwrapped\s?cords?|cords?\b"),
+        ("Kaleeras", r"kalee?ra\w*|kali?ra\w*"),
+        ("Bindis", r"bindis?"),
+        ("Gift sets", r"(?:gift\s+)?sets?\s+for\s+(?:him|men)|gift\s+sets?"),
+        ("Hair accessories", r"hair|scrunchies?|srunchies?|scranchies?|clips?\b|bows?\b|bun\s?sticks?|claws?\b|head\s?bands?|parandi|paranda|gajras?|juda|tic\s?tac"),
         ("Belts", r"belts?\b|beltt|kamarbandh|hip\s?chains?|waist\s?chains?"),
         ("Caps & hats", r"caps?\b|hats?\b|visors?|berets?|beanies?"),
         ("Sunglasses", r"sunglass\w*|(?:aviator|polygonal|rectangular|oval|round|cat[- ]?eye)\s+(?:sun)?glasses"),
         ("Spectacle chains & lanyards", r"(?:spec|spectacle|chashma|eyewear)\s?(?:chains?|lanyards?|dori|cords?)|lanyards?|chashma\s?dori"),
-        ("Spectacle cases & pouches", r"spectacle|specta\s?case|chashma|eyewear|spec\s?(?:case|pouch)"),
+        ("Spectacle cases & pouches", r"specs?\s?wraps?|spectacle|specta\s?case|chashma|eyewear|spec\s?(?:case|pouch)"),
         ("Bag charms", r"bag\s?charms?|charms?"),
         ("Keychains", r"key\s?(chains?|rings?)|keychains?|keyrings?"),
         ("Socks & stockings", r"socks|stockings?|panty\s?ho\w*|leg\s?warmers?"),
         ("Gloves", r"gloves|mittens"),
         ("Neck warmers", r"neck\s?warmers?"),
         ("Saree add-ons", r"sarees?\s+(falls?|pins?|brooch(es)?|belts?|covers?)|falls?\s+for\s+sarees?|tassels?|latkans?"),
-        ("Brooches & pins", r"brooch(es)?|pins?\b"),
+        ("Brooches & lapel pins", r"brooch(es)?|pins?\b"),
         ("Masks", r"masks?"),
         ("Umbrellas", r"umbrellas?"),
     ],
@@ -1182,9 +1196,11 @@ ATTR_RULES["ntype"] = [  # Nightwear & loungewear: one type per product, first m
     ("Lounge co-ords", r"lounge\s?(sets?|co-?ords?)|co-?ords?|\bsets?\b"),
     ("Nighties & night dresses", r"night(y|ie|ies)\b|night\s?dress(es)?|night\s?gowns?|sleep\s?dress|slip\s?dress"),
     ("Kaftans", r"kaftans?|caftans?"),
-    ("Pyjamas & lounge pants", r"pyjamas?|pajamas?|lounge\s?pants?|joggers?|shorts|track\s?pants?|bottoms?"),
+    ("Boxers", r"boxers?"),
+    ("Pyjamas & lounge pants", r"cargos?|churidaa?rs?|pyjamas?|pajamas?|lounge\s?pants?|joggers?|shorts|track\s?pants?|bottoms?"),
     ("Robes", r"robes?|kimono"),
-    ("Lounge tops & tees", r"tees?\b|t-?shirts?|tops?\b|shirts?\b|camisoles?"),
+    ("Nightwear & loungewear sets", r"(?:night|lounge|sleep)\s?wear\s+(?:combos?|sets?)|combos?"),
+    ("Lounge tops & tees", r"polos?|tees?\b|t-?shirts?|tops?\b|shirts?\b|camisoles?"),
 ]
 ATTR_LABELS_EXTRA = {"utype": "Type", "ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
                      "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
@@ -2176,6 +2192,24 @@ def set_gender(r):
         r["gender"] = "Women"
 
 
+# Worn by men whoever sells them, even when the brand never writes "men" (Garima, 25 Dec: men's accessories were missing)
+_MENS_ITEM = _R(r"\b(pocket[\s-]?squares?|cuff\s?links?|neck[\s-]?ties?|ascots?|cravats?|pagris?|pagdis?|sherwani\s+buttons?)\b")
+
+
+def widen_gender(r):
+    """Unisex products show under Women and Men; ties, pocket squares, cufflinks and turbans show under Men."""
+    if r["gender"] in ("Kids", "Women|Men"):
+        return
+    head = f"{r.get('title') or ''} {r.get('product_type') or ''}"
+    if r["gender"] == "Women" and r["category"] == "Accessories" and _MENS_ITEM.search(head):
+        r["gender"] = "Men"
+    elif re.search(r"\bunisex\b", f"{head} {(r.get('tags') or '').replace('_', ' ')}", re.I) and not _WOMENS_GARMENT.search(head):
+        r["gender"] = "Women|Men"
+    elif r["gender"] == "Women" and r["category"] in ("Accessories", "Bags", "Footwear", "Jewellery") and re.search(
+            r"(?<!wo)men'?s?[\s_]?accessories", r.get("tags") or "", re.I):
+        r["gender"] = "Women|Men"
+
+
 _MEN_BRANDS = set()
 _KID_BRANDS = set()
 BRAND_LINES = "data/brand_lines.json"
@@ -2220,8 +2254,15 @@ def settle(r):
         if (_SWIM.search(f"{title} {r.get('product_type') or ''}") or re.search(r"\bactive\s?wear\b", title, re.I)) \
                 and r["category"] not in ("Innerwear", "Bags", "Accessories", "Footwear", "Jewellery"):
             r["category"] = "Other"  # all swimwear and activewear together, also "Swimsuit With Skirt"
+    if r["category"] in ("Bags", "Jewellery") and not ov and _MENS_ITEM.search(title):
+        r["category"] = "Accessories"   # cufflinks and pocket squares, with the ties
+    if r["category"] == "Jewellery" and not ov:
+        ptype = r.get("product_type") or ""
+        if not _JEWEL_ITEM.search(title) and (_FOOTWEAR.search(ptype) or re.search(r"\b(flats?|slid(e|er)s?|wedges?)\b", ptype, re.I)):
+            r["category"] = "Footwear"      # "Gold Studded Lace Wedge"
     if r["category"] == "Home & gifts" and not ov:
         r["category"] = not_home_after_all(r) or ("Other" if park_in_other(r) else r["category"])
+    widen_gender(r)
     r.pop("utype", None)
     if r["category"] in ("Fabrics", UNSTITCHED):
         r["utype"], r["category"] = r["category"], FABRIC_CAT
