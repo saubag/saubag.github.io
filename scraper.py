@@ -512,6 +512,8 @@ _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpatha
                   r"\bbandh\s?galas?\b|\bturbans?\b|\bpagri\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bkirpans?\b|\bgatra\b|"
                   r"\bnihang\b|\bchola\b|\bfor\s+him\b|\bgroom\b|\bdulha\b|\bhis\s*(and|&|n)\s*hers?\b|\bnehru\s+jacket\b(?=.*\bmen\b)")
 _BABY = _R(r"\bbaby\b(?!\s*(pink|blue|yellow|green|doll|lilac|peach))|\bnapp(y|ies)\b|\bnew\s?born\b|\bbibs?\b|\bjhabla\b|\boh\s+baby\b")
+# Baby care, not clothing (25 Dec: "3 Piece" nappies were showing as kurta sets once kids' wear came back)
+_BABY_CARE = _R(r"\bdiapers?\b|\bnapp(y|ies)\b(?!\s+bags?)|\bswaddles?\b|\bbi[bp][- ]vests?\b|\b(infant|baby)\s+(towels?|cloths?|blankets?|wipes?|bibs?)\b")
 _HOME = _R(r"\b(bed\s?(cover|sheet|spread)s?|bedsheets?|cushions?(\s+covers?)?|pillows?(\s+covers?)?|curtains?|"
            r"table\s?(cover|runner|cloth|linen|mat)s?|napkins?(\s+rings?)?|towels?|quilts?|dohars?|razai|blankets?|coasters?|"
            r"rugs?|dhurries?|aprons?(?!\s*neck)|wall\s?hangings?|home\s?decor|placemats?|torans?|mugs?|diar(y|ies)|notebooks?|"
@@ -547,7 +549,7 @@ _G = {
     "suit": _R(r"\bpant\s?suits?\b|\b(salwar\s+)?suits?\b|\bpatiala\b"),
     "top": _R(r"\b(tops?|shirts?|sweaters?|sweatshirts?|pullovers?|hoodies?|tunics?|blouses?|crop|peplums?|cuffs?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
     "bottom": _R(r"\b(pants?|palazzos?|plazzos?|pallazos?|trousers?|sharara|gharara|salwar|churidars?|skirts?|dhoti|leggings?|"
-                 r"culottes?|shorts|skorts?|pyajamas?|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
+                 r"culottes?|shorts|skorts?|pyajamas?|payjamas?|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
     "dupatta": _R(r"\b(dupattas?|odhnis?|chunnis?)\b"),
     "stole": _R(r"\b(stoles?|shawls?|scarf|scarves|wraps?|mufflers?|baghs?|vehl|phulkari)\b"),
     "dress": _R(r"\b(dress(es)?|gowns?|jumpsuits?|playsuits?)\b(?!\s?materials?)|\b(maxi|midi)\b(?!\s+skirts?)"),
@@ -622,6 +624,8 @@ def _what(text):
     if re.search(r"\bblouse\s+(piece|material|fabric)s?\b", t, re.I):
         return "Tops & shirts"
     if g["material"]:
+        if re.search(r"\b(brocade|kurt[ai])\s+fabrics?\b", t, re.I) and not (g["suit"] or g["dupatta"] or g["piece3"]):
+            return "Fabrics"  # loose cloth: "Brocade Fabric ... Unstitched Dress Material", "Unstitched Kurti Fabric"
         return "Kurta sets"
     if g["kurta"]:
         if g["bottom"] or g["dupatta"] or g["suit"] or g["piece3"] or g["coord"] or re.search(r"\bsets?\b|\b(pyjama|pajama)s?\b", t, re.I):
@@ -672,6 +676,8 @@ def category_override(url):
 def classify(title, product_type="", tags="", hint=None):
     """Return one of CATEGORIES for a product."""
     head = f"{title} {product_type}"
+    if _BABY_CARE.search(head):
+        return "Home & gifts"
     # blocks first, from title + the brand's own product type (tags are often noisy)
     for cat in ("Kidswear", "Menswear"):
         rx = dict(_RULES)[cat]
@@ -1776,6 +1782,8 @@ _MEN_SPECIAL = [
 def garment_for(r):
     """Garment category for a men's / kids' style (title first, then the brand's type and tags)."""
     head = f"{r.get('title') or ''} {r.get('product_type') or ''}"
+    if _BABY_CARE.search(head):
+        return "Home & gifts"
     for rx, cat in _MEN_SPECIAL:
         if rx.search(head):
             return cat
