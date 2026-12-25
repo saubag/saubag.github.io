@@ -500,3 +500,8 @@
   .luxehead h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(44px, 4.5vw, 84px); letter-spacing: .04em; color: #F7DC8E; }
   .luxehead p:last-child { max-width: 36em; margin: 10px auto 0; font-size: 16px; line-height: 1.5; color: #E7D9C8; }
   nav.top .luxe-tab, nav.top .luxe-tab[aria-current="page"] { background: none; }
+
+  /* five header tabs: Women | Men | Kids | Brands | Luxe */
+  nav.top .tab { max-width: 160px; padding: 0 6px; }
+  nav.top .tab[hidden] { display: none; }
+  @media (max-width: 560px) { nav.top { gap: 2px; } nav.top .tab { font-size: 14px; } nav.top .luxe-tab { font-size: 16px; } }
