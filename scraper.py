@@ -529,7 +529,7 @@ _BABY_TYPE = _R(r"\bbab(y|ies)\b(?!\s*(pink|blue?|yellow|green|doll|lilac|peach|
 # Baby care, not clothing (25 Dec: "3 Piece" nappies were showing as kurta sets once kids' wear came back)
 # Not a product to buy on its own (Garima's cheapest-first check, 25 Dec): test listings, add-on services, gift wrap, spare parts
 _NOT_PRODUCT = _R(r"^\W*(\w+\s+)?test(ing)?\b(?!ed)|\btest-\d|\btest\s+(products?|qr|items?|orders?|listings?)\b|\(\s*test\s*\)|\btesting\b|\bproduct\s+test\b|\bnot\s+for\s+sale\b|"
-                  r"\(\s*add[- ]?ons?\b|\badd[- ]?ons?\s*$|^\W*add[- ]?on\b|_addon_|\bnormal\s+to\s+ready\b|\boptional\s+services?\b|\bspecial\s+requests?\b|\bsweetn?e?ne?rs?\b|\bkhandsari\b|\btooth\s?brush|\bconserves?\b|\bvathals?\b|\bvadams?\b|\bneti\s+sutra\b|\bcontribution\b|\bcan[- ]?can\s+attached\b|\bfalls?\s*(&|and)\s*edging\b|\bedge\s*(&|and)\s*falls?\b|"
+                  r"\(\s*add[- ]?ons?\b|^(?!.*\bwith\b).*\badd[- ]?ons?\s*$|^\W*add[- ]?on\b|_addon_|\bnormal\s+to\s+ready\b|\boptional\s+services?\b|\bspecial\s+requests?\b|\bsweetn?e?ne?rs?\b|\bkhandsari\b|\btooth\s?brush|\bconserves?\b|\bvathals?\b|\bvadams?\b|\bneti\s+sutra\b|\bcontribution\b|\bcan[- ]?can\s+attached\b|\bfalls?\s*(&|and)\s*edging\b|\bedge\s*(&|and)\s*falls?\b|"
                   r"\brs\.?\s?\d+\s+extra\b|\bblouse\s+cups?\b|\bgift\s?wrap\w*|\bwrapping\s+(sheets?|papers?)\b|\bpaper\s+gift\s+bags?\b|"
                   r"^\W*rubber\s+soles?\W*$|\bkolhapuri\s+naal\b|\bdog\s+(collars?|accessor\w+|leash\w*)\b")
 # Also colour and style names ("Amaranth Pink Saree", "Stevia Winter Dress", "Gift Box Packaging"): these only count when nothing we sell is named
@@ -2015,6 +2015,21 @@ def _type_is_home(ptype):
     return bool(hits) and (not _TEXTILE.search(ptype) or any(m.end() == len(ptype.rstrip()) for m in hits))
 
 
+# Entries nobody can buy: payment links, fees, tailoring extras, bookings, banners ("add" cards), free gifts, dummies
+_NOT_BUYABLE = _R(r"\b(partial\s+payment|(book\s+(an\s+)?)?appointments?|vouchers?|charges?|fees?|cod[- ]fees?|bidding|picot?|falls?|falls?\s+attached|customi[sz](e|ation|ing)|alterations?|personali[sz](ation|ed\s+message)|"
+                  r"dummy|workshops?|surprise\s+gifts?|free\s+gifts?|pickup\s+in\s?store|site[- ]reviews?|gift\s?cards?|e-?gift|shipping|insurance|pre-?\s?drap(e|ed|ing))\b|^\W*add\s+(inner|pocket|full|lining|sleeves?)")
+_NOT_BUYABLE_TYPE = _R(r"^\W*(add|free\s+gift|event|size\s+alterations?|falls?\s*(&|and)\s*pico|mc-hidden-fee|add\s+.*)\W*$")
+
+
+def park_in_other(r):
+    """Real products whose name and type say nothing clear (decor, art prints, furniture, "Champagne Beige") show under Other (Garima, 25 Dec)."""
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    head = f"{title} {ptype}"
+    return (r.get("price") or 0) > 1 and bool(r.get("image")) and not re.search(r"\bgift[ _-]?cards?\b", (r.get("tags") or "").replace("_", " "), re.I) and not (
+        any(rx.search(head) for rx in (_HOME, _FOOD, _HOME_ITEM, _BABY_CARE, _NONSALE, _NOT_BUYABLE)) or _NOT_BUYABLE_TYPE.search(ptype)
+        or _SERVICE_TYPE.search(ptype) or not_a_product(title, ptype))
+
+
 _ITEMS = {"Jewellery", "Footwear", "Bags", "Accessories"}
 _ALSO_STYLE = _R(r"\b(sandal|kundan|polki|cuffs?|chokers?|payal|pendants?|bows?|tassels?)\b")   # item words that also name a colour, craft or detail
 
@@ -2206,7 +2221,7 @@ def settle(r):
                 and r["category"] not in ("Innerwear", "Bags", "Accessories", "Footwear", "Jewellery"):
             r["category"] = "Other"  # all swimwear and activewear together, also "Swimsuit With Skirt"
     if r["category"] == "Home & gifts" and not ov:
-        r["category"] = not_home_after_all(r) or r["category"]
+        r["category"] = not_home_after_all(r) or ("Other" if park_in_other(r) else r["category"])
     r.pop("utype", None)
     if r["category"] in ("Fabrics", UNSTITCHED):
         r["utype"], r["category"] = r["category"], FABRIC_CAT
@@ -2738,7 +2753,12 @@ def main():
     ap.add_argument("--probe", nargs="+", help="only check which platform these sites use")
     ap.add_argument("--renormalise", action="store_true",
                     help="don't scrape; re-apply category + colour rules to the existing file")
+    ap.add_argument("--brands", default="", help='refresh only these brands, separated by commas ("Fabindia, Tjori"); the rest keep their saved products')
     args = ap.parse_args()
+    only = {b.strip().lower() for b in args.brands.split(",") if b.strip()}
+    unknown = only - {c["source"].lower() for c in SOURCES}
+    if unknown:
+        sys.exit("unknown brand names: " + ", ".join(sorted(unknown)))
     if args.probe:
         probe(args.probe)
         return
@@ -2753,6 +2773,8 @@ def main():
     # 25 Dec: brands are scraped 8 at a time (each with its own Fetcher, so the
     # 1.5s pause between requests to the same site stays). One at a time took ~2.5h.
     def scrape_one(cfg):
+        if only and cfg["source"].lower() not in only:
+            return renormalise([r for r in previous if r["source"] == cfg["source"]]), False
         fx = Fetcher()
         got, log = [], [f"[{cfg['source']}]"]
         try:
@@ -2797,7 +2819,8 @@ def main():
         sys.exit(1)
     write_out(rows, args.out)
     try:
-        update_brand_info(f)
+        if not only:
+            update_brand_info(f)
     except Exception as e:  # never let this break the product refresh
         print(f"brand info step failed: {e}", file=sys.stderr)
     if failed:

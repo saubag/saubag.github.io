@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 */6 * * *"   # every 6 hours (UTC)
   workflow_dispatch:          # "Run workflow" button in the Actions tab
+    inputs:
+      brands:
+        description: "Only these brands, separated by commas (empty = all)"
+        default: ""
   push:
     branches: [main]
 
@@ -43,7 +47,8 @@ jobs:
 
       - name: Scrape
         if: github.event_name != 'push'
-        run: python scraper.py
+        env: { BRANDS: "${{ inputs.brands }}" }
+        run: python scraper.py --brands "$BRANDS"
 
       # Site data depends only on scraper.py + data/. If a push changed neither (design, text, HANDOFF),
       # reuse the saved build of the same inputs instead of rebuilding for ~15 minutes (25 Dec).
