@@ -207,7 +207,6 @@ SOURCES = [
     {"source": "Kaalvaish", "type": "shopify", "base": "https://www.kaalvaish.in"},
     {"source": "Indian Peacock", "type": "shopify", "base": "https://www.indianpeacock.com"},
     {"source": "Satraag", "type": "shopify", "base": "https://satraag.com"},
-    {"source": "Hunar Hatti", "type": "shopify", "base": "https://hunarhatti.com"},
     {"source": "Shades of India", "type": "shopify", "base": "https://shadesofindia.com"},
     {"source": "Osaa by Adarsh", "type": "shopify", "base": "https://www.osaa.in"},
     {"source": "Heritage Bazaar", "type": "woocommerce", "base": "https://heritagebazaar.org"},
@@ -417,7 +416,7 @@ CATEGORIES = ["Kurta sets", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts",
 # saved or shown on the site.
 EXCLUDED_CATEGORIES = {"Innerwear", "Home & gifts"}  # 25 Dec: men's and kids' wear stay, under the Gender filter
 # Brands removed from SOURCES whose old rows must be dropped from the record.
-REMOVED_SOURCES = {"Style Union"}  # Kisah, Kalpraag back 25 Dec: no brand is removed for selling menswear
+REMOVED_SOURCES = {"Style Union", "Hunar Hatti"}  # Kisah, Kalpraag back 25 Dec: no brand is removed for selling menswear
 # A style whose own tags include exactly "Men"/"Menswear" (and no women tag) is menswear,
 # even when the title doesn't say so. Whole tags only, never part of a tag.
 _MEN_TAGS = {"men", "mens", "men's", "menswear", "man", "for men", "male", "gents", "groomwear", "groom wear"}
