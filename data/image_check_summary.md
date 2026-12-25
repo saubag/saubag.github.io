@@ -1,73 +1,73 @@
 # Image check 2026-12-25
 
-- Man/woman check: 380,331 of 380,348 clothing photos; photo >= 85% a man: 20,370 (data/image_men.csv)
-- Men by brand: The House of Rare 5411, Fabindia 1808, Kisah 1500, Dash and Dot 868, Riyaasat 688, Shantanu & Nikhil 644, Rohit Bal 577, Pothys 501, Torani 415, Cottonworld 337, Kalpraag 331, Manish Malhotra 314, Sundari Silks 262, Singhania's 239, Nicobar 231
-- Child model >= 85%: 4,054 (data/image_kids.csv): The House of Rare 1068, Fabindia 1038, Pinklay 225, iTokri 219, Tjori 143, Bhama Designs 129, Kisah 128, Sundari Silks 121, Prashanti Sarees 101, Autumn Lane 71, Torani 58, Aachho 55, Pomcha Jaipur 51, Chhapa 32, Manan 32
-- Innerwear shot >= 85%: 1,127 (data/image_innerwear.csv): Miss Mosa 179, Anvi Couture 126, Torani 116, Dressfolk 78, Suta 52, Ekaya 44, Ranna Gill 39, Riyaasat 38, Sacred Weaves 34, Sand by Shirin 24, Store No 6 22, VNH Naidu Hall 21, House of Sal 19, Tilfi 18, Papa Don't Preach 18
+- Man/woman check: 395,465 of 395,484 clothing photos; photo >= 85% a man: 23,210 (data/image_men.csv)
+- Men by brand: The House of Rare 5410, Kalki Fashion 2360, Fabindia 1813, Kisah 1499, Dash and Dot 868, Riyaasat 698, Shantanu & Nikhil 644, Rohit Bal 578, Pothys 498, Sikh Accessories 463, Torani 415, Cottonworld 336, Kalpraag 331, Manish Malhotra 314, Sundari Silks 262
+- Child model >= 85%: 4,213 (data/image_kids.csv): The House of Rare 1066, Fabindia 1064, Pinklay 228, iTokri 219, Tjori 143, Bhama Designs 129, Kisah 128, Kalki Fashion 125, Sundari Silks 115, Prashanti Sarees 103, Autumn Lane 71, Torani 58, Aachho 55, Pomcha Jaipur 51, Chhapa 32
+- Innerwear shot >= 85%: 1,333 (data/image_innerwear.csv): Miss Mosa 207, Kalki Fashion 138, Anvi Couture 126, Torani 116, Dressfolk 78, Suta 53, Ekaya 44, Ranna Gill 39, Riyaasat 38, Sacred Weaves 34, Dash and Dot 32, Sand by Shirin 24, VNH Naidu Hall 23, Store No 6 22, Tilfi 22
 
-- Products looked at: 6,932 (all in-stock Other, cheapest 200 + below-floor + random 200 per category)
-- Images checked so far (cache): 441,793
-- Flagged for review: 1,724
+- Products looked at: 9,134 (all in-stock Other, cheapest 200 + below-floor + random 200 per category)
+- Images checked so far (cache): 457,681
+- Flagged for review: 2,647
 
 ## Flags
 
-- photo disagrees with category | rule: Dupattas | photo: Kurta set | 155
-- photo shows something we hide | rule: Jackets & overlays | photo: Man | 143
-- photo shows something we hide | rule: Accessories | photo: Turban | 100
-- photo shows something we hide | rule: Dresses | photo: Child | 70
-- Other: photo suggests a category | rule: Other | photo: Kurta set | 62
-- photo shows something we hide | rule: Tops & shirts | photo: Man | 58
-- photo shows something we hide | rule: Jackets & overlays | photo: Child | 53
-- photo disagrees with category | rule: Skirts | photo: Top | 45
-- photo shows something we hide | rule: Other | photo: Innerwear | 44
-- Other: photo suggests a category | rule: Other | photo: Lehenga | 42
-- photo shows something we hide | rule: Kurta sets | photo: Child | 39
-- photo disagrees with category | rule: Lehengas | photo: Kurta set | 38
-- photo shows something we hide | rule: Tops & shirts | photo: Child | 36
-- photo shows something we hide | rule: Other | photo: Man | 34
-- photo disagrees with category | rule: Pants | photo: Kurta set | 33
-- Other: photo suggests a category | rule: Other | photo: Dress | 32
-- photo disagrees with category | rule: Jackets & overlays | photo: Kurta set | 32
-- photo shows something we hide | rule: Lehengas | photo: Child | 31
-- photo disagrees with category | rule: Skirts | photo: Dress | 28
-- photo shows something we hide | rule: Kurtas | photo: Man | 28
-- photo disagrees with category | rule: Tops & shirts | photo: Saree | 27
-- photo shows something we hide | rule: Kurta sets | photo: Man | 26
-- photo disagrees with category | rule: Nightwear & loungewear | photo: Kurta set | 24
-- photo shows something we hide | rule: Co-ord sets | photo: Child | 23
-- photo disagrees with category | rule: Tops & shirts | photo: Lehenga | 22
-- Other: photo suggests a category | rule: Other | photo: Saree | 20
-- photo shows something we hide | rule: Accessories | photo: Innerwear | 20
-- photo disagrees with category | rule: Nightwear & loungewear | photo: Kurta | 18
-- photo disagrees with category | rule: Co-ord sets | photo: Kurta | 17
-- photo shows something we hide | rule: Pants | photo: Man | 15
-- photo shows something we hide | rule: Dupattas | photo: Man | 15
-- photo disagrees with category | rule: Tops & shirts | photo: Kurta set | 13
-- photo shows something we hide | rule: Fabrics & unstitched suits | photo: Innerwear | 13
-- photo disagrees with category | rule: Co-ord sets | photo: Dupatta / stole | 12
-- photo shows something we hide | rule: Nightwear & loungewear | photo: Child | 11
-- Other: photo suggests a category | rule: Other | photo: Co-ord set | 10
-- photo disagrees with category | rule: Co-ord sets | photo: Lehenga | 10
-- photo disagrees with category | rule: Fabrics & unstitched suits | photo: Bag | 10
-- photo disagrees with category | rule: Co-ord sets | photo: Dress | 10
-- photo shows something we hide | rule: Nightwear & loungewear | photo: Man | 9
+- photo shows something we hide | rule: Other | photo: Home | 633
+- Other: photo suggests a category | rule: Other | photo: Bag | 309
+- photo shows something we hide | rule: Other | photo: Innerwear | 291
+- photo disagrees with category | rule: Dupattas | photo: Kurta set | 162
+- Other: photo suggests a category | rule: Other | photo: Jewellery | 91
+- Other: photo suggests a category | rule: Other | photo: Fabric | 85
+- Other: photo suggests a category | rule: Other | photo: Text / chart | 83
+- Other: photo suggests a category | rule: Other | photo: Co-ord set | 72
+- Other: photo suggests a category | rule: Other | photo: Footwear | 58
+- Other: photo suggests a category | rule: Other | photo: Dress | 55
+- Other: photo suggests a category | rule: Other | photo: Bottom | 52
+- Other: photo suggests a category | rule: Other | photo: Man | 47
+- photo disagrees with category | rule: Skirts | photo: Top | 47
+- photo disagrees with category | rule: Pants | photo: Kurta set | 31
+- photo disagrees with category | rule: Lehengas | photo: Kurta set | 30
+- photo disagrees with category | rule: Jackets & overlays | photo: Kurta set | 28
+- Other: photo suggests a category | rule: Other | photo: Top | 27
+- photo disagrees with category | rule: Tops & shirts | photo: Lehenga | 27
+- photo disagrees with category | rule: Nightwear & loungewear | photo: Kurta set | 25
+- photo disagrees with category | rule: Skirts | photo: Dress | 22
+- photo shows something we hide | rule: Accessories | photo: Home | 21
+- photo disagrees with category | rule: Co-ord sets | photo: Lehenga | 20
+- Other: photo suggests a category | rule: Other | photo: Turban | 19
+- photo disagrees with category | rule: Co-ord sets | photo: Kurta | 19
+- Other: photo suggests a category | rule: Other | photo: Dupatta / stole | 18
+- photo shows something we hide | rule: Accessories | photo: Innerwear | 18
+- photo disagrees with category | rule: Co-ord sets | photo: Dress | 17
+- photo disagrees with category | rule: Tops & shirts | photo: Saree | 14
+- photo disagrees with category | rule: Tops & shirts | photo: Kurta set | 14
+- photo disagrees with category | rule: Nightwear & loungewear | photo: Kurta | 14
+- photo shows something we hide | rule: Fabrics & unstitched suits | photo: Innerwear | 14
+- Other: photo suggests a category | rule: Other | photo: Lehenga | 12
+- Other: photo suggests a category | rule: Other | photo: Saree | 10
+- Other: photo suggests a category | rule: Other | photo: Child | 9
+- Other: photo suggests a category | rule: Other | photo: Kurta set | 9
+- photo disagrees with category | rule: Jewellery | photo: Bag | 8
+- photo disagrees with category | rule: Kurta sets | photo: Dress | 8
+- photo disagrees with category | rule: Jackets & overlays | photo: Dress | 8
+- photo disagrees with category | rule: Lehengas | photo: Fabric | 8
+- photo shows something we hide | rule: Tops & shirts | photo: Innerwear | 8
 
 ## Random sample: photo agrees with category (or photo unsure, conf < 0.5)
 
-- Accessories: 146/200 = 73%
-- Bags: 190/200 = 95%
-- Co-ord sets: 160/200 = 80%
-- Dresses: 181/200 = 90%
-- Dupattas: 115/200 = 58%
-- Fabrics & unstitched suits: 185/200 = 92%
-- Footwear: 185/200 = 92%
-- Jackets & overlays: 64/200 = 32%
-- Jewellery: 183/200 = 92%
-- Kurta sets: 176/200 = 88%
-- Kurtas: 168/200 = 84%
-- Lehengas: 182/200 = 91%
-- Nightwear & loungewear: 146/200 = 73%
-- Pants: 140/200 = 70%
-- Sarees: 197/200 = 98%
-- Skirts: 130/200 = 65%
-- Tops & shirts: 80/200 = 40%
+- Accessories: 170/200 = 85%
+- Bags: 188/200 = 94%
+- Co-ord sets: 153/200 = 76%
+- Dresses: 176/200 = 88%
+- Dupattas: 119/200 = 60%
+- Fabrics & unstitched suits: 182/200 = 91%
+- Footwear: 189/200 = 94%
+- Jackets & overlays: 61/200 = 30%
+- Jewellery: 186/200 = 93%
+- Kurta sets: 183/200 = 92%
+- Kurtas: 166/200 = 83%
+- Lehengas: 185/200 = 92%
+- Nightwear & loungewear: 154/200 = 77%
+- Pants: 145/200 = 72%
+- Sarees: 193/200 = 96%
+- Skirts: 134/200 = 67%
+- Tops & shirts: 89/200 = 44%
