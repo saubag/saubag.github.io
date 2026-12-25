@@ -1856,6 +1856,45 @@ def item_from_type_or_photo(r):
     return None
 
 
+# "Other" is emptied (25 Dec): clothes and accessories the main rules don't name go to their category; what is left
+# (furniture, food, stationery, crockery, service charges, demo listings) is not shown.
+_OTHER_RULES = [(_R(p), c) for p, c in (
+    (r"\bslips?\b|\bcamisoles?\b|\bnursing\s+covers?\b", "Innerwear"),
+    (r"\bswim\s?wear\b|\bswim\s?suits?\b|\bbikinis?\b|\bactive\s?wear\b", "Other"),   # kept in Other until Garima decides
+    (r"\b(neck\s?pieces?|lariats?|jaap\s+mala)\b", "Jewellery"),
+    (r"\bfanny\s+packs?\b", "Bags"),
+    (r"\b(head\s?bands?|hair\s?bands?|bandanas?|juda|parandis?|charms?|pocket\s+squares?|beanies?|mittens?|mitts|warmers?|bindis?|kaleeras?|kaliras?|"
+     r"(card|passport)\s+holders?|spec\s+cases?|(phone\s+)?cords?(?!\s+set))\b", "Accessories"),
+    (r"\bpre-?\s?drap(e|ed|ing)\b", "Home & gifts"),
+    (r"\bkotis?\b|\btrench\b", "Jackets & overlays"),
+    (r"\bmocc?as?s?ins?\b", "Footwear"),
+    (r"\bpavadai?s?\b", "Lehengas"),
+    (r"\b(frocks?|rompers?|dungarees?|abayas?)\b", "Dresses"),
+    (r"\b(polos?|shackets?)\b", "Tops & shirts"),
+    (r"\bouter\s?wear\b", "Jackets & overlays"),
+    (r"\b(chinos?|shalwars?)\b", "Pants"),
+    (r"\b(dupp?att?as?|shelas?|lohis?|ruanas?|drapes?)\b", "Dupattas"),
+    (r"\bpaithanis?\b|\bilkal\b", "Sarees"),
+    (r"\bkhurtas?\b|\bkurtha\b", "Kurtas"),
+    (r"\bindo[- ]?western\b|\bethnic\s+(ensemble|sets?)\b", "Kurta sets"),
+    (r"\b(fusion|cord|nova|outfit)\s+sets?\b|\bco-?ordinates?\b", "Co-ord sets"),
+)]
+
+
+def place_other(r):
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    for text in (title, ptype):
+        for rx, cat in _OTHER_RULES:
+            if rx.search(text):
+                return cat
+    if ptype.strip().lower() != "add" and _PHOTO:  # "Vneck Dalim Jamdani Set": no garment word, so the likelier photo label places it
+        res = _PHOTO.get(_img_key(r.get("image") or ""))
+        if res and res[1] >= 0.5 and res[0] in _PHOTO_CAT and not _HOME.search(f"{title} {ptype}") and not re.search(
+                r"\b(fall|pico|payment|voucher|appointment|accessory)\b", f"{title} {ptype}", re.I):
+            return _PHOTO_CAT[res[0]]
+    return "Home & gifts"
+
+
 # ---------------------------------------------------------------------------
 # UNSTITCHED (Garima, 25 Dec): unstitched suits and dress material are their own category, not Kurta sets.
 # Semi-stitched styles stay where they are (Stitching filter).
@@ -1973,6 +2012,8 @@ def write_out(rows, out):
             r["category"] = placed_from_description_or_photo(r) or "Other"
         if not ov:
             r["category"] = item_from_type_or_photo(r) or photo_says_not_clothes(r) or r["category"]
+            if r["category"] == "Other":
+                r["category"] = place_other(r)
             if is_unstitched(r):
                 r["category"] = UNSTITCHED
         if r["category"] in EXCLUDED_CATEGORIES or r["source"] in REMOVED_SOURCES:
