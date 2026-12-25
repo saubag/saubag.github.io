@@ -1559,7 +1559,7 @@ def scrape_zlaata(f, cfg, max_pages=150):
 _PHOTO = None
 _img_key = lambda u: re.sub(r"^https?:", "", u).split("?")[0]
 _PHOTO_CAT = {"Kurta set": "Kurta sets", "Saree": "Sarees", "Lehenga": "Lehengas", "Kurta": "Kurtas", "Dress": "Dresses",
-              "Co-ord set": "Co-ord sets", "Top": "Tops & shirts", "Jacket": "Jackets & overlays"}
+              "Co-ord set": "Co-ord sets", "Top": "Tops & shirts", "Jacket": "Jackets & overlays", "Footwear": "Footwear"}
 
 
 _GENDER = None
@@ -1611,22 +1611,20 @@ def photo_shows_child(r):
 
 
 def placed_from_description_or_photo(r):
-    """For a product the title/type rules couldn't place: the description's first line,
-    then the free image check (data/image_checks.json.gz) when it is >= 90% sure of a garment."""
+    """For a product whose title, type and tags name no garment: the photo and the description decide together.
+    The photo (>= 90% sure) wins when they differ, because a description often opens with one piece of the outfit
+    ("Trouser: ..."); a description that says Kurta sets stands. Without a sure photo, the description decides."""
     global _PHOTO
-    for x in (r.get("desc_attrs") or "").split("|"):
-        if x.startswith("cat:") and x[4:] in CATEGORIES:
-            return x[4:]
     if _PHOTO is None:
         try:
             with gzip.open("data/image_checks.json.gz", "rt") as fh:
                 _PHOTO = {_img_key(k): v for k, v in json.load(fh).items()}
         except (OSError, ValueError):
             _PHOTO = {}
+    desc = next((x[4:] for x in (r.get("desc_attrs") or "").split("|") if x.startswith("cat:") and x[4:] in CATEGORIES), None)
     res = _PHOTO.get(_img_key(r.get("image") or ""))
-    if res and res[1] >= 0.9 and res[0] in _PHOTO_CAT:
-        return _PHOTO_CAT[res[0]]
-    return None
+    photo = _PHOTO_CAT.get(res[0]) if res and res[1] >= 0.9 else None
+    return desc if desc == "Kurta sets" else photo or desc
 
 
 # ---------------------------------------------------------------------------
