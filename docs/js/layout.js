@@ -273,3 +273,31 @@ async function drawHeader() {   // every page, from the main list, also while Lu
   });
   show();
 }
+
+/* ---------------- Luxe: slim designer strip, products straight below (Garima's option 15, 25 Dec) ---------------- */
+const LUXE_ORDER = ["Manish Malhotra", "Tarun Tahiliani", "Rahul Mishra", "Raw Mango", "Gaurav Gupta", "Ridhi Mehra", "Papa Don't Preach", "Sheetal Batra",
+  "Seema Gujral", "Amit Aggarwal", "Rohit Bal", "Shantanu & Nikhil", "Torani", "Jayanti Reddy", "Varun Bahl", "Payal Singhal", "Punit Balana", "Aisha Rao",
+  "Rimzim Dadu", "JADE by Monica and Karishma", "Dhruv Kapoor", "Kresha Bajaj", "Mishru", "Nikasha", "Itrh"];
+function renderLuxeHead() {
+  const el = $("luxehead"); if (!el || el.hidden) return;
+  const pic = {}, strong = {};
+  for (const p of ALL) {   // one photo per designer: an outfit if there is one
+    if (!p.inStock || strong[p.source] || !LUXE_ORDER.includes(p.source) || !p.image) continue;
+    const fit = /Lehengas|Sarees|Kurta sets|Dresses|Co-ord sets/.test(p.category);
+    if (fit || !pic[p.source]) pic[p.source] = p.image;
+    if (fit) strong[p.source] = 1;
+  }
+  const names = LUXE_ORDER.filter(n => pic[n]), at = el.querySelector(".dstrip") ? el.querySelector(".dstrip").scrollLeft : 0;
+  el.innerHTML = `<h2>Luxe</h2><nav class="dstrip" aria-label="Luxe designers"><a class="dchip dall" href="#/luxe?all=1"><span class="dpic">All</span><span>designers</span></a>` +
+    names.map(n => `<a class="dchip" data-n="${esc(n)}" href="#/luxe?brand=${encodeURIComponent(n)}"><span class="dpic"><img src="${esc(safeUrl(imgUrl(pic[n]).replace("width=500", "width=200")))}" alt="" loading="lazy" onerror="this.remove()"></span><span>${esc(n)}</span></a>`).join("") + `</nav>`;
+  el.querySelector(".dstrip").scrollLeft = at;
+  markLuxe();
+}
+// keep the strip in step with the Brand filter, whichever of the two was used
+function markLuxe() {
+  document.querySelectorAll("#luxehead .dchip").forEach(a => {
+    const on = a.dataset.n ? st.brands.has(a.dataset.n) : !st.brands.size;
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  });
+}
+["click", "change"].forEach(t => document.getElementById("view-shop").addEventListener(t, () => setTimeout(markLuxe, 0)));

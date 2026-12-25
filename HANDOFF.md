@@ -197,3 +197,7 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
   Don't add colour or craft exceptions one at a time: extend those two functions.
 - "Baby" means a child only next to a child's item, or when the brand's own type says baby (`_BABY`, `_BABY_TYPE`).
 - Search: plurals match exactly ("pins" is not pink); test the list in the search section with real words after any change to `wordForms()` / `wantsExact()`.
+
+## Luxe header (A, 25 Dec) - live
+- The dark Luxe banner is gone (Garima's option 15): `renderLuxeHead()` in layout.js draws "Luxe" + a row of designers. Order and labels: `LUXE_ORDER`
+  (a label shows only once it has in-stock Luxe styles; add new `LUXE_SOURCES` labels there too).
