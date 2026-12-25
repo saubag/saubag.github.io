@@ -39,20 +39,72 @@ jobs:
         if: github.event_name != 'push'
         run: python scraper.py
 
-      - name: Rebuild site data (uploads only, no scraping)
+      # Site data depends only on scraper.py + data/. If a push changed neither (design, text, HANDOFF),
+      # reuse the saved build of the same inputs instead of rebuilding for ~15 minutes (25 Dec).
+      - name: Fingerprint of the data inputs
+        id: inputs
         if: github.event_name == 'push'
+        run: echo "key=site-data-$(git ls-files -s scraper.py data | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+
+      - name: Reuse saved site data
+        id: saved
+        if: github.event_name == 'push'
+        uses: actions/cache/restore@v4
+        with:
+          key: ${{ steps.inputs.outputs.key }}
+          path: |
+            docs/products.json
+            docs/products-first.json
+            docs/luxe.json
+            docs/luxe-first.json
+            docs/brands.json
+            docs/crafts.json
+
+      - name: Rebuild site data (uploads only, no scraping)
+        if: github.event_name == 'push' && steps.saved.outputs.cache-hit != 'true'
         run: python scraper.py --renormalise
 
+      - name: Save site data for the next push
+        if: github.event_name == 'push' && steps.saved.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.inputs.outputs.key }}
+          path: |
+            docs/products.json
+            docs/products-first.json
+            docs/luxe.json
+            docs/luxe-first.json
+            docs/brands.json
+            docs/crafts.json
+
       - name: Save updated data to the repo
+        id: commit
         if: github.event_name != 'push'
         run: |
           git config user.name "product-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
           git rm -q -f --ignore-unmatch docs/listings.json docs/listings.csv
           git add data/listings.json.gz data/brands.json data/brand_lines.json 2>/dev/null || git add data/listings.json.gz
+          # fingerprint before the pull below: it must describe the files this build was made from
+          echo "key=site-data-$(git ls-files -s scraper.py data | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
           git diff --cached --quiet || git commit -m "Refresh products $(date -u +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase -X theirs   # in case files were uploaded while this ran
           git push
+
+      - name: Save site data for the next push (after a refresh)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.commit.outputs.key }}
+          path: |
+            docs/products.json
+            docs/products-first.json
+            docs/luxe.json
+            docs/luxe-first.json
+            docs/brands.json
+            docs/crafts.json
 
       - name: Attach spreadsheet of all products (download from this run's page)
         if: github.event_name != 'push'

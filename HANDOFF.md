@@ -158,3 +158,9 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 - GA4 property "saubag.in" belongs to office@saubag.in (not the personal Gmail accounts). ID is in site_config.json; the website and the app share it.
 - Events are in docs/js/app.js: app_open, app_installed, view_item_list (category/brand/craft opened), search, filter_<name>, sort_used, compare_open, select_item (click to a brand).
   Never send names, phone numbers or emails to it (matters once D's logins exist).
+
+## Publishing speed (A, 25 Dec)
+- `refresh.yml` keeps a saved build of the site data, keyed by a fingerprint of `scraper.py` + `data/`.
+  A push that changes neither (design, text, HANDOFF) reuses it; any change to them rebuilds as before (~15 min).
+- So push design changes separately from `scraper.py`/`data/` changes. If `scraper.py` ever reads a new input outside
+  `data/`, add that file to both `git ls-files -s` lines in `refresh.yml`, or pushes will reuse old data.
