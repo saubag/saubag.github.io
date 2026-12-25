@@ -2192,33 +2192,47 @@ def main():
         write_out(renormalise(previous), args.out)
         return
 
-    f = Fetcher()
-    rows, failed = [], []
-    for cfg in SOURCES:
-        print(f"[{cfg['source']}]")
-        got = []
+    # 25 Dec: brands are scraped 8 at a time (each with its own Fetcher, so the
+    # 1.5s pause between requests to the same site stays). One at a time took ~2.5h.
+    def scrape_one(cfg):
+        fx = Fetcher()
+        got, log = [], [f"[{cfg['source']}]"]
         try:
             if cfg["type"] == "shopify":
-                got = scrape_shopify(f, cfg)
+                got = scrape_shopify(fx, cfg)
             elif cfg["type"] == "zlaata":
-                got = scrape_zlaata(f, cfg)
+                got = scrape_zlaata(fx, cfg)
             elif cfg["type"] == "woocommerce":
-                got = scrape_woocommerce(f, cfg)
+                got = scrape_woocommerce(fx, cfg)
         except Exception as e:  # keep going if one site fails
-            print(f"  FAILED: {e}", file=sys.stderr)
+            log.append(f"  FAILED: {e}")
         prices = sorted(r["price"] for r in got if r.get("price"))
         if prices and prices[len(prices) // 2] < 300:
             # e.g. a store priced in US dollars: ₹45 would be wrong, so drop it
-            print(f"  SKIPPED: median price {prices[len(prices) // 2]} looks like a non-rupee store")
+            log.append(f"  SKIPPED: median price {prices[len(prices) // 2]} looks like a non-rupee store")
             got = []
+        failed_here = False
         if not got:
             # Site failed or returned nothing: keep its last good data
             # so the website never suddenly loses a whole brand.
             got = renormalise([r for r in previous if r["source"] == cfg["source"]])
             if got:
-                print(f"  keeping {len(got)} products from the last good run")
-            failed.append(cfg["source"])
+                log.append(f"  keeping {len(got)} products from the last good run")
+            failed_here = True
+        else:
+            log.append(f"  {len(got)} products")
+        print("\n".join(log))
+        return got, failed_here
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(scrape_one, SOURCES))  # keeps SOURCES order
+    rows, failed = [], []
+    for cfg, (got, failed_here) in zip(SOURCES, results):
         rows += got
+        if failed_here:
+            failed.append(cfg["source"])
+    f = Fetcher()
 
     if not rows:
         print("No products at all - not overwriting the output.", file=sys.stderr)
