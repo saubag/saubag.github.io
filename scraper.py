@@ -1889,8 +1889,8 @@ def place_other(r):
                 return cat
     if ptype.strip().lower() != "add" and _PHOTO:  # "Vneck Dalim Jamdani Set": no garment word, so the likelier photo label places it
         res = _PHOTO.get(_img_key(r.get("image") or ""))
-        if res and res[1] >= 0.5 and res[0] in _PHOTO_CAT and not _HOME.search(f"{title} {ptype}") and not re.search(
-                r"\b(fall|pico|payment|voucher|appointment|accessory)\b", f"{title} {ptype}", re.I):
+        if res and res[1] >= 0.5 and res[0] in _PHOTO_CAT and res[0] != "Footwear" and not _HOME.search(f"{title} {ptype}") and not re.search(
+                r"\b(fall|pico|payment|voucher|appointment|accessory|art\s+prints?|wood|bath\s?mats?|mats?|mirrors?)\b", f"{title} {ptype}", re.I):
             return _PHOTO_CAT[res[0]]
     return "Home & gifts"
 
