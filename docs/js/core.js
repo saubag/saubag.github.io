@@ -4,7 +4,7 @@
 ------------------------------------------------------------------- */
 const SITE_NAME = "saubag";
 // Order the categories appear in the filter (must match the scraper's names)
-const CATEGORY_ORDER = ["Kurta sets", "Unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Bottoms",
+const CATEGORY_ORDER = ["Kurta sets", "Fabrics & unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Bottoms",
   "Lehengas", "Sarees", "Jackets & overlays", "Nightwear & loungewear", "Accessories", "Other"];
 const PAGE_SIZE = 48;
 // When you get affiliate links, wrap product URLs here, e.g.
@@ -222,7 +222,7 @@ function route() {
     const fromLink = brand || [...params.keys()].length;
     if (fromLink) {
       st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {}; st.price = "all"; st.disc = 0; st.q = ""; $("q").value = "";
-      for (const c of params.getAll("cat")) st.cats.add(c);
+      for (const c of params.getAll("cat")) st.cats.add(c === "Fabrics" || c === "Unstitched suits" ? "Fabrics & unstitched suits" : c);  // merged 25 Dec
       for (const b of params.getAll("brand")) st.brands.add(b);
       if (brand) st.brands.add(brand.n);
       for (const a of params.getAll("a")) { const k = a.indexOf(":"); if (k > 0) (st.attr[a.slice(0, k)] || (st.attr[a.slice(0, k)] = new Set())).add(a.slice(k + 1)); }

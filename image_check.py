@@ -18,7 +18,7 @@ from PIL import Image
 MAX_NEW = int(os.environ.get("MAX_NEW", "120000"))
 GENDER_CACHE = "data/image_gender.json.gz"   # image url -> [p_man, p_woman, p_no_person]
 # every in-stock product in these categories gets the man/woman check
-GENDER_CATS = {"Kurta sets", "Unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Lehengas", "Sarees",
+GENDER_CATS = {"Kurta sets", "Fabrics & unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Lehengas", "Sarees",
                "Jackets & overlays", "Dupattas", "Nightwear & loungewear", "Other"}
 GENDER = {
     "man": ["a photo of a man wearing clothes", "a male model posing", "a man wearing a kurta", "a bearded man"],
@@ -66,7 +66,7 @@ ACCESSORY = {"Jewellery", "Bag", "Footwear", "Dupatta / stole"}
 # rule category -> photo labels that count as agreeing
 AGREE = {
     "Kurta sets": {"Kurta set", "Kurta", "Co-ord set", "Fabric", "Dupatta / stole"},
-    "Unstitched suits": {"Kurta set", "Kurta", "Fabric", "Dupatta / stole"},
+    "Fabrics & unstitched suits": {"Kurta set", "Kurta", "Fabric", "Dupatta / stole", "Saree"},
     "Kurtas": {"Kurta", "Kurta set", "Dress", "Top"},
     "Co-ord sets": {"Co-ord set", "Kurta set", "Top", "Bottom"},
     "Dresses": {"Dress", "Kurta", "Kurta set", "Lehenga"},
@@ -80,7 +80,6 @@ AGREE = {
     "Pants": {"Bottom", "Co-ord set"},
     "Skirts": {"Bottom", "Lehenga", "Co-ord set"},
     "Dupattas": {"Dupatta / stole", "Fabric", "Saree"},
-    "Fabrics": {"Fabric", "Dupatta / stole", "Saree"},
     "Jewellery": {"Jewellery"},
     "Bags": {"Bag"},
     "Footwear": {"Footwear"},

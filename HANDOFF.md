@@ -136,3 +136,8 @@ Garima's decisions: Luxe = designer labels + a price floor; Luxe products show O
 - GARIMA'S RULE (told before, repeated 25 Dec): the photo check must ACT, never only report. Its flags get fixed in the rules or in the data the same day.
   Flags left after 25 Dec are photo mistakes (dupattas on models read as kurta sets, skirts as tops): on 8,000 disagreements the title rules beat the photo on every pair.
 - "Other" is emptied by `place_other`: clothes sorted (polos, frocks, pavadais...), furniture / food / stationery / services hidden. Only swimwear and activewear stay there until Garima decides.
+
+## Fabrics + unstitched suits merged; Accessories clean-up (B, 25 Dec, Garima)
+- One category "Fabrics & unstitched suits". Type filter (`utype`) keeps Unstitched suits / Fabrics apart. Old ?cat=Fabrics links still work (core.js).
+- "Tie & Dye", "Side Tie", "Safa Skirt Set", "... with Belt" are clothes: necktie/turban words only count when no garment is named (`_no_name_words`, `accessory_is_clothing`).
+- Accessories tile photo: always a hair accessory or belt (`tileOk` in layout.js).

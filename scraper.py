@@ -409,8 +409,8 @@ SOURCES = [
 # Matched against the product title first, then the brand's product type,
 # then its tags. Edit the word lists to fix any product in the wrong place.
 # ---------------------------------------------------------------------------
-CATEGORIES = ["Kurta sets", "Unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts",
-              "Pants", "Skirts", "Lehengas", "Sarees", "Jackets & overlays", "Dupattas", "Fabrics", "Footwear", "Jewellery", "Bags",
+CATEGORIES = ["Kurta sets", "Fabrics & unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts",
+              "Pants", "Skirts", "Lehengas", "Sarees", "Jackets & overlays", "Dupattas", "Footwear", "Jewellery", "Bags",
               "Nightwear & loungewear", "Menswear", "Kidswear", "Innerwear", "Home & gifts", "Accessories", "Other"]
 # Still detected (so kids/men pieces don't land in Kurtas etc.) but never
 # saved or shown on the site.
@@ -511,6 +511,22 @@ _INNERWEAR = _R(r"\binner\s?wear\b|\bbras?\b|\bbrassieres?\b|\bbralettes?\b|\bsh
 _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpathani\b|\bachkans?\b|\bjodhpuri\b|"
                   r"\bbandh\s?galas?\b|\bturbans?\b|\bpagri\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bkirpans?\b|\bgatra\b|"
                   r"\bnihang\b|\bchola\b|\bfor\s+him\b|\bgroom\b|\bdulha\b|\bhis\s*(and|&|n)\s*hers?\b|\bnehru\s+jacket\b(?=.*\bmen\b)")
+# "Safa" / "Dastar" are also style names ("Safa Skirt Set", "Safa Muslin Kurti") and a side tie, tie-up or tie & dye is
+# not a necktie: these words only count when no garment is named next to them (25 Dec, clothes were landing in Accessories).
+_NAME_WORDS = _R(r"\b(safa|dastar|pagri|pagdi)\b")
+_NOT_NECKTIE = _R(r"\b(side|front|neck|shoulder|back|waist)[\s-]+ties?\b|\b(bow|hair)\s+ties?\b|\bties?\s*(&|and|n)?\s*-?\s*dye[ds]?\b|\btie[\s-]?ups?\b")
+
+
+def _names_garment(text):
+    return any(_G[k].search(text) for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dupatta", "dress", "jacket", "coord", "piece3", "night")) \
+        or bool(re.search(r"\bfrocks?\b|\bpavadai\b|\bfabric\b|\bt-?shirts?\b", text, re.I))
+
+
+def _no_name_words(text):
+    rest = _NAME_WORDS.sub(" ", text)
+    return rest if rest != text and _names_garment(rest) else text
+
+
 _BABY = _R(r"\bbaby\b(?!\s*(pink|blue|yellow|green|doll|lilac|peach))|\bnapp(y|ies)\b|\bnew\s?born\b|\bbibs?\b|\bjhabla\b|\boh\s+baby\b")
 # Baby care, not clothing (25 Dec: "3 Piece" nappies were showing as kurta sets once kids' wear came back)
 # Not a product to buy on its own (Garima's cheapest-first check, 25 Dec): test listings, add-on services, gift wrap, spare parts
@@ -708,7 +724,7 @@ def classify(title, product_type="", tags="", hint=None):
         rx = dict(_RULES)[cat]
         if rx.search(head):
             return cat
-    if _MEN_GARMENT.search(head):
+    if _MEN_GARMENT.search(_no_name_words(head)):
         return "Menswear"
     if _BABY.search(head):
         return "Kidswear"
@@ -1107,7 +1123,7 @@ ATTR_RULES["ntype"] = [  # Nightwear & loungewear: one type per product, first m
     ("Robes", r"robes?|kimono"),
     ("Lounge tops & tees", r"tees?\b|t-?shirts?|tops?\b|shirts?\b|camisoles?"),
 ]
-ATTR_LABELS_EXTRA = {"ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
+ATTR_LABELS_EXTRA = {"utype": "Type", "ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
                      "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
 _OTHERS_GROUPS = ("jtype", "atype", "hair", "belt", "hat")  # nothing matched -> "Others"
 
@@ -1119,6 +1135,7 @@ ATTR_RULES["closure"] = [
     ("Drawstring", r"draw[\s-]?strings?|naa?das?\b|tie[\s-]?up\s+waist"),
     ("Slip-on / elasticated", r"slip[\s-]?on|pull[\s-]?on|elastic\w*"),
 ]
+ATTR_RULES["utype"] = [(v, r"(?!x)x") for v in ("Unstitched suits", "Fabrics")]  # set in write_out
 ATTR_RULES["items"] = [(v, r"(?!x)x") for v in ("1 item", "2 items", "3 items", "4 or more items")]  # counted by n_items()
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
 _RULE_VALUES = {g: {v for v, _ in rules} for g, rules in ATTR_RULES.items()}
@@ -1127,7 +1144,7 @@ _FIRST_ONLY = ("ntype", "jtype", "earring", "atype", "hair", "belt", "hat")  # o
 # Which groups are shown / computed for which categories
 GROUPS_FOR = {
     "Kurta sets": ["work", "print", "stitch", "items", "topfab", "botfab", "dupfab", "sleeve", "neck", "silhouette", "bottom", "closure", "dupatta", "occasion"],
-    "Unstitched suits": ["work", "print", "items", "topfab", "botfab", "dupfab", "occasion"],
+    "Fabrics & unstitched suits": ["utype", "work", "print", "items", "fabric", "topfab", "botfab", "dupfab", "occasion"],
     "Kurtas": ["work", "print", "stitch", "items", "topfab", "sleeve", "neck", "silhouette", "occasion"],
     "Co-ord sets": ["work", "print", "stitch", "items", "topfab", "botfab", "sleeve", "neck", "bottom", "closure", "occasion"],
     "Dresses": ["work", "print", "stitch", "items", "fabric", "sleeve", "neck", "occasion"],
@@ -1138,7 +1155,6 @@ GROUPS_FOR = {
     "Skirts": ["work", "print", "stitch", "items", "botfab", "closure"],
     "Jackets & overlays": ["work", "print", "stitch", "items", "topfab", "sleeve", "occasion"],
     "Dupattas": ["items", "fabric", "work", "print"],
-    "Fabrics": ["fabric", "print"],
     "Nightwear & loungewear": ["ntype", "stitch", "items", "topfab", "botfab", "sleeve", "closure", "print"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
     "Accessories": ["atype", "hair", "belt", "hat"],
@@ -1237,7 +1253,7 @@ def n_items(r, desc_n=None):
     n = n_stated(title) or desc_n
     if not n:
         parts = {m.lastgroup for m in _PART.finditer(title)}
-        if cat in ("Kurta sets", "Unstitched suits"):
+        if cat == "Kurta sets" or r.get("utype") == "Unstitched suits":
             n = 3 if "dupfab" in parts else 2 if "botfab" in parts and "topfab" in parts else None
         elif cat == "Co-ord sets":
             n = 3 if "dupfab" in parts else 2
@@ -1302,6 +1318,11 @@ def product_attrs(r):
     jtype = atype = None
     cat, tfab = r.get("category"), None
     for g in groups:
+        if g == "utype":
+            out += [f"utype:{r['utype']}"] if r.get("utype") else []
+            continue
+        if cat == FABRIC_CAT and (g == "fabric") == (r.get("utype") == UNSTITCHED) and g in ("fabric", "topfab", "botfab", "dupfab", "items"):
+            continue  # loose fabric: one Fabric value; suits: fabric per part and number of items
         if g == "items":
             n = n_items(r, int(from_desc["n"][0]) if from_desc.get("n") else None)
             out += [f"items:{n}"] if n else []
@@ -1418,7 +1439,7 @@ CRAFT_NAME.update({i: n for i, n, _ in CRAFT_BUCKETS})
 CRAFT_NAME[NOT_SPECIFIED[0]] = NOT_SPECIFIED[1]
 CRAFT_ORDER = [CRAFT_NAME[i] for i in CRAFT_NAME]
 # Only these categories get crafts (tiles, craft pages, Others). Bottoms, jackets, accessories etc. stay out.
-CRAFT_CATEGORIES = {"Kurtas", "Kurta sets", "Unstitched suits", "Sarees", "Co-ord sets", "Dresses", "Tops & shirts", "Lehengas"}
+CRAFT_CATEGORIES = {"Kurtas", "Kurta sets", "Fabrics & unstitched suits", "Sarees", "Co-ord sets", "Dresses", "Tops & shirts", "Lehengas"}
 CRAFT_OVERRIDES_FILE = "data/craft_overrides.json"
 CRAFT_INFO_FILE = "data/crafts.json"
 
@@ -1445,7 +1466,7 @@ def product_crafts(r):
     global _OVERRIDES
     if _OVERRIDES is None:
         _OVERRIDES = {k: v for k, v in _load_json(CRAFT_OVERRIDES_FILE, {}).items() if not k.startswith("_")}
-    if r.get("category") not in CRAFT_CATEGORIES:
+    if r.get("category") not in CRAFT_CATEGORIES or r.get("utype") == "Fabrics":
         return []
     text = NOISE.sub(" ", f"{r.get('title', '')} ; {r.get('product_type', '')}")
     ids = match_crafts(text)
@@ -1800,7 +1821,7 @@ def placed_from_description_or_photo(r):
                 _PHOTO = {_img_key(k): v for k, v in json.load(fh).items()}
         except (OSError, ValueError):
             _PHOTO = {}
-    desc = next((x[4:] for x in (r.get("desc_attrs") or "").split("|") if x.startswith("cat:") and x[4:] in CATEGORIES), None)
+    desc = next((x[4:] for x in (r.get("desc_attrs") or "").split("|") if x.startswith("cat:") and (x[4:] in CATEGORIES or x[4:] == "Fabrics")), None)
     res = _PHOTO.get(_img_key(r.get("image") or ""))
     if res and res[1] >= 0.9 and res[0] in _PHOTO_NOT_CLOTHES:
         return _PHOTO_NOT_CLOTHES[res[0]]  # 25 Dec: rings the photo knew at 100% were filed as kurta sets by their description
@@ -1856,6 +1877,30 @@ def item_from_type_or_photo(r):
     return None
 
 
+_SET_LAST = _R(r"\bsets?\b")
+
+
+def accessory_is_clothing(r):
+    """Clothes sold "with belt / bow tie / tassels" are not accessories: the brand's own type or the words before
+    "with" name the garment. Returns the garment category, or None for a real accessory."""
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    if re.search(r"(?i)\b(earr?ings?|jhumk[ai]s?|necklaces?|bracelets?|chokers?)\b", title) and not re.search(r"(?i)\bhair\b", title):
+        return "Jewellery"  # "Bow Earrings"
+    if re.search(r"\bbelts?\W*$", title, re.I) and not re.search(r"\bwith\s+belts?\W*$", title, re.I):
+        return None  # "Afra - Belt" is the belt of the Afra set, "Ripple Metal Belt" is a belt whatever its type says
+    head = _NOT_NECKTIE.sub(" ", _no_name_words(re.split(r"(?i)\b(?:with|featuring|having)\b|&|\+", title)[0]))
+    for text in (ptype, head):
+        if text and _names_garment(text):
+            cat = _what(re.sub(r"(?i)\b(belts?|tassels?|bows?)\b", " ", text))
+            if cat in _CLOTHES:
+                return cat
+    if _FOOTWEAR.search(ptype):
+        return "Footwear"
+    if re.search(r"(?i)\bwith\b.*\b(belt|tassels?|bow)\b|\bskirt set\b", title) and _SET_LAST.search(f"{head} {ptype}"):
+        return "Co-ord sets"
+    return None
+
+
 # "Other" is emptied (25 Dec): clothes and accessories the main rules don't name go to their category; what is left
 # (furniture, food, stationery, crockery, service charges, demo listings) is not shown.
 _OTHER_RULES = [(_R(p), c) for p, c in (
@@ -1899,7 +1944,9 @@ def place_other(r):
 # UNSTITCHED (Garima, 25 Dec): unstitched suits and dress material are their own category, not Kurta sets.
 # Semi-stitched styles stay where they are (Stitching filter).
 # ---------------------------------------------------------------------------
+# 25 Dec: shown together with loose fabric as one category; `utype` (the "Type" filter) keeps the two apart.
 UNSTITCHED = "Unstitched suits"
+FABRIC_CAT = "Fabrics & unstitched suits"
 _UNST = _R(r"(?<!semi\s)(?<!semi-)\bun[\s-]?stitch\w*(?!\s+blouse)|\b(dress|suit|salwar|kurt[ai]|chudidar|churidar)\s?materials?\b|\bready\s?to\s?stitch\b")
 _SEMI = _R(r"\bsemi[\s-]*(un)?stitch")
 
@@ -1933,8 +1980,11 @@ def garment_for(r):
         return "Home & gifts"
     if re.search(r"\b(dupattas?|stoles?|shawls?)\s+for\s+", head, re.I):
         return "Dupattas"  # "Men's Silk Dupatta for Kurta/Sherwani/Achkan"
+    if re.search(r"\btuxedos?\b", head, re.I):
+        return "Jackets & overlays"  # with the sherwanis and bandhgalas
+    plain = _NOT_NECKTIE.sub(" ", _no_name_words(head))
     for rx, cat in _MEN_SPECIAL:
-        if rx.search(head):
+        if rx.search(plain) and not (cat == "Accessories" and _names_garment(re.sub(r"(?i)\bfabric\b", " ", r.get("product_type") or ""))):
             return cat
     for text in (r.get("title"), r.get("product_type"), r.get("tags")):
         cat = _what(re.sub(r"(?i)\b(kids?|boys?|girls?|men'?s|mens|gents|baby|infants?|toddlers?)\b", " ", text or ""))
@@ -2014,8 +2064,13 @@ def write_out(rows, out):
             r["category"] = item_from_type_or_photo(r) or photo_says_not_clothes(r) or r["category"]
             if r["category"] == "Other":
                 r["category"] = place_other(r)
+            if r["category"] == "Accessories":
+                r["category"] = accessory_is_clothing(r) or r["category"]
             if is_unstitched(r):
                 r["category"] = UNSTITCHED
+        r.pop("utype", None)
+        if r["category"] in ("Fabrics", UNSTITCHED):
+            r["utype"], r["category"] = r["category"], FABRIC_CAT
         if r["category"] in EXCLUDED_CATEGORIES or r["source"] in REMOVED_SOURCES:
             continue
         if re.fullmatch(r"\W*add[- ]?ons?\W*", r.get("product_type") or "", re.I) and (r.get("price") or 0) < 2000 and not ov:
@@ -2138,7 +2193,7 @@ LUXE_SOURCES = {
     "Shantanu & Nikhil", "Torani", "Varun Bahl", "Itrh", "Aisha Rao", "Punit Balana", "Gaurav Gupta",
 }
 # Garima, 25 Dec: price floors per category; every other category gets into Luxe by label only.
-LUXE_MIN_PRICE = {"Kurtas": 25000, "Kurta sets": 25000, "Unstitched suits": 25000, "Sarees": 100000, "Lehengas": 300000}
+LUXE_MIN_PRICE = {"Kurtas": 25000, "Kurta sets": 25000, "Fabrics & unstitched suits": 25000, "Sarees": 100000, "Lehengas": 300000}
 # Garima: Luxe products show ONLY in the Luxe section. Keep False until chat A's Luxe page
 # is live (else designer pieces vanish from the site with nowhere to show); then set True.
 LUXE_SEPARATE = True
@@ -2147,7 +2202,7 @@ LUXE_SEPARATE = True
 def is_luxe(r):
     if r.get("source") in LUXE_SOURCES:
         return True
-    floor = LUXE_MIN_PRICE.get(r.get("category"))
+    floor = None if r.get("utype") == "Fabrics" else LUXE_MIN_PRICE.get(r.get("category"))
     return floor is not None and (r.get("price") or 0) >= floor
 
 

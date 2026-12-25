@@ -51,7 +51,7 @@ const FEATURED_CRAFTS = [["work", "Chikankari"], ["print", "Hand block print"], 
   ["work", "Mirror work"], ["print", "Ajrakh"], ["print", "Ikat"], ["work", "Zari & zardozi"], ["print", "Woven & jacquard"], ["print", "Hand painted"]];
 const NOT_CLOTHES = new Set(["Accessories", "Other"]);
 // same categories as the Shop category filter (scraper.py CATEGORIES, minus hidden ones and "Other")
-const HOME_CATS = ["Kurta sets", "Kurtas", "Unstitched suits", "Co-ord sets", "Sarees", "Lehengas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Dupattas", "Fabrics", "Jewellery", "Footwear", "Bags", "Jackets & overlays", "Nightwear & loungewear", "Accessories"];
+const HOME_CATS = ["Kurta sets", "Kurtas", "Fabrics & unstitched suits", "Co-ord sets", "Sarees", "Lehengas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Dupattas", "Jewellery", "Footwear", "Bags", "Jackets & overlays", "Nightwear & loungewear", "Accessories"];
 const CAT_LABEL = {};
 const catLabel = c => CAT_LABEL[c] || c;
 const BUDGETS = [["u1000", "Under", "₹1,000"], ["1000", "₹1,000 –", "₹1,999"], ["2000", "₹2,000 –", "₹2,999"], ["3000", "From", "₹3,000"]];
@@ -59,6 +59,8 @@ const imgTag = (src, alt = "") => src ? `<img src="${esc(safeUrl(imgUrl(src)))}"
 const shopLink = q => "#/shop" + (q ? "?" + new URLSearchParams(q).toString() : "");
 const nf = n => n.toLocaleString("en-IN");
 
+// Accessories tile: a hair accessory or belt, never an unsorted item (it showed earrings)
+const tileOk = p => p.category !== "Accessories" || (p.A.atype || []).some(v => v === "Hair accessories" || v === "Belts");
 function pickImg(test, used) {
   for (const p of ALL) if (p.inStock && p.image && !used.has(p.image) && test(p)) { used.add(p.image); return p; }
   return null;
@@ -109,7 +111,7 @@ function renderHome() {
   // believable discounts only: source data has test items, ₹1-5 promo add-ons and inflated MRPs
   const realDeal = p => p.disc > 0 && p.disc <= 80 && p.price >= 499;
   const mx = {}; for (const p of inStock) if (realDeal(p) && p.disc > (mx[p.category] || 0)) mx[p.category] = p.disc;
-  $("hcats").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c, used);
+  $("hcats").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c && tileOk(q), used);
     return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b><span>${rn(cc[c])} styles</span></span></a>`; }).join("");
   renderThumbs(cc, used);
   $("hcrafts").innerHTML = FEATURED_CRAFTS.map(([g, v]) => {
