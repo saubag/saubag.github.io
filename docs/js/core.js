@@ -20,7 +20,8 @@ const COLOUR_HEX = {
 /* ------------------------------------------------------------------ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";  // shown until a photo's address arrives
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : String(u || "").startsWith("wait:") ? BLANK_IMG : "#";
 const rs = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const split = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 
@@ -66,6 +67,155 @@ function parseCompact(d) {
   });
 }
 
+/* ---------------- small data files (workstream E, 25 Dec; made by split_data.py) ----------------
+   The phone loads one compact list of every in-stock style (price, brand, category, colours, sizes, details), so filters,
+   counts and sorting cover the whole site. Names, links and photos arrive in batches of 100, only for styles on screen.
+   A Style looks like the plain product object the rest of the code expects. Reading .title/.url/.image/.vers of one that
+   hasn't arrived gives a blank and notes it in NEED; hydrate() then fetches those and redraws.
+   So: never read those four fields in a loop over ALL. Use findUrl() to find a style by link. */
+const BLOCK = 100, NEED = new Set(), BY_URL = new Map();
+let DV = "", IDX = null, OUT = null, OUT_LOADING = null, HITS = {};
+class Style {
+  constructor(X, k) { this.X = X; this.k = k; }
+  get i() { return this.X.base + this.k; }
+  get source() { return this.X.d.sources[this.X.d.s[this.k]].n; }
+  get price() { return this.X.d.p[this.k]; }
+  get mrp() { return this.X.d.m[this.k] || this.price; }
+  get disc() { const m = this.X.d.m[this.k], p = this.price; return m > p ? Math.round((m - p) / m * 100) : 0; }
+  get category() { return this.X.d.cats[this.X.d.combos[this.X.d.a[this.k]][0]]; }
+  get A() { return this.X.groups(this.X.d.a[this.k]); }
+  get colours() { return this.X.colours(this.X.d.c[this.k]); }
+  get colour() { return this.colours[0]; }
+  get sizes() { return this.X.sizes(this.X.d.z[this.k]); }
+  get inStock() { return this.X.side === "i"; }
+  get D() { const d = this.X.det.get(this.k); if (!d) NEED.add(this); return d; }
+  get title() { const d = this.D; return d ? d.title : ""; }
+  get url() { const d = this.D; return d ? d.url : ""; }
+  get image() { const d = this.D; return d ? d.image : "wait:" + this.i; }
+  get vers() { const d = this.D; return d ? d.vers : []; }
+}
+function makeList(d, side, base) {
+  const X = { d, side, base, det: new Map(), at: new Int32Array(d.s.length), blocks: {} };
+  const AT = d.attrs.map(a => { const k = a.indexOf(":"); return [a.slice(0, k), a.slice(k + 1)]; });
+  const g = [], c = [], z = new Map(), same = new Map(), used = {};
+  const share = a => { const k = a.join("|"); if (!same.has(k)) same.set(k, a); return same.get(k); };
+  X.groups = n => { if (!g[n]) { g[n] = attrGroups(d.combos[n].slice(1), AT); for (const k in g[n]) g[n][k] = share(g[n][k]); } return g[n]; };
+  X.colours = n => c[n] || (c[n] = [...new Set(d.cols[n].map(k => d.colours[k] || "Other"))]);
+  X.sizes = m => { if (!z.has(m)) z.set(m, d.sizes.filter((_, k) => m & (1 << k))); return z.get(m); };
+  // place of each style inside its category = which batch its name and photo are in
+  d.a.forEach((a, k) => { const cat = d.combos[a][0]; X.at[k] = used[cat] = (used[cat] ?? -1) + 1; });
+  X.list = d.s.map((_, k) => new Style(X, k));
+  return X;
+}
+const getJson = (u, opts) => fetch(u, opts).then(r => r.ok ? r.json() : null).catch(() => null);
+let RELOADING = null;
+async function part(name) {   // one small file; if the site was refreshed meanwhile, switch to the new list
+  const v = DV, d = await getJson(`d/${v}/${name}`);
+  if (d || !navigator.onLine) return d;
+  const now = await getJson("d/now.json", { cache: "no-cache" });
+  if (now && now.v !== v && !RELOADING) RELOADING = loadIndex(now).finally(() => { RELOADING = null; });
+  return null;
+}
+function loadDetails(styles) {
+  const jobs = new Map();
+  for (const p of styles) {
+    const X = p.X, cat = X.d.combos[X.d.a[p.k]][0], name = `${cat}-${Math.floor(X.at[p.k] / BLOCK)}`, key = X.side + name;
+    if (!jobs.has(key)) jobs.set(key, { X, name, ps: [] });
+    jobs.get(key).ps.push(p);
+    if (jobs.size >= 150) break;
+  }
+  return Promise.all([...jobs.values()].map(async ({ X, name, ps }) => {
+    const rows = await (X.blocks[name] || (X.blocks[name] = part(`${X.side}/${name}.json`)));
+    if (!rows) { delete X.blocks[name]; return; }
+    for (const p of ps) {
+      if (X.det.has(p.k)) continue;
+      const [title, url, image, vs] = rows[X.at[p.k] % BLOCK], b = X.d.sources[X.d.s[p.k]].b, full = u => u.startsWith("http") ? u : b + u;
+      X.det.set(p.k, { title, url: full(url), image: imgUrl(image),
+        vers: (vs || []).map(([vc, vu, vi, vst]) => ({ colour: X.d.colours[vc] || "Other", url: full(vu), image: imgUrl(vi), inStock: vst === 1 })) });
+      BY_URL.set(full(url), p);
+    }
+  }));
+}
+// Fetch what the last drawing was missing, then draw again
+function hydrate(redraw, tries = 6) {
+  if (!NEED.size || !tries) { NEED.clear(); return; }
+  const want = [...NEED]; NEED.clear();
+  loadDetails(want).then(() => { if (want.some(p => p.X.det.has(p.k))) redraw(tries - 1); });
+}
+function drawHome(tries = 6) { NEED.clear(); renderHome(); hydrate(t => { if (VIEW === "home") drawHome(t); }, tries); }
+const findUrl = url => IDX && MODE === "main" ? BY_URL.get(url) : ALL.find(p => p.url === url);
+let CRC = null;
+function crc32(s) {
+  CRC = CRC || Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  let c = -1; for (const b of new TextEncoder().encode(s)) c = CRC[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+}
+async function lookUp(url) {   // saved Compare pick -> today's style
+  if (BY_URL.has(url)) return BY_URL.get(url);
+  const h = crc32(url), t = await part(`u/${(h & 255).toString(16).padStart(2, "0")}.json`), i = t ? t[h] : undefined;
+  if (i === undefined) return null;
+  if (i >= IDX.list.length) await loadOut();
+  const p = MAIN[i]; if (!p) return null;
+  await loadDetails([p]);
+  return p.X.det.has(p.k) && p.url === url ? p : null;
+}
+function loadOut() {   // out-of-stock styles: only when "in stock only" is unticked or a saved pick sold out
+  return OUT_LOADING || (OUT_LOADING = part("out.json").then(d => {
+    if (!d) { OUT_LOADING = null; return; }
+    OUT = makeList(d, "o", IDX.list.length);
+    MAIN = IDX.list.concat(OUT.list);
+    if (MODE === "main") { ALL = MAIN; BY_I = MAIN; }
+  }));
+}
+const searchWords = q => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const WORDS = {};   // words used in product names, loaded on the first search
+async function wordHits(side, w, base, hit) {   // styles whose name has w anywhere in a word, same as a plain text search
+  const dir = `w${side}`, key = DV + dir, list = await (WORDS[key] || (WORDS[key] = part(`${dir}/words.json`)));
+  if (!list) { delete WORDS[key]; return; }
+  const files = new Set();
+  for (const t of list) if (t.includes(w)) files.add(/^[a-z0-9]{2}/.test(t) ? t.slice(0, 2) : "_");
+  const parts = await Promise.all((files.size > 40 ? ["all"] : [...files]).map(f => part(`${dir}/${f}.json`)));
+  for (const t of parts) for (const k in t || {}) if (k.includes(w)) { let n = base; for (const x of t[k]) hit.add(n += x); }
+}
+async function loadWord(w) {
+  const hit = new Set();
+  await Promise.all([wordHits("i", w, 0, hit), OUT && wordHits("o", w, IDX.list.length, hit)]);
+  // brand, category, colour and detail names: match anywhere in the name
+  const fields = X => { const h = s => s.toLowerCase().includes(w), d = X.d;
+    return { s: d.sources.map(s => h(s.n)), c: d.cats.map(h), l: d.colours.map(h), a: d.attrs.map(x => h(x.slice(x.indexOf(":") + 1))) }; };
+  const f = fields(IDX);
+  return p => { if (hit.has(p.i)) return true; const d = p.X.d, m = d.combos[d.a[p.k]];
+    if (f.s[d.s[p.k]] || f.c[m[0]] || f.l[d.cols[d.c[p.k]][0]]) return true;
+    for (let k = 1; k < m.length; k++) if (f.a[m[k]]) return true;
+    return "others".includes(w) && !!p.A.craft && p.A.craft.includes("Others"); };
+}
+// false = still loading what this search/filter needs; `again` runs once it's here
+function dataReady(again) {
+  if (!IDX || MODE !== "main") return true;
+  if (!st.stock && !OUT) { loadOut().then(() => { if (OUT) { HITS = {}; again(); } }); return false; }
+  const missing = searchWords(st.q).filter(w => !HITS[w]);
+  if (!missing.length) return true;
+  const q = st.q;
+  Promise.all(missing.map(async w => { const f = await loadWord(w); HITS[w] = f; })).then(() => { if (st.q === q) again(); });
+  return false;
+}
+function textMatch() {   // test for the words in the search box
+  if (!IDX || MODE !== "main") { const ws = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean); return ws.length ? p => ws.every(w => p.q.includes(w)) : null; }
+  const fs = searchWords(st.q).map(w => HITS[w]).filter(Boolean);
+  return fs.length ? p => fs.every(f => f(p)) : null;
+}
+let START = null;
+async function loadIndex(now) {
+  const d = await getJson(`d/${now.v}/in.json`);
+  if (!d) return false;
+  DV = now.v; OUT = null; OUT_LOADING = null; HITS = {}; BY_URL.clear(); NEED.clear();
+  META = { labels: d.attr_labels || {}, order: d.attr_order || {}, groupsFor: d.groups_for || {} };
+  IDX = makeList(d, "i", 0);
+  START(IDX.list);
+  showUpdated(now.updated);
+  return true;
+}
+
 function showUpdated(u) {
   if (u) $("updated").textContent = "Last updated " + new Date(u).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) + ". ";
 }
@@ -74,7 +224,7 @@ async function load() {
   $("filters").innerHTML = FILTERS_HTML;
   $("logo").textContent = SITE_NAME;
   const opts = { cache: "no-cache" };  // reuse the browser's copy unless the file changed
-  const full = fetch("products.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
+  const nowP = getJson("d/now.json", opts);
   try {
     const bd = await fetch("brands.json", opts).then(r => r.ok ? r.json() : null);
     if (bd) { BRANDS = bd.brands; BRAND_BY = Object.fromEntries(BRANDS.map(b => [b.slug, b])); }
@@ -89,10 +239,11 @@ async function load() {
       window.addEventListener("hashchange", route);
       route();
     } else if (MODE === "luxe") {}
-    else if (VIEW === "home") renderHome();
+    else if (VIEW === "home") drawHome();
     else if (VIEW === "shop") render();
     cmpRestore();
   };
+  START = start;
   try {
     // 1) small first part: shows products straight away
     const first = await fetch("products-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -102,7 +253,9 @@ async function load() {
       if (first.total > first.p.length) $("loading").hidden = false;
     }
     // 2) everything
-    const d = await full;
+    const now = await nowP;
+    if (now && await loadIndex(now)) { $("loading").hidden = true; return; }
+    const d = now ? null : await getJson("products.json", opts);   // local docs/ without the small files
     if (d) { start(parseCompact(d)); showUpdated(d.updated); }
     else if (!started) throw new Error("no product file");
   } catch (e) {
@@ -143,6 +296,16 @@ function cmpSave() { try { localStorage.setItem(CMP_KEY, JSON.stringify([...CMP.
 function cmpRestore() {
   let urls = [];
   try { urls = JSON.parse(localStorage.getItem(CMP_KEY) || "[]"); } catch (e) {}
+  if (IDX && MODE === "main") {
+    Promise.all(urls.slice(0, CMP_MAX).map(lookUp)).then(ps => {
+      if (MODE !== "main") return;
+      for (const p of ps) if (p && CMP.size < CMP_MAX) CMP.set(p.url, p);
+      cmpBar();
+    });
+    CMP = new Map([...CMP].filter(([u]) => urls.includes(u)));
+    cmpBar();
+    return;
+  }
   const byUrl = new Map(ALL.map(p => [p.url, p]));
   CMP = new Map(urls.filter(u => byUrl.has(u)).slice(0, CMP_MAX).map(u => [u, byUrl.get(u)]));
   cmpBar();
@@ -151,7 +314,7 @@ function cmpToggle(url) {
   if (CMP.has(url)) CMP.delete(url);
   else {
     if (CMP.size >= CMP_MAX) { cmpBar(`Up to ${CMP_MAX} styles. Remove one first.`); clearTimeout(cmpBar.t); cmpBar.t = setTimeout(() => cmpBar(), 3000); return; }
-    const p = ALL.find(x => x.url === url); if (p) CMP.set(url, p);
+    const p = url && findUrl(url); if (p) CMP.set(url, p);
   }
   cmpSave(); cmpBar();
   document.querySelectorAll(`.cmpbtn[data-cmp="${CSS.escape(url)}"]`).forEach(b => {
@@ -234,7 +397,7 @@ function route() {
     renderBrandHead(brand);
     render();
     if (luxe) document.title = `Luxe | ${SITE_NAME}`;
-  } else if (view === "home") { renderHome(); document.title = `${SITE_NAME} | India's ethnic-wear brands, in one place`; }
+  } else if (view === "home") { drawHome(); document.title = `${SITE_NAME} | India's ethnic-wear brands, in one place`; }
   else { renderBrandsPage(); document.title = `Brands | ${SITE_NAME}`; }
   if (route.last !== location.hash) window.scrollTo(0, 0);
   route.last = location.hash;

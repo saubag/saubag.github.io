@@ -54,7 +54,7 @@
     if (!a) return;
     const box = a.closest(".card, .gl-card"), text = q => box && box.querySelector(q) ? box.querySelector(q).textContent.trim() : "";
     const key = box ? box.querySelector(".cmpbtn") : a.parentElement.querySelector("[data-cmp]");
-    const p = key && typeof ALL !== "undefined" ? ALL.find(x => x.url === key.dataset.cmp) : null;
+    const p = key && typeof findUrl === "function" ? findUrl(key.dataset.cmp) : null;
     track("select_item", { items: [p ? { item_name: p.title.slice(0, 100), item_brand: p.source, item_category: p.category, price: p.price }
       : { item_name: text("h3, .gl-t").slice(0, 100), item_brand: text(".src, .gl-src") }] });
   });

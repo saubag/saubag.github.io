@@ -151,8 +151,7 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
    Option 1 (built 24 Dec): installable web app; Play Store = thin wrapper (Trusted Web Activity) that opens saubag.in.
    Option 2 (planned): Capacitor shell (Android + iPhone) with docs/ bundled inside and data read from saubag.in.
    Not server.url: Capacitor says it is not for production.
-   Before any store launch: products.json (503,526 styles, 140 MB, 32 MB zipped) loads in full on every phone;
-   measured 24 Dec on a simulated mid-range phone (4x slower CPU, 20 Mbps): 1.2 s to first 1,500 styles, 30 s and 767 MB memory for all.
+   Fixed 25 Dec: phones used to load every product (767 MB memory, 30 s). See "Product data in small files".
 
 ## Analytics (E, 25 Dec)
 - GA4 property "saubag.in" belongs to office@saubag.in (not the personal Gmail accounts). ID is in site_config.json; the website and the app share it.
@@ -164,3 +163,13 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
   A push that changes neither (design, text, HANDOFF) reuses it; any change to them rebuilds as before (~15 min).
 - So push design changes separately from `scraper.py`/`data/` changes. If `scraper.py` ever reads a new input outside
   `data/`, add that file to both `git ls-files -s` lines in `refresh.yml`, or pushes will reuse old data.
+
+## Product data in small files (E, 25 Dec) - read before touching core.js, filters.js or layout.js
+- golive.py calls split_data.py: docs/products.json is still built and used by golive.py / image_check.py, but it is NOT published.
+  Phones load d/<version>/in.json (codes for filters, counts, sort) and fetch names, links and photos in batches of 100 for what's on screen.
+- In core.js a product is a Style. Reading .title / .url / .image / .vers of one not on screen gives a blank and queues a download, so never read
+  those four in a loop over ALL. Test other fields first (see pickImg), use findUrl(url) to find a style, drawHome() instead of renderHome().
+- Search matches any part of a word, as before (word files wi/ and wo/). Luxe still loads luxe.json whole, only when Luxe opens.
+- Local docs/ without d/ still works from products.json. To test the real thing: python3 golive.py, then serve _site/.
+- docs/preview works with this. docs/preview-b/filters.js is an old copy of filters.js and does not: copy docs/js/filters.js over it before using it.
+

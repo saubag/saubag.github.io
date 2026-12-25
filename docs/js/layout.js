@@ -63,7 +63,8 @@ const nf = n => n.toLocaleString("en-IN");
 const tileOk = p => p.category !== "Accessories" || (!/earr?ing|jhumk|necklace|bracelet|choker|brooch|jewel/i.test(p.title) &&
   ((p.A.gender || ["Women"])[0] !== "Women" || (p.A.atype || []).some(v => v === "Hair accessories" || v === "Belts")));
 function pickImg(test, used) {
-  for (const p of ALL) if (p.inStock && p.image && !used.has(p.image) && test(p)) { used.add(p.image); return p; }
+  for (const p of ALL) if (p.inStock && test(p) && p.image && !used.has(p.image)) {  // test first: photos load on demand
+    used.add(p.image); return p; }
   return null;
 }
 function brandFacts(b) {

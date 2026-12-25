@@ -65,7 +65,7 @@ fetch("crafts.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).th
   CRAFT_BY_NAME = Object.fromEntries(CRAFTS.map(c => [c.name, c]));
   CRAFT_BY_ID = Object.fromEntries(CRAFTS.map(c => [c.id, c]));
   if (typeof VIEW !== "undefined" && VIEW === "shop" && ALL.length) render();
-  if (typeof VIEW !== "undefined" && VIEW === "home" && typeof renderHome === "function" && ALL.length) renderHome();
+  if (typeof VIEW !== "undefined" && VIEW === "home" && typeof renderHome === "function" && ALL.length) drawHome();
 }).catch(() => {});
 const craftLink = c => "#/shop?" + new URLSearchParams({ a: "craft:" + c.name }).toString();
 // "Others": clothing styles that aren't in any home craft tile. Bottoms, accessories, nightwear, Other stay out.
@@ -76,14 +76,13 @@ const OTHERS_INFO = { id: "others", name: OTHERS, family: "Other", bucket: false
 let TILE_SET = null;
 function tagOthers() {
   if (!CRAFTS.length) return;
+  if (tagOthers.done === ALL) return;
+  tagOthers.done = ALL;
   if (!TILE_SET) TILE_SET = new Set(CRAFTS.filter(c => !c.bucket && !c.virtual && c.in_stock >= CRAFT_MIN).map(c => c.name));
   for (const p of ALL) {
-    if (p._oth) continue;
-    p._oth = 1;
-    const cr = p.A.craft;
-    if (!cr || OTHERS_SKIP.has(p.category) || cr.some(v => TILE_SET.has(v))) continue;
-    cr.push(OTHERS);
-    p.q += " others";
+    const A = p.A, cr = A.craft;   // A is shared by styles with the same details, so make a new list instead of adding to it
+    if (!cr || cr.includes(OTHERS) || OTHERS_SKIP.has(p.category) || cr.some(v => TILE_SET.has(v))) continue;
+    A.craft = [...cr, OTHERS];
   }
 }
 // One craft picked -> show its write-up above the results
@@ -126,7 +125,7 @@ function bind() {
     render(); }, 150); });
   $("sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
   $("stock").addEventListener("change", e => { st.stock = e.target.checked; st.shown = PAGE_SIZE; render(); });
-  $("clear").addEventListener("click", () => { st.stock = true; $("stock").checked = true; st.sort = "rel"; $("sort").value = "rel"; resetFilters(); });
+  $("clear").addEventListener("click", () => { st.stock = true; $("stock").checked = true; st.sort = "rel"; $("sort").value = "rel"; resetFilters(); render(); });  // core.js has its own resetFilters(), which doesn't redraw
   $("more").querySelector("button").addEventListener("click", () => { st.shown += PAGE_SIZE; render(false); });
   $("ftoggle").addEventListener("click", () => {
     const open = $("filters").classList.toggle("open");
@@ -152,7 +151,7 @@ let LIST = [], COUNTS = {}, NOSIZE = new Set();
 function compute() {
   tagOthers();
   const priceOk = PRICE_BUCKETS.find(b => b.k === st.price).test;
-  const words = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const text = textMatch();
   const C = { category: {}, brand: {}, size: {}, colour: {}, attr: {} };
   const ag = Object.keys(st.attr);
   const addA = (g, p) => { const c = C.attr[g] || (C.attr[g] = {}); for (const v of (p.A[g] || [])) c[v] = (c[v] || 0) + 1; };
@@ -161,7 +160,7 @@ function compute() {
   const add = (g, v) => { C[g][v] = (C[g][v] || 0) + 1; };
   for (const p of ALL) {
     if (st.stock && !p.inStock) continue;
-    if (words.length && !words.every(w => p.q.includes(w))) continue;
+    if (text && !text(p)) continue;
     let fails = 0, failed = "";
     if (st.cats.size && !st.cats.has(p.category)) { fails++; failed = "category"; }
     if (st.brands.size && !st.brands.has(p.source)) { fails++; failed = "brand"; }
@@ -286,7 +285,7 @@ function tokens(p) {
   return p.tk;
 }
 const COLOUR_WORDS = new Set("black white off ivory cream beige brown red maroon pink orange yellow green blue navy purple grey gold silver multicolour multi peach mustard teal olive lilac lavender wine rust coral mint sage magenta fuchsia indigo turquoise".split(" "));
-function simScore(a, b) {
+function simScore(a, b, names = true) {
   let s = 0; const why = [];
   for (const g in SIM_W) {
     const x = a.A[g], y = b.A[g];
@@ -297,13 +296,30 @@ function simScore(a, b) {
   if (a.colour === b.colour && a.colour !== "Other") { s += 2; why.push(a.colour); }
   const r = Math.abs(Math.log(b.price / a.price));
   if (r < Math.LN2) s += 2 * (1 - r / Math.LN2);
+  if (!names) return [s, why];
   const ta = tokens(a), tb = tokens(b);
   if (ta.size && tb.size) { let n = 0; for (const w of ta) if (tb.has(w)) n++; s += 3 * n / (ta.size + tb.size - n); }
   return [s, why];
 }
-function similar(p) {
+async function similar(p) {
   const scored = [];
-  for (const q of ALL) {
+  let pool = ALL;
+  if (IDX && MODE === "main") {   // shortlist on details, colour and price, then fetch those names for the final ranking
+    const rough = [], n = {};
+    await loadDetails([p]);
+    const mine = [...tokens(p)], hits = await Promise.all(mine.map(async w => { const h = new Set(); await wordHits("i", w, 0, h); return h; }));   // which names share its words
+    for (const q of ALL) {
+      if (q === p || !q.inStock || q.category !== p.category) continue;
+      const id = q.i; let n = 0; for (const h of hits) if (h.has(id)) n++;
+      rough.push([simScore(p, q, false)[0] + (n ? 3 * n / (2 * mine.length - n) : 0), q]);
+    }
+    rough.sort((x, y) => y[0] - x[0]);
+    pool = [];
+    for (const [, q] of rough) { if ((n[q.source] || 0) >= 12) continue; n[q.source] = (n[q.source] || 0) + 1; pool.push(q); if (pool.length >= 150) break; }
+    await loadDetails([p, ...pool]);
+    pool = pool.filter(q => q.X.det.has(q.k));
+  }
+  for (const q of pool) {
     if (q === p || q.category !== p.category || !q.inStock || q.title === p.title) continue;
     const [sc, why] = simScore(p, q);
     if (sc > 2) scored.push([sc, q, why]);
@@ -318,17 +334,20 @@ function similar(p) {
   }
   return out;
 }
-function simOpen(i) {
+async function simOpen(i) {
   const p = BY_I[i]; if (!p) return;
   const tags = Object.entries(p.A).filter(([g]) => SIM_W[g] >= 1).map(([, v]) => v).flat();
   $("simtop").innerHTML = `${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<div><span class="src">${esc(p.source)}</span><div class="cname">${esc(p.title)}</div>
     <div class="why">${rs(p.price)} · ${esc(p.category)}${tags.length ? " · <b>" + tags.map(esc).join(", ") + "</b>" : ""}<br>Matched on category, craft details, colour, price and style words. In-stock styles only, up to ${SIM_PER_BRAND} per brand.</div></div>`;
-  const res = similar(p);
+  $("simgrid").innerHTML = '<p class="note">Finding similar styles…</p>';
+  if (!$("sim").open) $("sim").showModal();
+  simOpen.last = p;
+  const res = await similar(p);
+  if (simOpen.last !== p) return;
   $("simgrid").innerHTML = res.length
     ? res.map(([, q, why]) => card(q, why.length ? `<span class="match">Same: ${esc([...new Set(why)].slice(0, 3).join(", "))}</span>` : "")).join("")
     : '<p class="note">No close matches in stock right now.</p>';
   $("simgrid").scrollTop = 0;
-  if (!$("sim").open) $("sim").showModal();
 }
 function simBind() {
   for (const id of ["cards", "hnew", "simgrid"]) $(id).addEventListener("click", e => { const w = e.target.closest(".sw"); if (w) swatchPick(w); });
@@ -338,7 +357,9 @@ function simBind() {
   $("sim").addEventListener("click", e => { if (e.target === $("sim")) $("sim").close(); });
 }
 
-function render(recompute = true) {
+function render(recompute = true, tries = 6) {
+  if (recompute && !dataReady(() => { if (VIEW === "shop") render(); })) return;
+  NEED.clear();
   if (recompute) {
     compute();
     renderFilters();
@@ -360,6 +381,7 @@ function render(recompute = true) {
     : `<div class="empty"><p>Nothing matches these filters</p><button type="button" class="linkbtn" onclick="document.getElementById('clear').click()">Clear filters</button></div>`;
   $("cards").style.display = list.length ? "" : "block";
   $("more").hidden = list.length <= st.shown;
+  hydrate(t => { if (VIEW === "shop" && LIST === list) render(false, t); }, tries);
 }
 
 /* ---------------- home "Shop by craft" tiles (approved 4 Nov) ----------------

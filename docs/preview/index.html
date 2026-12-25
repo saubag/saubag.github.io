@@ -108,7 +108,7 @@
 
 <script>
 /* PREVIEW ONLY: data files live one folder up */
-(() => { const f = window.fetch; window.fetch = (u, o) => f(typeof u === "string" && /^(products[\w-]*|luxe[\w-]*|brands|crafts)\.json/.test(u) ? "../" + u : u, o); })();
+(() => { const f = window.fetch; window.fetch = (u, o) => f(typeof u === "string" && /^(products[\w-]*|luxe[\w-]*|brands|crafts)\.json|^d\//.test(u) ? "../" + u : u, o); })();
 </script>
 <script src="../js/filters.js"></script>
 <script src="layout.js"></script>

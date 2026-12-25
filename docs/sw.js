@@ -1,7 +1,7 @@
 /* App layer (workstream E): lets saubag install as an app and open without a connection.
    Network first for everything, so each website deploy reaches the app on its next open;
    the saved copy is used only when there is no connection.
-   products.json (all products, very large) is never saved here: offline shows products-first.json. */
+   The full product list (d/) is not saved here: offline shows products-first.json. */
 const CACHE = "saubag-app-1";
 const SHELL = ["./", "css/site.css", "css/filters.css", "css/golive.css", "js/filters.js", "js/layout.js", "js/core.js",
   "js/site-config.js", "js/golive.js", "js/app.js", "products-first.json", "brands.json", "crafts.json", "icons/icon-192.png"];

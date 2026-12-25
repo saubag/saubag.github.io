@@ -20,6 +20,7 @@ import sys
 from datetime import datetime
 from urllib.parse import quote
 
+import split_data
 from scraper import slugify
 
 SRC, OUT = "docs", "_site"
@@ -337,6 +338,9 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
+    n_files = split_data.build(d, OUT)          # small files for phones instead of one 140 MB file
+    os.remove(os.path.join(OUT, "products.json"))
+    print(f"golive: products split into {n_files} small files")
 
     live = [p for p in rows if p["stock"]]
     n_brands = len({p["source"] for p in rows} | luxe_only)
