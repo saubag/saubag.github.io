@@ -2249,7 +2249,7 @@ def write_out(rows, out):
                        if tagged_menswear(r.get("tags"), r.get("product_type"), r.get("title")))
     _KID_BRANDS.update(r.get("source") for r in rows
                        if r.get("category") == "Kidswear" or tagged_kidswear(r.get("tags"), r.get("sizes_all"), r.get("title")))
-    # remembered across runs: the saved record drops hidden rows, so a rebuild alone can't see them
+    # remembered across runs
     try:
         with open(BRAND_LINES, encoding="utf-8") as fh:
             saved = json.load(fh)
@@ -2260,13 +2260,16 @@ def write_out(rows, out):
     with open(BRAND_LINES, "w", encoding="utf-8") as fh:
         json.dump({"_readme": "Brands that also sell menswear / kidswear: only these lose products on the photo check alone.",
                    "menswear": sorted(_MEN_BRANDS), "kidswear": sorted(_KID_BRANDS)}, fh, indent=1)
+    hidden = []   # not on the site, but kept in the record: a rule fix can then bring them back without reading the brand again (25 Dec)
     for r in rows:  # never write the same product twice
-        if not settle(r):
-            continue
+        r.pop("hidden", None)
+        show = settle(r)
         key = (r["source"], str(r["product_id"]))
         if key not in seen:
             seen.add(key)
-            uniq.append(r)
+            if not show:
+                r["hidden"] = 1
+            (uniq if show else hidden).append(r)
     rows = uniq
     order = {c: i for i, c in enumerate(CATEGORIES)}
     rows = sorted(rows, key=lambda r: (r["source"], order.get(r["category"], 99)))
@@ -2277,13 +2280,13 @@ def write_out(rows, out):
         w.writerows(rows)
     # the scraper's own record, compressed (~12x smaller) so the repo stays small
     with gzip.open(out + ".json.gz", "wt", encoding="utf-8", compresslevel=9) as fh:
-        json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump(rows + hidden, fh, ensure_ascii=False, separators=(",", ":"))
     luxe = [r for r in rows if is_luxe(r)]
     main = [r for r in rows if not is_luxe(r)] if LUXE_SEPARATE else rows
     write_site_data(luxe, LUXE_DATA)  # Luxe first: this call also writes docs/crafts.json, which must end up from the main list
     write_site_data(main, SITE_DATA)
     write_brand_data(rows)
-    print(f"\n{len(rows)} products -> {out}.json.gz / {out}.csv")
+    print(f"\n{len(rows)} products on the site, {len(hidden)} kept hidden -> {out}.json.gz / {out}.csv")
     for src in sorted({r["source"] for r in rows}):
         mine = [r for r in rows if r["source"] == src]
         cats = {}

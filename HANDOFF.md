@@ -201,3 +201,4 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 - **Nothing clear in the name or type** (decor, art prints, furniture, "Champagne Beige"): goes under Other, not hidden (Garima, 25 Dec; `park_in_other()`).
   Things nobody can buy stay hidden (`_NOT_BUYABLE`: payment links, fees, tailoring extras, gift cards, banners), and entries with no price or photo.
 - **Refresh only some brands:** Actions > Refresh products > Run workflow > brands = "Fabindia, Tjori" (or `python scraper.py --brands "..."`). The rest keep their saved products.
+- **Hidden products stay in the record** since 25 Dec (`"hidden": 1`), so a rule fix brings them back on the next build. Before, every refresh dropped them for good.
