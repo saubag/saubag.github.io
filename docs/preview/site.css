@@ -505,3 +505,7 @@
   nav.top .tab { max-width: 160px; padding: 0 6px; }
   nav.top .tab[hidden] { display: none; }
   @media (max-width: 560px) { nav.top { gap: 2px; } nav.top .tab { font-size: 14px; } nav.top .luxe-tab { font-size: 16px; } }
+  /* header thumbnails: every name on one line, no overlaps; long names widen their own tile */
+  .thumbs { gap: 10px; }
+  .catnav .th { width: auto; min-width: 74px; padding: 0; border-radius: 0; font-size: 12px; white-space: nowrap; }
+  .catnav .th:hover { background: none; }
