@@ -20,25 +20,10 @@ const FILTERS_HTML = `
       <details class="fs" data-g="colour"><summary>Colour<span class="sel" hidden></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <fieldset class="fbody"><legend class="visually-hidden">Colour</legend><div class="pills" id="f-colour"></div></fieldset></details>
       <label class="opt stock"><input type="checkbox" id="stock" checked> In stock only</label>
+      <div class="fdone"><button type="button" id="fdone">Show results</button></div>
 `;
 
 const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "Free size"];
-const BUST = { 30: "XXS", 32: "XXS", 34: "XS", 36: "S", 38: "M", 40: "L", 42: "XL", 44: "XXL", 46: "3XL", 48: "4XL", 50: "5XL", 52: "6XL", 54: "7XL", 56: "8XL" };
-// "S (36)", "S - 36", "SMALL", "36" -> "S"; "Set of 3", "Unstitched" -> not a size
-function normSize(raw) {
-  const t = String(raw).toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
-  if (!t) return null;
-  if (/\bFREE\b|\bONE SIZE\b|\bFS\b|\bFREESIZE\b/.test(t)) return "Free size";
-  if (/\bSET\b|STITCH|\bYRS?\b|\bYEARS?\b|\bMONTHS?\b|\bKIDS?\b/.test(t)) return null;
-  let m = t.match(/\b([2-8])\s?XL\b/); if (m) return m[1] === "2" ? "XXL" : m[1] + "XL";
-  m = t.match(/\b(X{3,8})L\b/); if (m) return m[1].length + "XL";
-  const words = [[/\bXXL\b|\bXX L\b|\bDOUBLE XL\b/, "XXL"], [/\bXL\b|\bEXTRA LARGE\b|\bX LARGE\b/, "XL"], [/\bXXS\b/, "XXS"],
-    [/\bXS\b|\bEXTRA SMALL\b|\bX SMALL\b/, "XS"], [/\bS\b|\bSMALL\b/, "S"], [/\bM\b|\bMEDIUM\b/, "M"], [/\bL\b|\bLARGE\b/, "L"]];
-  for (const [rx, z] of words) if (rx.test(t)) return z;
-  m = t.match(/\b(\d{2})\b/); if (m && BUST[+m[1]]) return BUST[+m[1]];
-  return null;
-}
-const normSizes = list => [...new Set(list.map(normSize).filter(Boolean))].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
 const PRICE_BUCKETS = [
   { k: "all", label: "Any price", test: () => true },
   { k: "u1000", label: "Under ₹1,000", test: p => p.price < 1000 },
@@ -109,28 +94,29 @@ function renderCraftHead(list = []) {
   return c;
 }
 
-function sizeKey(z) { const i = SIZE_ORDER.indexOf(z); return i < 0 ? 999 : i; }
-
-function resetFilters() {
-  st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {};
-  st.price = "all"; st.disc = 0; st.q = ""; $("q").value = ""; st.bq = ""; st.shown = PAGE_SIZE;
-  render();
+// Phones: filters open as a full screen with a "Show results" button, not above the products
+function filterPanel(open) {
+  $("filters").classList.toggle("open", open);
+  $("ftoggle").setAttribute("aria-expanded", open);
+  document.documentElement.classList.toggle("noscroll", open);
+  document.querySelectorAll("header, footer, main .head, main .results, #bhead, #luxehead, #crafthead, #cmpbar").forEach(x => x.inert = open);
+  if (open) $("fdone").focus({ preventScroll: true });
 }
 
 function bind() {
   let t;
   $("q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => {
     st.q = e.target.value; st.shown = PAGE_SIZE;
-    if (VIEW !== "shop") { history.replaceState(null, "", "#/shop"); route.last = "#/shop"; VIEW = "shop"; ["home", "brands"].forEach(v => $("view-" + v).hidden = true); $("view-shop").hidden = false; renderBrandHead(null); }
+    if (VIEW !== "shop") { const q = st.q; resetFilters(); st.q = q; $("q").value = e.target.value; history.replaceState(null, "", "#/shop"); route.last = "#/shop"; VIEW = "shop"; ["home", "brands"].forEach(v => $("view-" + v).hidden = true); $("view-shop").hidden = false; renderBrandHead(null); }
     render(); }, 150); });
   $("sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
   $("stock").addEventListener("change", e => { st.stock = e.target.checked; st.shown = PAGE_SIZE; render(); });
-  $("clear").addEventListener("click", () => { st.stock = true; $("stock").checked = true; st.sort = "rel"; $("sort").value = "rel"; resetFilters(); render(); });  // core.js has its own resetFilters(), which doesn't redraw
+  $("clear").addEventListener("click", () => { st.stock = true; $("stock").checked = true; st.sort = "rel"; $("sort").value = "rel"; resetFilters(); render(); });
   $("more").querySelector("button").addEventListener("click", () => { st.shown += PAGE_SIZE; render(false); });
-  $("ftoggle").addEventListener("click", () => {
-    const open = $("filters").classList.toggle("open");
-    $("ftoggle").setAttribute("aria-expanded", open);
-  });
+  $("ftoggle").addEventListener("click", () => filterPanel(!$("filters").classList.contains("open")));
+  $("fdone").addEventListener("click", () => { filterPanel(false); $("ftoggle").focus(); window.scrollTo(0, 0); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $("filters").classList.contains("open")) { filterPanel(false); $("ftoggle").focus(); } });
+  matchMedia("(max-width: 860px)").addEventListener("change", () => filterPanel(false));
   $("bq").addEventListener("input", e => { st.bq = e.target.value; renderBrands(); });
   $("bmore").addEventListener("click", () => { st.allBrands = !st.allBrands; renderBrands(); });
   $("filters").addEventListener("change", e => {
@@ -254,6 +240,7 @@ function renderAttrs() {
 
 function renderFilters() {
   const C = COUNTS;
+  const a = document.activeElement, at = a && a.name && $("filters").contains(a) ? [a.name, a.value] : null;   // ticked box: gets focus back below
   renderAttrs();
   $("f-cat").innerHTML = shownKeys(C.category, st.cats, CATEGORY_ORDER).map(c => opt("checkbox", "category", c, c, C.category[c] || 0, st.cats.has(c))).join("");
   renderBrands();
@@ -270,6 +257,8 @@ function renderFilters() {
   $("clear").hidden = !active;
   $("clear").textContent = `Clear all (${active})`;
   $("ftoggle").textContent = active ? `Filters (${active})` : "Filters";
+  $("fdone").textContent = LIST.length ? `Show ${LIST.length.toLocaleString("en-IN")} ${LIST.length === 1 ? "style" : "styles"}` : "No styles match";
+  if (at && document.activeElement !== a) { const b = [...$("filters").querySelectorAll("input")].find(x => x.name === at[0] && x.value === at[1]); if (b) b.focus({ preventScroll: true }); }
 }
 
 /* ---------------- similar styles ---------------- */
@@ -307,7 +296,7 @@ async function similar(p) {
   if (IDX && MODE === "main") {   // shortlist on details, colour and price, then fetch those names for the final ranking
     const rough = [], n = {};
     await loadDetails([p]);
-    const mine = [...tokens(p)], hits = await Promise.all(mine.map(async w => { const h = new Set(); await wordHits("i", w, 0, h); return h; }));   // which names share its words
+    const mine = [...tokens(p)], hits = await Promise.all(mine.map(async w => { const h = new Set(); await wordHits("i", [w], t => t === w, 0, h); return h; }));   // which names share its words
     for (const q of ALL) {
       if (q === p || !q.inStock || q.category !== p.category) continue;
       const id = q.i; let n = 0; for (const h of hits) if (h.has(id)) n++;
@@ -358,6 +347,10 @@ function simBind() {
 }
 
 function render(recompute = true, tries = 6) {
+  if (MODE === "luxe" && !LUXE) {   // the designer list is on its way
+    $("title").textContent = "Luxe"; $("sub").textContent = LUXE_FAILED ? "Couldn't load Luxe. Check your connection and open it again." : "Loading designer styles…";
+    LIST = []; $("cards").innerHTML = ""; $("more").hidden = true; return;
+  }
   if (recompute && !dataReady(() => { if (VIEW === "shop") render(); })) return;
   NEED.clear();
   if (recompute) {
@@ -375,7 +368,8 @@ function render(recompute = true, tries = 6) {
   $("title").textContent = label;
   document.title = `${label} | ${SITE_NAME}`;
   const nb = new Set(list.map(p => p.source)).size;
-  $("sub").textContent = `${list.length.toLocaleString("en-IN")} ${list.length === 1 ? "style" : "styles"} from ${nb} ${nb === 1 ? "brand" : "brands"}`;
+  const sub = `${list.length.toLocaleString("en-IN")} ${list.length === 1 ? "style" : "styles"} from ${nb} ${nb === 1 ? "brand" : "brands"}`;
+  if ($("sub").textContent !== sub) $("sub").textContent = sub;   // read out by screen readers when it changes
   $("cards").innerHTML = list.length
     ? list.slice(0, st.shown).map(p => card(p)).join("")
     : `<div class="empty"><p>Nothing matches these filters</p><button type="button" class="linkbtn" onclick="document.getElementById('clear').click()">Clear filters</button></div>`;
@@ -383,23 +377,3 @@ function render(recompute = true, tries = 6) {
   $("more").hidden = list.length <= st.shown;
   hydrate(t => { if (VIEW === "shop" && LIST === list) render(false, t); }, tries);
 }
-
-/* ---------------- home "Shop by craft" tiles (approved 4 Nov) ----------------
-   Every craft with 20+ in-stock styles, biggest first, each linking to its craft page.
-   renderHome() lives in layout.js (workstream A); this wraps it once all scripts have loaded.
-   A can move this into renderHome() later and delete this block. */
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof renderHome !== "function") return;
-  const base = renderHome;
-  renderHome = function () {
-    base();
-    if (!CRAFTS.length) return;
-    const used = new Set();
-    tagOthers();
-    const list = CRAFTS.filter(c => !c.bucket && !c.virtual && c.in_stock >= CRAFT_MIN).sort((a, b) => b.in_stock - a.in_stock);
-    OTHERS_INFO.in_stock = ALL.reduce((n, p) => n + (p.inStock && p.A.craft && p.A.craft.includes(OTHERS) ? 1 : 0), 0);
-    const tile = (c, p) => `<a class="tile" href="${craftLink(c)}"><div class="ti">${p ? imgTag(p.image, "") : ""}</div><b>${esc(c.name)}</b><span>${nf(c.in_stock)} styles</span></a>`;
-    $("hcrafts").innerHTML = list.map(c => tile(c, pickImg(q => q.A.craft && q.A.craft.includes(c.name), used))).join("")
-      + (OTHERS_INFO.in_stock ? tile(OTHERS_INFO, pickImg(q => q.A.craft && q.A.craft.includes(OTHERS) && q.category === "Kurta sets", used)) : "");
-  };
-});

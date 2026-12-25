@@ -1,2 +1,10 @@
 _site/
 __pycache__/
+# product record: kept in the GitHub release "product-data", see HANDOFF.md
+data/listings.json.gz
+data/listings.csv
+# built by scraper.py
+docs/products*.json
+docs/luxe*.json
+docs/brands.json
+docs/crafts.json

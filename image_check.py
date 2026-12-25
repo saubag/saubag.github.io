@@ -1,7 +1,8 @@
 """Free image check (CLIP): what does each product PHOTO show?
 
 Runs on GitHub (see .github/workflows/image-check.yml), never on the site.
-Report only: it does not change categories. It writes
+The rules in scraper.py act on these results (photo_shows_man, photo_says_not_clothes, item_from_type_or_photo, place_other).
+This script writes
   data/image_checks.json.gz   image url -> [label, confidence, 2nd label, 2nd confidence, date]  (cache)
   data/image_review.csv       products where the photo disagrees with the title rules
   data/image_check_summary.md counts + how often photo and rules agree
@@ -61,7 +62,7 @@ LABELS = {
     "Turban": ["a turban"],
     "Text / chart": ["a size chart or text on a plain background"],
 }
-HIDE = {"Man", "Child", "Innerwear", "Home", "Turban"}
+HIDE = {"Innerwear", "Home"}   # men, kids and turbans are on the site since 25 Dec (Gender filter)
 ACCESSORY = {"Jewellery", "Bag", "Footwear", "Dupatta / stole"}
 # rule category -> photo labels that count as agreeing
 AGREE = {
@@ -71,12 +72,11 @@ AGREE = {
     "Co-ord sets": {"Co-ord set", "Kurta set", "Top", "Bottom"},
     "Dresses": {"Dress", "Kurta", "Kurta set", "Lehenga"},
     "Tops & shirts": {"Top", "Co-ord set", "Kurta"},
-    "Bottoms": {"Bottom", "Co-ord set", "Kurta set"},
     "Lehengas": {"Lehenga", "Dress", "Saree"},
     "Sarees": {"Saree", "Lehenga", "Fabric", "Dupatta / stole"},
     "Jackets & overlays": {"Jacket", "Kurta", "Co-ord set", "Top"},
     "Nightwear & loungewear": {"Co-ord set", "Top", "Bottom", "Dress"},  # kurta set / kurta photo = flag (25 Dec)
-    "Accessories": ACCESSORY | {"Fabric"},
+    "Accessories": ACCESSORY | {"Fabric", "Turban"},
     "Pants": {"Bottom", "Co-ord set"},
     "Skirts": {"Bottom", "Lehenga", "Co-ord set"},
     "Dupattas": {"Dupatta / stole", "Fabric", "Saree"},
@@ -86,7 +86,7 @@ AGREE = {
     "Other": set(),
 }
 FLOOR = {"Kurta sets": 400, "Co-ord sets": 400, "Kurtas": 250, "Dresses": 300, "Sarees": 300,
-         "Lehengas": 800, "Tops & shirts": 200, "Jackets & overlays": 300, "Bottoms": 200}
+         "Lehengas": 800, "Tops & shirts": 200, "Jackets & overlays": 300, "Pants": 200, "Skirts": 200}
 
 
 def small(url):
@@ -229,7 +229,7 @@ def main():
             flag = "photo shows something we hide"
         elif c == "Other" and conf >= 0.5:
             flag = "Other: photo suggests a category"
-        elif not ok and conf >= 0.6 and c not in ("Other",):
+        elif not ok and conf >= 0.6 and c != "Other" and lab not in ("Man", "Child", "Text / chart"):   # who wears it, not what it is
             flag = "photo disagrees with category"
         if flag:
             out.append([flag, src[r[0]], c, lab, conf, res[2], res[3], r[4], r[2], r[3], r[9]])

@@ -1,4 +1,4 @@
-name: Image check (free CLIP model, report only)
+name: Image check (free CLIP model)
 
 on:
   workflow_dispatch:
@@ -34,6 +34,9 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
           pip install open_clip_torch pillow requests beautifulsoup4
+      - name: Get the saved product record
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: .github/get-record.sh
       - name: Build product data
         run: python scraper.py --renormalise
       - name: Check images

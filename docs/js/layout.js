@@ -6,9 +6,9 @@ const ICON_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 // colour dots: the card's own colour first, then the other versions
 const SW_MAX = 6;
-function swatches(p) {
+function swatches(p, sel = 0) {
   const all = [{ colour: p.colour, url: p.url, image: p.image, inStock: p.inStock }, ...p.vers];
-  const dots = all.slice(0, SW_MAX).map((v, k) => `<button type="button" class="sw" data-p="${p.i}" data-v="${k}" aria-pressed="${k === 0}"
+  const dots = all.slice(0, SW_MAX).map((v, k) => `<button type="button" class="sw" data-p="${p.i}" data-v="${k}" aria-pressed="${k === sel}"
       aria-label="${esc(v.colour)}${v.inStock ? "" : " (out of stock)"}" title="${esc(v.colour)}${v.inStock ? "" : " – out of stock"}"
       style="background:${COLOUR_HEX[v.colour] || COLOUR_HEX.Other}"${v.inStock ? "" : ' data-oos="1"'}></button>`).join("");
   return `<div class="sws">${dots}<span>${all.length} colours</span></div>`;
@@ -24,21 +24,25 @@ function swatchPick(btn) {
 }
 
 function card(p, extra = "") {
-  const url = safeUrl(outLink(p.url, p));
+  // colour filter on: show the version in that colour, not the brand's first photo
+  const want = VIEW === "shop" && st.colours.size && !st.colours.has(p.colour) && !extra;
+  const k = want ? Math.max(p.vers.findIndex(v => st.colours.has(v.colour) && v.inStock), p.inStock ? -1 : p.vers.findIndex(v => st.colours.has(v.colour))) + 1 : 0;
+  const v = k ? p.vers[k - 1] : p, url = safeUrl(outLink(v.url, p)), old = BRAND_OLD[p.source];
   const on = CMP.has(p.url);
   return `<article class="card${p.inStock ? "" : " sold"}">
     <div class="media">
       <a class="img" href="${esc(url)}" target="_blank" rel="noopener sponsored" tabindex="-1" aria-hidden="true">
         <span class="ph">${esc(p.source)}</span>
-        ${p.image ? `<img src="${esc(safeUrl(p.image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+        ${v.image ? `<img src="${esc(safeUrl(v.image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
         ${p.inStock ? "" : '<span class="oos">Out of stock</span>'}
       </a>
       <button type="button" class="cmpbtn" data-cmp="${esc(p.url)}" aria-pressed="${on}" aria-label="${on ? "Remove from compare" : "Add to compare"}: ${esc(p.title)}">${on ? ICON_TICK : ICON_PLUS}<span>${on ? "Added" : "Compare"}</span></button>
     </div>
     <span class="src">${esc(p.source)}</span>
     <h3><a href="${esc(url)}" target="_blank" rel="noopener sponsored">${esc(p.title)}</a></h3>
-    ${p.vers && p.vers.length ? swatches(p) : ""}
+    ${p.vers && p.vers.length ? swatches(p, k) : ""}
     <div class="price"><strong>${rs(p.price)}</strong>${p.disc > 0 ? `<s>${rs(p.mrp)}</s><span class="off">${p.disc}% off</span>` : ""}</div>
+    ${old ? `<span class="match">Price last checked ${old}</span>` : ""}
     ${extra}
     <a class="go" href="${esc(url)}" target="_blank" rel="noopener sponsored">View on ${esc(p.source)}</a>
     <button type="button" class="simbtn" data-sim="${p.i}">Similar styles</button>
@@ -46,15 +50,11 @@ function card(p, extra = "") {
 }
 
 /* ---------------- home, brands, routing ---------------- */
-let BRANDS = [], BRAND_BY = {};
-const FEATURED_CRAFTS = [["work", "Chikankari"], ["print", "Hand block print"], ["print", "Bandhani & leheriya"], ["work", "Gota patti"],
-  ["work", "Mirror work"], ["print", "Ajrakh"], ["print", "Ikat"], ["work", "Zari & zardozi"], ["print", "Woven & jacquard"], ["print", "Hand painted"]];
-const NOT_CLOTHES = new Set(["Accessories", "Other"]);
+let BRANDS = [], BRAND_BY = {}, BRAND_OLD = {};   // BRAND_OLD: brands whose site couldn't be read for a week -> date of the last good read
 // same categories as the Shop category filter (scraper.py CATEGORIES, minus hidden ones and "Other")
 const HOME_CATS = ["Kurta sets", "Kurtas", "Fabrics & unstitched suits", "Co-ord sets", "Sarees", "Lehengas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Dupattas", "Jewellery", "Footwear", "Bags", "Jackets & overlays", "Nightwear & loungewear", "Accessories"];
 const CAT_LABEL = {};
 const catLabel = c => CAT_LABEL[c] || c;
-const BUDGETS = [["u1000", "Under", "₹1,000"], ["1000", "₹1,000 –", "₹1,999"], ["2000", "₹2,000 –", "₹2,999"], ["3000", "From", "₹3,000"]];
 const imgTag = (src, alt = "") => src ? `<img src="${esc(safeUrl(imgUrl(src)))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">` : "";
 const shopLink = q => "#/shop" + (q ? "?" + new URLSearchParams(q).toString() : "");
 const nf = n => n.toLocaleString("en-IN");
@@ -102,31 +102,33 @@ function brandCard(b) {
     </div></article>`;
 }
 
+let HOME_COUNTS = { list: null };
+function homeCounts() {   // one pass per product list, kept until the list changes
+  if (HOME_COUNTS.list !== ALL) {
+    const cc = {}; let n = 0;
+    for (const p of ALL) if (p.inStock) { n++; cc[p.category] = (cc[p.category] || 0) + 1; }
+    HOME_COUNTS = { list: ALL, cc, n };
+  }
+  return HOME_COUNTS;
+}
 function renderHome() {
-  const used = new Set();
-  const inStock = ALL.filter(p => p.inStock);
-  const nb = new Set(inStock.map(p => p.source)).size;
-  $("hstats").innerHTML = `<div><b>${rn(inStock.length)}</b><span>styles in stock</span></div><div><b>${nb}</b><span>brands</span></div><div><b>6 hrs</b><span>prices refreshed</span></div>`;
-
-  const cc = {}; for (const p of inStock) cc[p.category] = (cc[p.category] || 0) + 1;
+  const used = new Set(), { cc, n } = homeCounts();
+  const live = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock);
+  // totals are the whole site's from the first moment, not the first 1,500 styles'
+  $("hstats").innerHTML = `<div><b>${rn(NOW ? NOW.n + (NOW.lx || 0) : n)}</b><span>styles in stock</span></div><div><b>${live.length}</b><span>brands</span></div><div><b>Daily</b><span>price updates</span></div>`;
   renderSlides(cc, used);
-  // believable discounts only: source data has test items, ₹1-5 promo add-ons and inflated MRPs
-  const realDeal = p => p.disc > 0 && p.disc <= 80 && p.price >= 499;
-  const mx = {}; for (const p of inStock) if (realDeal(p) && p.disc > (mx[p.category] || 0)) mx[p.category] = p.disc;
   $("hcats").innerHTML = HOME_CATS.filter(c => cc[c] > 20).map(c => { const p = pickImg(q => q.category === c && tileOk(q), used);
-    return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b><span>${rn(cc[c])} styles</span></span></a>`; }).join("");
-  renderThumbs(cc, used);
-  $("hcrafts").innerHTML = FEATURED_CRAFTS.map(([g, v]) => {
-    const n = inStock.reduce((k, p) => k + (p.A[g] && p.A[g].includes(v) ? 1 : 0), 0);
-    if (n < 20) return "";
-    const p = pickImg(q => q.A[g] && q.A[g].includes(v) && (q.category === "Kurta sets" || q.category === "Kurtas" || q.category === "Sarees"), used);
-    return `<a class="tile" href="${shopLink({ a: g + ":" + v })}"><div class="ti">${p ? imgTag(p.image, "") : ""}</div><b>${esc(v.replace(" & ", " / "))}</b><span>${rn(n)} styles</span></a>`;
-  }).join("");
-  const feat = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 30);
-  $("hbrands").innerHTML = feat.map(b => `<a class="ltile" href="#/brand/${esc(b.slug)}" title="${esc(b.n)}">${b.logo
+    return `<a class="ctile" href="${shopLink({ cat: c })}">${p ? imgTag(p.image, "") : ""}<span class="cap"><b>${esc(catLabel(c))}</b>${PARTIAL ? "" : `<span>${rn(cc[c])} styles</span>`}</span></a>`; }).join("");
+  // crafts: photo, region, first line of the write-up (CRAFTS / craftLink / CRAFT_MIN come from filters.js)
+  const cused = new Set(), first = t => { const m = String(t || "").match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ""); };
+  $("hcrafts").innerHTML = CRAFTS.filter(c => !c.bucket && !c.virtual && c.blurb && c.in_stock >= CRAFT_MIN).sort((a, b) => b.in_stock - a.in_stock).map(c => {
+    const p = pickImg(q => q.A.craft && q.A.craft.includes(c.name), cused);
+    return `<a class="ccard" href="${craftLink(c)}"><span class="cimg">${p ? imgTag(p.image, "") : ""}</span><span class="cbody">
+      ${c.region ? `<small>${esc(c.region)}</small>` : ""}<b>${esc(c.name)}</b><span class="blurb">${esc(first(c.blurb))}</span><em>${rn(c.in_stock)} styles →</em></span></a>`; }).join("");
+  $("hbrands").innerHTML = live.slice(0, 30).map(b => `<a class="ltile" href="#/brand/${esc(b.slug)}" title="${esc(b.n)}">${b.logo
     ? `<img src="${esc(safeUrl(b.logo.startsWith("//") ? "https:" + b.logo : b.logo))}" alt="${esc(b.n)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">`
     : `<span>${esc(b.n)}</span>`}<small>${rn(b.in_stock)} styles</small></a>`).join("");
-  $("hbrandsub").textContent = BRANDS.length ? `${BRANDS.length} independent labels, from Jaipur block printers to Lucknow chikankari houses.` : "";
+  $("hbrandsub").textContent = live.length ? `${live.length} independent labels, from Jaipur block printers to Lucknow chikankari houses.` : "";
 }
 
 let AZ = "";
@@ -191,23 +193,15 @@ const LIGHT_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hid
   <radialGradient id="dglow"><stop offset="0" stop-color="#FFC247" stop-opacity=".6"/><stop offset="1" stop-color="#FFC247" stop-opacity="0"/></radialGradient></defs></svg>`;
 const LIGHTS_CARD = lightsSVG(420, 150, [[-6, -6, 34, 13]]);
 const LIGHTS = { hero: lightsSVG(1440, 180, [[24, 6, 60, 34], [6, 40, 52, 30]]), card: LIGHTS_CARD };
-const DIYA = `<svg class="diya" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="21" fill="url(#dglow)"/>
-  <path d="M22 9c4 6 5 10 0 15-5-5-4-9 0-15z" fill="url(#flame)"/><path d="M6 27h32c-2 8-9 12-16 12S8 35 6 27z" fill="#B4501E"/><path d="M6 27h32" stroke="#E8B54A" stroke-width="2"/></svg>`;
-const GARLAND = n => `<svg viewBox="0 0 22 ${n * 18 + 20}" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">` +
-  Array.from({ length: n }, (_, i) => `<circle cx="11" cy="${9 + i * 18}" r="8.5" fill="${i % 3 === 2 ? "#FFE08A" : "#F08A24"}"/><circle cx="11" cy="${9 + i * 18}" r="3" fill="${i % 3 === 2 ? "#E8B54A" : "#FFB347"}"/>`).join("") +
-  `<path d="M7 ${n * 18 + 2}h8l-4 10z" fill="#C08A2B"/></svg>`;
 function decorate(root = document) {
   root.querySelectorAll("[data-lights]").forEach(el => { if (!el.dataset.done) { el.innerHTML = LIGHTS[el.dataset.lights] || ""; el.dataset.done = 1; } });
 }
 document.body.insertAdjacentHTML("afterbegin", LIGHT_DEFS);
-(() => {
-  const hero = document.querySelector(".hero.festive");
-  decorate();
-})();
+decorate();
 
 /* ---------------- home banner: product photo slideshow ---------------- */
 const SLIDE_CATS = ["Kurta sets", "Sarees", "Lehengas", "Co-ord sets", "Dresses"];
-let slideTimer = null;
+let slideTimer = null, slidePaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function renderSlides(cc, used) {
   const el = $("hslides"); if (!el) return;
   const slides = SLIDE_CATS.filter(c => cc[c] > 20).map(c => {
@@ -216,76 +210,66 @@ function renderSlides(cc, used) {
     return { c, n: cc[c], ps };
   }).filter(s => s.ps.length === 3);
   if (!slides.length) { el.hidden = true; return; }
-  el.innerHTML = `<div class="track">${slides.map((s, i) => `<a class="slide" href="${shopLink({ cat: s.c })}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.c)}"${i ? ' aria-hidden="true" tabindex="-1"' : ""}>
+  el.innerHTML = `<div class="track">${slides.map((s, i) => `<a class="slide" href="${shopLink({ cat: s.c })}" aria-label="${esc(s.c)}, ${i + 1} of ${slides.length}"${i ? ' aria-hidden="true" tabindex="-1"' : ""}>
       <span class="pics">${s.ps.map(p => `<span class="pic">${imgTag(p.image, "")}<small>${esc(p.source)}</small></span>`).join("")}</span>
       <span class="cap"><b>${esc(s.c)}</b><span>${rn(s.n)} styles · Shop now →</span></span></a>`).join("")}</div>
     <button class="snav prev" type="button" aria-label="Previous slide">‹</button><button class="snav next" type="button" aria-label="Next slide">›</button>
-    <div class="dots">${slides.map((s, i) => `<button type="button" aria-label="Show ${esc(s.c)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>`;
+    <div class="dots"><button type="button" class="pause" aria-pressed="${slidePaused}" aria-label="Pause slideshow">${slidePaused ? "▶" : "❚❚"}</button>${slides.map((s, i) => `<button type="button" aria-label="Show ${esc(s.c)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>`;
   let cur = 0;
   const go = i => {
     cur = (i + slides.length) % slides.length;
     el.querySelector(".track").style.transform = `translateX(-${cur * 100}%)`;
     el.querySelectorAll(".slide").forEach((a, j) => { a.setAttribute("aria-hidden", j !== cur); a.tabIndex = j === cur ? 0 : -1; });
-    el.querySelectorAll(".dots button").forEach((d, j) => j === cur ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+    el.querySelectorAll(".dots button:not(.pause)").forEach((d, j) => j === cur ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
   };
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const play = () => { clearInterval(slideTimer); if (!still) slideTimer = setInterval(() => go(cur + 1), 5000); };
+  const play = () => { clearInterval(slideTimer); if (!slidePaused) slideTimer = setInterval(() => go(cur + 1), 5000); };
   el.querySelector(".prev").onclick = () => { go(cur - 1); play(); };
   el.querySelector(".next").onclick = () => { go(cur + 1); play(); };
-  el.querySelectorAll(".dots button").forEach((d, j) => d.onclick = () => { go(j); play(); });
+  el.querySelectorAll(".dots button:not(.pause)").forEach((d, j) => d.onclick = () => { go(j); play(); });
+  const pb = el.querySelector(".pause");
+  pb.onclick = () => { slidePaused = !slidePaused; pb.setAttribute("aria-pressed", slidePaused); pb.textContent = slidePaused ? "▶" : "❚❚"; play(); };
   el.onmouseenter = el.onfocusin = () => clearInterval(slideTimer);
   el.onmouseleave = play;
-  let x0 = null;
-  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  el.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+  let x0 = null;   // set, not added: Home redraws, and every extra listener made one swipe jump several slides
+  el.ontouchstart = e => { x0 = e.touches[0].clientX; };
+  el.ontouchend = e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; };
   play();
 }
-
-/* ---------------- home crafts as cards (photo, name, region, first lines of the write-up) ----------------
-   filters.js wraps renderHome() on DOMContentLoaded to draw craft circles; this wrapper is registered after it,
-   so it runs last and redraws #hcrafts as cards. Uses CRAFTS / craftLink / CRAFT_MIN from filters.js read-only. */
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof renderHome !== "function") return;
-  const base = renderHome;
-  renderHome = function () {
-    base();
-    if (typeof CRAFTS === "undefined" || !CRAFTS.length) return;
-    const used = new Set(), first = t => { const m = String(t || "").match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ""); };
-    const list = CRAFTS.filter(c => !c.bucket && !c.virtual && c.blurb && c.in_stock >= CRAFT_MIN).sort((a, b) => b.in_stock - a.in_stock);
-    $("hcrafts").innerHTML = list.map(c => { const p = pickImg(q => q.A.craft && q.A.craft.includes(c.name), used);
-      return `<a class="ccard" href="${craftLink(c)}"><span class="cimg">${p ? imgTag(p.image, "") : ""}</span><span class="cbody">
-        ${c.region ? `<small>${esc(c.region)}</small>` : ""}<b>${esc(c.name)}</b><span class="blurb">${esc(first(c.blurb))}</span><em>${rn(c.in_stock)} styles →</em></span></a>`; }).join("");
-  };
-});
 
 /* ---------------- header: Categories / Brands tabs with a thumbnail row (Myntra-style) ---------------- */
 // women-only categories never shown under Men, even if a product is mis-tagged
 const MEN_NOT = new Set(["Sarees", "Lehengas", "Dresses", "Skirts", "Dupattas", "Jewellery", "Co-ord sets", "Fabrics & unstitched suits"]);
-function renderThumbs(cc, used) {
-  const nav = $("catnav"); if (!nav) return;
-  // gender tabs (Women | Men | Kids): category counts per gender from the product data
+let HTAB = "g-Women";
+const genders = p => p.A.gender || ["Women"];
+async function drawHeader() {   // every page, from the main list, also while Luxe is open
+  const nav = $("catnav"), list = MAIN; if (!nav || !list.length) return;
   const G = ["Women", "Men", "Kids"], gc = Object.fromEntries(G.map(g => [g, {}])), gt = { Women: 0, Men: 0, Kids: 0 };
-  for (const p of ALL) { if (!p.inStock) continue; const g = (p.A.gender && p.A.gender[0]) || "Women"; if (!gc[g]) continue; gc[g][p.category] = (gc[g][p.category] || 0) + 1; gt[g]++; }
-  const panel = g => {
-    const any = pickImg(q => ((q.A.gender && q.A.gender[0]) || "Women") === g && !!q.image, used);
-    const cats = Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other" && !(g === "Men" && MEN_NOT.has(c))).sort((x, y) => {
-      const ix = HOME_CATS.indexOf(x), iy = HOME_CATS.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || gc[g][y] - gc[g][x]; });
-    return `<a class="th" href="${shopLink({ a: "gender:" + g })}"><span class="ti">${any ? imgTag(any.image, "") : ""}</span>All ${g.toLowerCase()}</a>` +
-      cats.map(c => { const p = pickImg(q => q.category === c && tileOk(q) && ((q.A.gender && q.A.gender[0]) || "Women") === g, used);
-        return `<a class="th" href="${shopLink({ cat: c, a: "gender:" + g })}"><span class="ti">${p ? imgTag(p.image, "") : ""}</span>${esc(catLabel(c))}</a>`; }).join("");
-  };
+  const cand = {};   // first few styles per gender + category: one becomes the photo
+  for (const p of list) { if (!p.inStock) continue; const c = p.category;
+    for (const g of genders(p)) { if (!gc[g]) continue; gt[g]++; const n = gc[g][c] = (gc[g][c] || 0) + 1;
+      if (n <= (c === "Accessories" ? 25 : 6)) (cand[g + c] || (cand[g + c] = [])).push(p); } }
+  const men = (g, c) => g === "Men" && MEN_NOT.has(c);
+  const cats = Object.fromEntries(G.map(g => [g, Object.keys(gc[g]).filter(c => gc[g][c] >= 5 && c !== "Other" && !men(g, c)).sort((x, y) => {
+    const ix = HOME_CATS.indexOf(x), iy = HOME_CATS.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || gc[g][y] - gc[g][x]; })]));
+  const need = G.flatMap(g => cats[g].flatMap(c => cand[g + c])).filter(p => p.X);
+  if (need.length) await loadDetails(need);
+  if (list !== MAIN) return;   // a newer list arrived and draws its own
+  const used = new Set(), pic = ps => { const p = (ps || []).find(q => tileOk(q) && q.image && !q.image.startsWith("wait:") && !used.has(q.image)); if (p) used.add(p.image); return p ? imgTag(p.image, "") : ""; };
+  const panel = g => `<a class="th" href="${shopLink({ a: "gender:" + g })}"><span class="ti">${pic(cand[g + (cats[g][0] || "")])}</span>All ${g.toLowerCase()}</a>` +
+    cats[g].map(c => `<a class="th" href="${shopLink({ cat: c, a: "gender:" + g })}"><span class="ti">${pic(cand[g + c])}</span>${esc(catLabel(c))}</a>`).join("");
   const brands = BRANDS.filter(b => b.in_stock > 0).sort((a, b) => b.in_stock - a.in_stock).slice(0, 40).map(b =>
       `<a class="th" href="#/brand/${esc(b.slug)}"><span class="ti logo-ti">${logoTag(b)}</span>${esc(b.n)}</a>`).join("") +
     `<a class="th" href="#/brands"><span class="ti more-ti">All</span>All brands</a>`;
-  nav.innerHTML = G.map((g, i) => `<div class="thumbs" data-panel="g-${g}"${i ? " hidden" : ""}>${panel(g)}</div>`).join("") +
-    `<div class="thumbs" data-panel="brands" hidden>${brands}</div>`;
+  nav.innerHTML = G.map(g => `<div class="thumbs" data-panel="g-${g}">${panel(g)}</div>`).join("") + `<div class="thumbs" data-panel="brands">${brands}</div>`;
   const tabs = document.querySelectorAll("nav.top .tab[data-tab]");
+  const show = () => {
+    tabs.forEach(x => x.setAttribute("aria-pressed", x.dataset.tab === HTAB));
+    nav.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== HTAB);
+  };
   tabs.forEach(t => {
     const g = t.dataset.tab.startsWith("g-") ? t.dataset.tab.slice(2) : null;
     t.hidden = !!g && g !== "Women" && !gt[g];
-    t.onclick = () => {
-      tabs.forEach(x => x.setAttribute("aria-pressed", x === t));
-      nav.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
-    };
+    t.onclick = () => { HTAB = t.dataset.tab; show(); if (nav.getBoundingClientRect().bottom < 120) window.scrollTo({ top: 0, behavior: "smooth" }); };
   });
+  show();
 }

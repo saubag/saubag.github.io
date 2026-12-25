@@ -7,12 +7,12 @@ Owner: Garima. Wants direct, list-format answers, tool-verified facts, no invent
 Show a preview/mockup BEFORE changing the live site's look.
 
 ## How it works
-- `scraper.py` – scrapes ~93 brands (Shopify /products.json, WooCommerce Store API, Zlaata HTML).
+- `scraper.py` – scrapes ~350 brands (Shopify /products.json, WooCommerce Store API, Zlaata HTML).
   Brand list = `SOURCES`. Adds categories, colours, sizes, Indian-wear attributes
   (work, print, fabric, shape, bottom, dupatta, neck, sleeve, occasion, stitching), groups colour versions.
-- `.github/workflows/refresh.yml` – every 6 h (and manual): scrape → save `data/listings.json.gz`,
+- `.github/workflows/refresh.yml` – every 6 h (and manual; about 3 runs a day really happen): scrape → save the product record (see "Saved product record"),
   `data/brands.json` (logo + About text, weekly) → build `docs/products.json`, `docs/brands.json` → deploy Pages.
-  A push runs `scraper.py --renormalise` only (no scraping, ~2 min).
+  A push runs `scraper.py --renormalise` only (no scraping, ~15 min; skipped when neither scraper.py nor data/ changed).
 - Site (vanilla JS, hash routes `#/`, `#/shop?...`, `#/brands`, `#/brand/<slug>`), split by owner:
 
 | File | Owner | What's in it |
@@ -31,21 +31,15 @@ Show a preview/mockup BEFORE changing the live site's look.
 
 ## Rules for every chat
 - `git pull` before editing, small commits, push to main. Edit only your own files (table above).
-- Test locally: `python3 scraper.py --renormalise` then serve `docs/` and check in a headless browser.
+- Test locally: get the product record (command below), `python3 scraper.py --renormalise`, `python3 golive.py`, then serve `_site/`.
+  Needs ~8 GB memory. For a design or text change you don't need any of this data: push and check saubag.in.
 
 ## Workstreams
 A. Design/layout – LIVE 4 Nov: Garima's palette (bg #FFFBFA, card #FFF, banner #FFF3F1, main #AA1D5F, gold #E69B0F,
    arch #3C05A3, text #24121A, soft #66505A, lines #E3D8F8; Cormorant Garamond + Manrope). Colours are the 9 vars at the top of
-   `css/site.css`; the rest derive from them. Festive banner = canvas option A artwork inlined in index.html (one arch, mandala, diyas, lights, garlands; no buttons);
-   brand cards = logo on off-white with lights. Banner copy "Light up your Diwali · Diwali 2026" is seasonal: swap after the festive period.
+   `css/site.css`; the rest derive from them. The Diwali banner is gone; its unused styles were removed 25 Dec.
    Design previews go in `docs/preview/` (own site.css + layout.js, loads shared files from ../, noindex) before changing live files.
-B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles in `similar()`; search is plain substring.
-   TODO (Garima, 25 Dec, asked in chat A): bring back men's and kids' wear with GENDER, Myntra-style.
-   Data (B): stop excluding "Menswear"/"Kidswear" in scraper.py; give every product a `gender` field = "Women" | "Men" | "Kids"
-   (keep the women's logic as today; men's/kids' pieces keep their own category, e.g. Kurtas, Kurta sets). Add a Gender filter
-   in Shop (shopLink param `g=Men` etc.) and a `gender` count per category in products-first.json so the home page can show tabs.
-   Tell chat A when it's in the data: A then adds Women | Men | Kids tabs in the header, each with its own category thumbnails.
-   Preview first, then ask Garima before going live.
+B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles in `similar()`; search: see "Central fix batch".
    TODO (Garima, 22 Nov, asked in chat A): every Shop filter must look like the Category filter – a collapsible
    dropdown (`<details class="fs" data-g=…><summary>Name <span class="sel">…</span> chevron</summary><fieldset class="fbody">…`).
    Applies to ALL groups (brand, price, colour, size, craft, fabric, occasion, discount and every attribute group).
@@ -53,44 +47,42 @@ B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles 
    She finds the current filter look "horrible". Build it in a preview first, then ask her before going live.
    23 Nov (B): built in docs/preview-b (https://saubag.github.io/preview-b/): every section closed except Category,
    summary shows the picked value (one) or "N selected" (several), incl. Price/Discount labels. Waiting for Garima's OK;
-   going live = copy docs/preview-b/filters.js + filters.css over docs/js/filters.js + docs/css/filters.css.
-   4 Nov: Kidswear, Menswear, Style Union, Kisah, Kalpraag removed (EXCLUDED_CATEGORIES / REMOVED_SOURCES); styles whose
-   own tags say exactly "Men"/"Menswear" (no women tag) are dropped too (tagged_menswear).
+   DON'T copy docs/preview-b/filters.js over the live file: it is an old copy without Gender, stitching, part fabrics and the small data files.
+   Removed brands: Style Union, Hunar Hatti (REMOVED_SOURCES). Men's and kids' wear are shown, see "Gender".
    Crafts: fixed ids in CRAFT_RULES (scraper.py); every clothing style gets 1+ crafts or exactly one bucket
    (Embroidered/Printed/Solid/Not specified). Title + type first, description only if the title names none.
    No brand tags, no brand-wide defaults (Garima: check every style). "Bandhani print" etc. -> Printed (other).
    Hand fixes: data/craft_overrides.json. Write-ups: data/crafts.json (casual, <=100 words, sourced) -> docs/crafts.json.
    Craft pages = #/shop?a=craft:<Name>; craft pages need 20+ in-stock styles.
-   22 Nov: product identification rewritten (_what() in scraper.py): blocks first (Innerwear, men's garments, baby,
-   Home & gifts – all hidden via EXCLUDED_CATEGORIES), then category from garment words (saree add-ons, saree blouses,
+   22 Nov: product identification rewritten (_what() in scraper.py): blocks first (Innerwear, Home & gifts: hidden via
+   EXCLUDED_CATEGORIES; men's and kids' garments: gender), then category from garment words (saree add-ons, saree blouses,
    multipacks, kurta set = kurta/suit + bottom/dupatta or dress material, co-ord = top + bottom, no kurta).
-   Kids: "kidswear" word, brand tags (kids-only, Boys, or kids-tagged with no adult size) -> hidden.
+   Kids: "kidswear" word, brand tags (kids-only, Boys, or kids-tagged with no adult size) -> gender Kids.
    Hand fixes: data/category_overrides.json {url: category}. Per-brand "keep" regex in SOURCES (Sikh Accessories: phulkari only).
    C: add brands by the section Garima sends (use "keep"), and check the new brand's category mix before it goes live.
    22 Nov CATEGORY NAMES (exact strings in products.json; A: use these in HOME_CATS / menus):
    "Kurta sets", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts", "Lehengas", "Sarees",
-   "Jackets & overlays", "Dupattas", "Fabrics", "Footwear", "Jewellery", "Bags", "Nightwear & loungewear", "Accessories", "Other".
+   "Jackets & overlays", "Dupattas", "Fabrics & unstitched suits", "Footwear", "Jewellery", "Bags", "Nightwear & loungewear", "Accessories", "Other".
    "Bottoms" no longer exists (split into Pants / Skirts). Dupattas = dupattas, stoles, shawls, phulkari baghs.
-   Bags = bags, potlis, clutches, wallets, pouches, slings, laptop sleeves. Accessories = hair, bows, neck warmers, belts, caps/hats, spectacle cases etc. Hidden: Kidswear, Menswear, Innerwear, Home & gifts (incl. rakhis,
-   beauty, decor, promo freebies, test listings). core.js CATEGORY_ORDER (shared) still lacks the new names, so the
-   filter lists them last: A + B to agree and update it to the order above.
+   Bags = bags, potlis, clutches, wallets, pouches, slings, laptop sleeves. Accessories = hair, bows, neck warmers, belts, caps/hats, spectacle cases etc. Hidden: Innerwear, Home & gifts (incl. rakhis,
+   beauty, decor, promo freebies, test listings). core.js CATEGORY_ORDER has all of them.
    17 Dec ACCESSORIES (C, scraper.py): Type (atype) split finer - Sunglasses, Spectacle cases & pouches, Spectacle chains &
    lanyards, Keychains, Bag charms, Socks & stockings, Gloves. New second-level groups, only on products of that Type:
    "hair" (Hair accessory: Scrunchies, Rubber bands & ties, Claw clips, Hair clips, Hairbands & headbands, Bows, Hair pins &
    bun sticks, Gajras & hair flowers, Parandis, Hair jewellery & chains), "belt" (Belt style), "hat" (Hat style).
    They reach the filter panel through groups_for / attr_labels in products.json; filters.js needs no change.
    Other -> placed by description first line ("cat:" in desc_attrs, from next scrape) then photo >= 90% (image check cache).
-   Men by photo: data/image_gender.json.gz (man/woman/no person per photo); >= 85% man and title not "women" -> hidden.
+   Men by photo: data/image_gender.json.gz (man/woman/no person per photo); >= 85% man and title not "women" -> gender Men.
    Image check: image_check.py + .github/workflows/image-check.yml (free CLIP, daily) ->
    data/image_review.csv, data/image_check_summary.md.
    6 Nov: crafts only for CRAFT_CATEGORIES (Kurtas, Kurta sets, Sarees, Co-ord sets, Dresses, Tops & shirts, Lehengas).
    LIVE 4 Nov (Garima approved): craft pages, grouped Craft filter (replaces Work/Print groups), 36 home craft tiles.
-   Home tiles are set by a DOMContentLoaded wrapper of renderHome() at the end of js/filters.js; workstream A may
-   move it into renderHome() in layout.js and delete that block. docs/preview-b/ = B's preview folder for next changes.
+   Home craft tiles are drawn once, in renderHome() (layout.js).
 C. Going live – custom domain saubag.in (Hostinger suggested; needs 4 A records 185.199.108-111.153 + CNAME www,
-   `docs/CNAME`, Enforce HTTPS), affiliate links via `outLink()` in index.html (Cuelinks/vCommission/Shopify Collabs),
+   `docs/CNAME`, Enforce HTTPS), affiliate links in `site_config.json` (Cuelinks/vCommission/Shopify Collabs),
    About/privacy/disclosure/takedown pages, SEO pages + sitemap, analytics.
-   Failing brands: Koskii, Nishorama, Aarke, Ensemble, Aramya, Soch, Garden Vareli, Global Desi (blocked/not Shopify);
+   Brands with no products (25 Dec): Koskii, Shobitam, Kalki Fashion, Aarke, Trendia, Ensemble, Aramya, Soch, Global Desi, Calmna, Gaatha,
+   Gulbhahar, Odhni, Fabcurate, G3+, House of Mist.
    Shobitam, Kalki (non-INR prices); Cilory (unsupported).
 D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user accounts, saved phone numbers (with consent),
    wishlist synced across devices, notifications (price drop / back in stock; WhatsApp, SMS, email, app push).
@@ -169,7 +161,24 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
   Phones load d/<version>/in.json (codes for filters, counts, sort) and fetch names, links and photos in batches of 100 for what's on screen.
 - In core.js a product is a Style. Reading .title / .url / .image / .vers of one not on screen gives a blank and queues a download, so never read
   those four in a loop over ALL. Test other fields first (see pickImg), use findUrl(url) to find a style, drawHome() instead of renderHome().
-- Search matches any part of a word, as before (word files wi/ and wo/). Luxe still loads luxe.json whole, only when Luxe opens.
+- Search uses the word files wi/ and wo/ (rules: "Central fix batch"). Luxe still loads luxe.json whole, only when Luxe opens.
 - Local docs/ without d/ still works from products.json. To test the real thing: python3 golive.py, then serve _site/.
 - docs/preview works with this. docs/preview-b/filters.js is an old copy of filters.js and does not: copy docs/js/filters.js over it before using it.
 
+## Central fix batch (25 Dec) - what changed and the rules that came out of it
+- **One reset:** `resetFilters()` lives only in core.js and doesn't redraw. Opening any page starts with clean filters. Never give two files a function with the same name.
+- **Search:** whole words, or the start of a word from 4 letters; "men" never finds "women". `words()` in core.js and split_data.py must stay the same.
+- **Header** is drawn by `drawHeader()` on every page (not by Home). **Compare** saves the product details, so Shop and Luxe picks can be mixed.
+- **Phones:** filters open full screen with "Show N styles" (`filterPanel()`); only the logo, search and tabs stay fixed.
+- **Price and MRP** come from the same size: the cheapest one in stock. An MRP above 10x the price is ignored (`MRP_MAX_TIMES`).
+- **Sizes:** shoes get "Shoe size" and men's pants "Waist (inches)", from `sizes_num`, filled by the next full refresh. Until then they show no sizes.
+- **Brands not read for 7 days** show "Price last checked <date>" on every card (`old` in brands.json).
+- **Category and gender** of one product are settled in `settle()`. Garima's decisions: blouse pieces go to Fabrics; "his & hers" sets have gender Women and Men;
+  swimwear is always in Other. Adult sizes beat "girl" or "bib" in a name; "Kids" in a name beats the photo; a saree, gown or kurti is never Men on a tag or photo alone.
+
+## Saved product record (25 Dec)
+- `data/listings.json.gz` moves out of git into the GitHub release "product-data" (each refresh added 58 MB; the repo is 2.7 GB). The first refresh after this change
+  creates the release and removes the file from git. Never delete that release: every build starts from it, and builds stop if it can't be read.
+- To work on the data: `curl -L -o data/listings.json.gz https://github.com/saubag/saubag.github.io/releases/download/product-data/listings.json.gz`
+- Clone with `git clone --depth 1`: the full history is the 2.7 GB.
+- A refresh re-applies the rules if scraper.py or data/ changed while it was running, so it no longer publishes old categories over new ones.

@@ -35,6 +35,12 @@ jobs:
       - name: Install
         run: pip install requests beautifulsoup4
 
+      - name: Get the saved product record
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          .github/get-record.sh
+          echo "START=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Scrape
         if: github.event_name != 'push'
         run: python scraper.py
@@ -44,7 +50,7 @@ jobs:
       - name: Fingerprint of the data inputs
         id: inputs
         if: github.event_name == 'push'
-        run: echo "key=site-data-$(git ls-files -s scraper.py data | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+        run: .github/fingerprint.sh >> "$GITHUB_OUTPUT"
 
       - name: Reuse saved site data
         id: saved
@@ -78,19 +84,34 @@ jobs:
             docs/brands.json
             docs/crafts.json
 
-      - name: Save updated data to the repo
-        id: commit
+      # A refresh takes over an hour. Rules or hand fixes pushed meanwhile must win, so take the latest files and,
+      # if any of them changed, apply them to the fresh products before publishing.
+      - name: Take the latest rules
         if: github.event_name != 'push'
         run: |
           git config user.name "product-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
-          git rm -q -f --ignore-unmatch docs/listings.json docs/listings.csv
-          git add data/listings.json.gz data/brands.json data/brand_lines.json 2>/dev/null || git add data/listings.json.gz
-          # fingerprint before the pull below: it must describe the files this build was made from
-          echo "key=site-data-$(git ls-files -s scraper.py data | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
-          git diff --cached --quiet || git commit -m "Refresh products $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git pull --rebase -X theirs   # in case files were uploaded while this ran
-          git push
+          git add data/brands.json data/brand_lines.json
+          git diff --cached --quiet || git commit -q -m "Refresh brand info $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull -q --rebase --autostash -X theirs
+          if ! git diff --quiet "$START" HEAD -- scraper.py data ':!data/listings.json.gz' ':!data/brands.json' ':!data/brand_lines.json'; then
+            echo "Rules changed while this ran: applying them"
+            python scraper.py --renormalise
+          fi
+
+      - name: Save the product record (release "product-data") and brand info
+        id: commit
+        if: github.event_name != 'push'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view product-data >/dev/null 2>&1 || gh release create product-data --latest=false --title "Product record" --notes "Saved by refresh.yml after every refresh. Don't delete: every build starts from it."
+          for i in 1 2 3 4; do gh release upload product-data data/listings.json.gz --clobber && saved=1 && break; sleep 20; done
+          [ "${saved:-}" = 1 ]
+          git rm -q --cached --ignore-unmatch data/listings.json.gz   # out of git once the release has it
+          git add data/brand_lines.json
+          git diff --cached --quiet || git commit -q -m "Refresh products $(date -u +'%Y-%m-%d %H:%M UTC')"
+          .github/fingerprint.sh >> "$GITHUB_OUTPUT"   # before the pull: it must describe the files this build was made from
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs && git push && break; sleep 10; done
 
       - name: Save site data for the next push (after a refresh)
         if: github.event_name != 'push'

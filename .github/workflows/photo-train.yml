@@ -28,6 +28,9 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
           pip install open_clip_torch pillow requests beautifulsoup4 scikit-learn
+      - name: Get the saved product record
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: .github/get-record.sh
       - name: Train and test
         run: python photo_train.py
       - name: Save results

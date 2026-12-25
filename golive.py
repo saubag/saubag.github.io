@@ -183,7 +183,7 @@ def shell(path, title, desc, body, root, extra_head="", noindex=False):
 <footer>
   <div class="wrap">
     <span class="logo">{SITE_NAME}</span><br>
-    Prices and stock are refreshed about twice a day. Always check the final price on the brand's site.
+    Prices and stock are refreshed several times a day. Always check the final price on the brand's site.
     <div class="golive-links">
       {f'<p class="golive-disc">Some links are affiliate links: {SITE_NAME} may earn a commission at no extra cost to you. <a href="{root}disclosure.html">How this works</a></p>' if AFF_ON else ''}
       <nav aria-label="About {SITE_NAME}">{"".join(f'<a href="{root}{p["href"]}">{e(p["label"])}</a>' for p in INFO_LINKS)}</nav>
@@ -206,14 +206,6 @@ def card(p):
     <span class="gl-p">{price}</span>
   </a>
 </li>"""
-
-
-def item_list_ld(items, name):
-    return ('<script type="application/ld+json">' + json.dumps({
-        "@context": "https://schema.org", "@type": "ItemList", "name": name,
-        "numberOfItems": len(items),
-        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["url"]}
-                            for i, p in enumerate(items)]}, ensure_ascii=False).replace("</", "<\\/") + "</script>")
 
 
 def landing(path, h1, intro, items, total, app_href, app_label, root, chips_html="", top_html=""):
@@ -257,7 +249,7 @@ def info_pages(n_brands, n_styles, updated):
 <p>{SITE_NAME} does not sell anything. Every product links to the brand's own website, and you buy there, at the brand's price, under the brand's shipping, return and exchange policies.</p>
 <h2>Where the information comes from</h2>
 <ul>
-<li>Product names, prices, sizes, stock and photos are read from each brand's public online store and refreshed about twice a day.</li>
+<li>Product names, prices, sizes, stock and photos are read from each brand's public online store and refreshed several times a day.</li>
 <li>Categories, colours and details such as fabric or work are worked out automatically from the brand's own product name and description, so they can occasionally be wrong. The brand's page is always the final word.</li>
 </ul>
 <p>Last refreshed: {e(updated)}.</p>
@@ -338,7 +330,7 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
-    n_files = split_data.build(d, OUT)          # small files for phones instead of one 140 MB file
+    n_files = split_data.build(d, OUT, sum(1 for p in luxe_rows if p["stock"] and p["price"]))          # small files for phones instead of one 140 MB file
     os.remove(os.path.join(OUT, "products.json"))
     print(f"golive: products split into {n_files} small files")
 
@@ -504,7 +496,6 @@ def main():
         BUILT_BRANDS.append((name, f"brand/{b['slug']}/", len(stock)))
 
     # ---- crawlable entry points: /brands/ directory page + static links in the homepage footer
-    cat_links = "".join(f'<li><a href="{root2[:0]}{h}">{e(c)} ({n:,})</a></li>' for c, h, n in BUILT_CATS)
     body = (f'<nav class="gl-crumbs" aria-label="Breadcrumb"><a href="../#/">Home</a> / <span>All brands</span></nav>'
             f'<h1 class="gl-h1">All brands</h1><p class="gl-intro">{len(BUILT_BRANDS)} Indian ethnic-wear brands on {SITE_NAME}, '
             f'with the number of styles in stock. Updated {e(updated_h)}.</p>'

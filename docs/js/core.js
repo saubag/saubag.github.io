@@ -4,8 +4,8 @@
 ------------------------------------------------------------------- */
 const SITE_NAME = "saubag";
 // Order the categories appear in the filter (must match the scraper's names)
-const CATEGORY_ORDER = ["Kurta sets", "Fabrics & unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Bottoms",
-  "Lehengas", "Sarees", "Jackets & overlays", "Nightwear & loungewear", "Accessories", "Other"];
+const CATEGORY_ORDER = ["Kurta sets", "Fabrics & unstitched suits", "Co-ord sets", "Kurtas", "Dresses", "Tops & shirts", "Pants", "Skirts",
+  "Lehengas", "Sarees", "Jackets & overlays", "Dupattas", "Footwear", "Jewellery", "Bags", "Nightwear & loungewear", "Accessories", "Other"];
 const PAGE_SIZE = 48;
 // When you get affiliate links, wrap product URLs here, e.g.
 // return "https://your-network.example/track?url=" + encodeURIComponent(url);
@@ -26,8 +26,9 @@ const rs = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const split = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 
 let ALL = [];
+let NOW = null, PARTIAL = true;   // NOW = site totals (d/now.json); PARTIAL = only the first 1,500 styles are here, so don't show counts
 // Luxe (25 Dec): designer list loaded only when #/luxe opens; ALL/BY_I point at whichever list is on screen
-let MAIN = [], LUXE = null, LUXE_LOADING = null, MODE = "main";
+let MAIN = [], LUXE = null, LUXE_LOADING = null, LUXE_FAILED = false, LUXE_META = null, MODE = "main";
 const st = { cats: new Set(), brands: new Set(), price: "all", disc: 0, sizes: new Set(), colours: new Set(), stock: true, q: "", sort: "rel", shown: PAGE_SIZE, bq: "", allBrands: false, attr: {} };
 let META = { labels: {}, order: {}, groupsFor: {} };  // Indian-wear detail groups, from products.json
 // Shopify images can be resized by the CDN: ask for ~500px instead of full size
@@ -45,11 +46,25 @@ function attrGroups(ai, AT) {
   return A;
 }
 
+/* ---- search words: same rules as words() in split_data.py ----
+   A search word matches whole words, or the start of a word from 4 letters ("chikan" finds chikankari); "men" never finds "women". */
+const words = s => String(s).toLowerCase().replace(/['’]/g, "").replace(/\bco[\s-]?ord/g, "coord").replace(/\bt[\s-]shirt/g, "tshirt").match(/[\p{L}\p{N}]+/gu) || [];
+const FILLER = new Set(["a", "an", "the", "for", "with", "and", "in", "of", "on", "by", "to"]);
+const SPELLINGS = [["saree", "sari"], ["lehenga", "lehnga", "lehanga", "lahenga", "lengha"], ["kanjeevaram", "kanjivaram", "kanchipuram"], ["jewellery", "jewelry"],
+  ["ikat", "ikkat"], ["leheriya", "lehariya", "leheria"]];
+function searchWords(q) { const ws = words(q), keep = ws.filter(w => !FILLER.has(w)); return [...new Set(keep.length ? keep : ws)]; }
+function wordForms(w) {   // "kurtis" -> kurti; "sari" -> sari, saree
+  const base = w.length > 4 && /(ss|sh|ch|x)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+  return [...new Set([base, ...(SPELLINGS.find(g => g.includes(base)) || [])])];
+}
+// short words must match exactly, unless no product has that word (someone is still typing)
+const wordTest = (forms, exact) => t => forms.some(f => exact ? t === f || t === f + "s" || t === f + "es" : t.startsWith(f));
+
 function finish(p, i) {
   p.i = i;
-  p.colours = [...new Set([p.colour, ...(p.vers || []).map(v => v.colour)])];
+  p.colours = [...new Set([p.colour, ...(p.vers || []).filter(v => v.inStock || !p.inStock).map(v => v.colour)])];  // colours you can buy
   p.disc = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
-  p.q = (p.title + " " + p.source + " " + p.colour + " " + p.category + " " + Object.values(p.A || {}).flat().join(" ")).toLowerCase();
+  p.q = " " + words([p.title, p.source, p.colour, p.category, ...Object.values(p.A || {}).flat()].join(" ")).join(" ");
   return p;
 }
 
@@ -167,27 +182,24 @@ function loadOut() {   // out-of-stock styles: only when "in stock only" is unti
     if (MODE === "main") { ALL = MAIN; BY_I = MAIN; }
   }));
 }
-const searchWords = q => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const WORDS = {};   // words used in product names, loaded on the first search
-async function wordHits(side, w, base, hit) {   // styles whose name has w anywhere in a word, same as a plain text search
-  const dir = `w${side}`, key = DV + dir, list = await (WORDS[key] || (WORDS[key] = part(`${dir}/words.json`)));
-  if (!list) { delete WORDS[key]; return; }
-  const files = new Set();
-  for (const t of list) if (t.includes(w)) files.add(/^[a-z0-9]{2}/.test(t) ? t.slice(0, 2) : "_");
-  const parts = await Promise.all((files.size > 40 ? ["all"] : [...files]).map(f => part(`${dir}/${f}.json`)));
-  for (const t of parts) for (const k in t || {}) if (k.includes(w)) { let n = base; for (const x of t[k]) hit.add(n += x); }
+async function wordHits(side, forms, test, base, hit) {   // styles with a matching word in their name (word files made by split_data.py)
+  const files = new Set(forms.map(f => f.length < 2 ? "all" : /^[a-z0-9]{2}/.test(f) ? f.slice(0, 2) : "_"));
+  const parts = await Promise.all([...files].map(f => part(`w${side}/${f}.json`)));
+  for (const t of parts) for (const k in t || {}) if (test(k)) { let n = base; for (const x of t[k]) hit.add(n += x); }
 }
 async function loadWord(w) {
-  const hit = new Set();
-  await Promise.all([wordHits("i", w, 0, hit), OUT && wordHits("o", w, IDX.list.length, hit)]);
-  // brand, category, colour and detail names: match anywhere in the name
-  const fields = X => { const h = s => s.toLowerCase().includes(w), d = X.d;
-    return { s: d.sources.map(s => h(s.n)), c: d.cats.map(h), l: d.colours.map(h), a: d.attrs.map(x => h(x.slice(x.indexOf(":") + 1))) }; };
-  const f = fields(IDX);
-  return p => { if (hit.has(p.i)) return true; const d = p.X.d, m = d.combos[d.a[p.k]];
-    if (f.s[d.s[p.k]] || f.c[m[0]] || f.l[d.cols[d.c[p.k]][0]]) return true;
-    for (let k = 1; k < m.length; k++) if (f.a[m[k]]) return true;
-    return "others".includes(w) && !!p.A.craft && p.A.craft.includes("Others"); };
+  const forms = wordForms(w);
+  for (const exact of w.length <= 3 ? [true, false] : [false]) {
+    const test = wordTest(forms, exact), hit = new Set();
+    await Promise.all([wordHits("i", forms, test, 0, hit), OUT && wordHits("o", forms, test, IDX.list.length, hit)]);
+    const h = s => words(s).some(test), fields = d => ({ s: d.sources.map(s => h(s.n)), c: d.cats.map(h), l: d.colours.map(h), a: d.attrs.map(x => h(x.slice(x.indexOf(":") + 1))) });
+    const f = fields(IDX.d), g = OUT ? fields(OUT.d) : f;   // each list has its own numbering
+    if (exact && !hit.size && ![f.s, f.c, f.l, f.a].some(l => l.includes(true))) continue;
+    return p => { if (hit.has(p.i)) return true; const X = p.X, d = X.d, F = X === IDX ? f : g, m = d.combos[d.a[p.k]];
+      if (F.s[d.s[p.k]] || F.c[m[0]] || F.l[d.cols[d.c[p.k]][0]]) return true;
+      for (let k = 1; k < m.length; k++) if (F.a[m[k]]) return true;
+      return false; };
+  }
 }
 // false = still loading what this search/filter needs; `again` runs once it's here
 function dataReady(again) {
@@ -200,17 +212,24 @@ function dataReady(again) {
   return false;
 }
 function textMatch() {   // test for the words in the search box
-  if (!IDX || MODE !== "main") { const ws = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean); return ws.length ? p => ws.every(w => p.q.includes(w)) : null; }
-  const fs = searchWords(st.q).map(w => HITS[w]).filter(Boolean);
-  return fs.length ? p => fs.every(f => f(p)) : null;
+  const ws = searchWords(st.q);
+  if (!ws.length) return null;
+  if (IDX && MODE === "main") { const fs = ws.map(w => HITS[w]).filter(Boolean); return p => fs.every(f => f(p)); }
+  const fs = ws.map(w => {
+    const forms = wordForms(w), at = e => p => forms.some(f => (e ? [" " + f + " ", " " + f + "s ", " " + f + "es "] : [" " + f]).some(x => (p.q + " ").includes(x)));
+    return w.length <= 3 && ALL.some(at(true)) ? at(true) : at(false);
+  });
+  return p => fs.every(f => f(p));
 }
 let START = null;
 async function loadIndex(now) {
   const d = await getJson(`d/${now.v}/in.json`);
   if (!d) return false;
   DV = now.v; OUT = null; OUT_LOADING = null; HITS = {}; BY_URL.clear(); NEED.clear();
-  META = { labels: d.attr_labels || {}, order: d.attr_order || {}, groupsFor: d.groups_for || {} };
+  const meta = { labels: d.attr_labels || {}, order: d.attr_order || {}, groupsFor: d.groups_for || {} };
+  if (MODE === "main") META = meta; else MAIN_META = meta;
   IDX = makeList(d, "i", 0);
+  NOW = now; PARTIAL = false;
   START(IDX.list);
   showUpdated(now.updated);
   return true;
@@ -227,8 +246,10 @@ async function load() {
   const nowP = getJson("d/now.json", opts);
   try {
     const bd = await fetch("brands.json", opts).then(r => r.ok ? r.json() : null);
-    if (bd) { BRANDS = bd.brands; BRAND_BY = Object.fromEntries(BRANDS.map(b => [b.slug, b])); }
+    if (bd) { BRANDS = bd.brands; BRAND_BY = Object.fromEntries(BRANDS.map(b => [b.slug, b]));
+      BRAND_OLD = Object.fromEntries(BRANDS.filter(b => b.old).map(b => [b.n, new Date(b.old).toLocaleDateString("en-IN", { day: "numeric", month: "short" })])); }
   } catch (e) {}
+  NOW = await nowP;
   let started = false;
   const start = list => {
     MAIN = list;
@@ -242,21 +263,23 @@ async function load() {
     else if (VIEW === "home") drawHome();
     else if (VIEW === "shop") render();
     cmpRestore();
+    drawHeader();
   };
   START = start;
   try {
     // 1) small first part: shows products straight away
     const first = await fetch("products-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
     if (first && first.p.length) {
+      PARTIAL = first.total > first.p.length;
       start(parseCompact(first));
       showUpdated(first.updated);
-      if (first.total > first.p.length) $("loading").hidden = false;
+      $("loading").hidden = !PARTIAL;
     }
     // 2) everything
-    const now = await nowP;
+    const now = NOW;
     if (now && await loadIndex(now)) { $("loading").hidden = true; return; }
     const d = now ? null : await getJson("products.json", opts);   // local docs/ without the small files
-    if (d) { start(parseCompact(d)); showUpdated(d.updated); }
+    if (d) { PARTIAL = false; start(parseCompact(d)); showUpdated(d.updated); }
     else if (!started) throw new Error("no product file");
   } catch (e) {
     if (!started) { $("title").textContent = "Couldn't load products"; $("sub").textContent = "The product file is missing or unreadable."; }
@@ -265,12 +288,15 @@ async function load() {
 }
 
 /* ---------------- Luxe: separate product list ---------------- */
-function resetFilters() {
-  st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {}; st.price = "all"; st.disc = 0; st.q = ""; st.shown = PAGE_SIZE; $("q").value = "";
+function resetFilters() {   // the only one: clears every filter, doesn't redraw
+  st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {}; st.price = "all"; st.disc = 0;
+  st.q = ""; $("q").value = ""; st.bq = ""; $("bq").value = ""; st.shown = PAGE_SIZE;
 }
+let LUXE_DONE = false, MAIN_META = null;   // each list has its own filter labels
 function setMode(m) {
   if (m === MODE) return;
   MODE = m;
+  if (m === "main") MAIN_META && (META = MAIN_META); else { MAIN_META = META; if (LUXE_META) META = LUXE_META; }
   const list = m === "luxe" ? (LUXE || []) : MAIN;
   ALL = list; BY_I = list;
   resetFilters();
@@ -280,11 +306,14 @@ function setMode(m) {
 function loadLuxe() {
   if (LUXE_LOADING) return LUXE_LOADING;
   const opts = { cache: "no-cache" };
-  const use = d => { if (!d || !d.p) return; LUXE = parseCompact(d); if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); document.title = `Luxe | ${SITE_NAME}`; } } };
+  const use = d => { if (!d || !d.p) return; const meta = META; LUXE = parseCompact(d); LUXE_META = META; if (MODE !== "luxe") META = meta; if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); document.title = `Luxe | ${SITE_NAME}`; } } };
   LUXE_LOADING = (async () => {
     const full = fetch("luxe.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
     use(await fetch("luxe-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null));
-    use(await full);
+    const all = await full;
+    LUXE_DONE = true;
+    use(all);
+    if (!LUXE) { LUXE_LOADING = null; if (MODE === "luxe" && VIEW === "shop") { LUXE_FAILED = true; render(); LUXE_FAILED = false; } }
   })();
   return LUXE_LOADING;
 }
@@ -292,29 +321,33 @@ function loadLuxe() {
 /* ---------------- compare (up to 4 styles) ---------------- */
 const CMP_MAX = 4, CMP_KEY = "saubag-compare";
 let CMP = new Map();  // url -> product
-function cmpSave() { try { localStorage.setItem(CMP_KEY, JSON.stringify([...CMP.keys()])); } catch (e) {} }
-function cmpRestore() {
-  let urls = [];
-  try { urls = JSON.parse(localStorage.getItem(CMP_KEY) || "[]"); } catch (e) {}
-  if (IDX && MODE === "main") {
-    Promise.all(urls.slice(0, CMP_MAX).map(lookUp)).then(ps => {
-      if (MODE !== "main") return;
-      for (const p of ps) if (p && CMP.size < CMP_MAX) CMP.set(p.url, p);
-      cmpBar();
-    });
-    CMP = new Map([...CMP].filter(([u]) => urls.includes(u)));
-    cmpBar();
-    return;
+const cmpSnap = p => p.snap ? p : { snap: 1, lx: MODE === "luxe" ? 1 : 0, url: p.url, source: p.source, category: p.category, title: p.title, price: p.price, mrp: p.mrp,
+  disc: p.disc, colours: p.colours, sizes: p.sizes, inStock: p.inStock, image: p.image, A: { shoe: p.A.shoe, waist: p.A.waist } };
+// Saved with their details, so picks from Shop and Luxe can sit side by side; refreshed from today's list whenever theirs is open
+function cmpSave() { try { localStorage.setItem(CMP_KEY, JSON.stringify([...CMP.values()].map(cmpSnap))); } catch (e) {} }
+async function cmpRestore() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(CMP_KEY) || "[]"); } catch (e) {}
+  saved = saved.map(x => typeof x === "string" ? { url: x, old: 1 } : x).slice(0, CMP_MAX);   // before 25 Dec only links were saved
+  const mode = MODE, luxe = mode === "luxe", full = luxe ? !!LUXE && LUXE_DONE : !PARTIAL, next = new Map();
+  for (const s of saved) {
+    let p = null;
+    if (s.old || !!s.lx === luxe) {
+      p = IDX && !luxe ? await lookUp(s.url) : ALL.find(x => x.url === s.url);
+      if (!p && !s.old && !full) p = s;   // its list is still loading
+    } else p = s;
+    if (p) next.set(s.url, p);
   }
-  const byUrl = new Map(ALL.map(p => [p.url, p]));
-  CMP = new Map(urls.filter(u => byUrl.has(u)).slice(0, CMP_MAX).map(u => [u, byUrl.get(u)]));
+  if (mode !== MODE) return;
+  for (const [u, p] of CMP) if (!saved.some(s => s.url === u) && next.size < CMP_MAX) next.set(u, p);   // added meanwhile
+  CMP = next;
   cmpBar();
 }
 function cmpToggle(url) {
   if (CMP.has(url)) CMP.delete(url);
   else {
     if (CMP.size >= CMP_MAX) { cmpBar(`Up to ${CMP_MAX} styles. Remove one first.`); clearTimeout(cmpBar.t); cmpBar.t = setTimeout(() => cmpBar(), 3000); return; }
-    const p = url && findUrl(url); if (p) CMP.set(url, p);
+    const p = url && findUrl(url); if (p) CMP.set(url, cmpSnap(p));
   }
   cmpSave(); cmpBar();
   document.querySelectorAll(`.cmpbtn[data-cmp="${CSS.escape(url)}"]`).forEach(b => {
@@ -347,7 +380,7 @@ function cmpRender() {
     ["Discount", p => p.disc > 0 ? `${p.disc}% off` : "—"],
     ["Category", p => esc(p.category)],
     ["Colour", p => p.colours.map(c => `<span style="display:inline-flex;align-items:center;gap:6px;margin-right:10px"><span class="dot" style="background:${COLOUR_HEX[c] || COLOUR_HEX.Other}"></span>${esc(c)}</span>`).join("")],
-    ["Sizes", p => p.sizes.length ? esc(p.sizes.join(", ")) : "See brand's site"],
+    ["Sizes", p => esc([...p.sizes, ...(p.A.shoe || []), ...(p.A.waist || []).map(w => w + '"')].join(", ")) || "See brand's site"],
     ["Stock", p => p.inStock ? "In stock" : "Out of stock"],
     ["", p => `<a class="go" href="${esc(safeUrl(outLink(p.url, p)))}" target="_blank" rel="noopener sponsored">View on ${esc(p.source)}</a>
       <button type="button" class="linkbtn rm" data-cmp="${esc(p.url)}">Remove</button>`]
@@ -370,30 +403,27 @@ function route() {
   const [path, qs] = h.split("?");
   const params = new URLSearchParams(qs || "");
   let view = "home", brand = null;
-  if (path.startsWith("brand/")) brand = BRAND_BY[decodeURIComponent(path.slice(6))] || null;
+  if (path.startsWith("brand/")) { try { brand = BRAND_BY[decodeURIComponent(path.slice(6))] || null; } catch (e) {} }
   const luxe = path === "luxe" || !!(brand && brand.lx);  // designer labels live only in the Luxe list
   setMode(luxe ? "luxe" : "main");
   if (path === "shop" || luxe) view = "shop";
   else if (path === "brands") view = "brands";
-  else if (path.startsWith("brand/")) view = "shop";
+  else if (path.startsWith("brand/")) view = brand ? "shop" : "brands";   // unknown brand: show them all
   else if (new URLSearchParams(location.search).get("category")) { view = "shop"; params.set("cat", new URLSearchParams(location.search).get("category")); }
   VIEW = view;
+  filterPanel(false);
   ["home", "brands", "shop"].forEach(v => $("view-" + v).hidden = v !== view);
   const cur = luxe ? "luxe" : brand ? "brands" : view;
   $("luxehead").hidden = !luxe;
   document.querySelectorAll("nav.top a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (view === "shop") {
-    const fromLink = brand || [...params.keys()].length;
-    if (fromLink) {
-      st.cats.clear(); st.brands.clear(); st.sizes.clear(); st.colours.clear(); st.attr = {}; st.price = "all"; st.disc = 0; st.q = ""; $("q").value = "";
-      for (const c of params.getAll("cat")) st.cats.add(c === "Fabrics" || c === "Unstitched suits" ? "Fabrics & unstitched suits" : c);  // merged 25 Dec
-      for (const b of params.getAll("brand")) st.brands.add(b);
-      if (brand) st.brands.add(brand.n);
-      for (const a of params.getAll("a")) { const k = a.indexOf(":"); if (k > 0) (st.attr[a.slice(0, k)] || (st.attr[a.slice(0, k)] = new Set())).add(a.slice(k + 1)); }
-      if (params.get("price")) st.price = params.get("price");
-      if (params.get("q")) { st.q = params.get("q"); $("q").value = st.q; }
-      st.shown = PAGE_SIZE;
-    }
+    resetFilters();   // a new page starts clean: filters from the last one don't carry over
+    for (const c of params.getAll("cat")) st.cats.add(c === "Fabrics" || c === "Unstitched suits" ? "Fabrics & unstitched suits" : c);  // merged 25 Dec
+    for (const b of params.getAll("brand")) st.brands.add(b);
+    if (brand) st.brands.add(brand.n);
+    for (const a of params.getAll("a")) { const k = a.indexOf(":"); if (k > 0) (st.attr[a.slice(0, k)] || (st.attr[a.slice(0, k)] = new Set())).add(a.slice(k + 1)); }
+    if (PRICE_BUCKETS.some(b => b.k === params.get("price"))) st.price = params.get("price");
+    if (params.get("q")) { st.q = params.get("q"); $("q").value = st.q; }
     renderBrandHead(brand);
     render();
     if (luxe) document.title = `Luxe | ${SITE_NAME}`;
