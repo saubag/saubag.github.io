@@ -38,7 +38,7 @@ Show a preview/mockup BEFORE changing the live site's look.
 A. Design/layout – LIVE 4 Nov: Garima's palette (bg #FFFBFA, card #FFF, banner #FFF3F1, main #AA1D5F, gold #E69B0F,
    arch #3C05A3, text #24121A, soft #66505A, lines #E3D8F8; Cormorant Garamond + Manrope). Colours are the 9 vars at the top of
    `css/site.css`; the rest derive from them. The Diwali banner is gone; its unused styles were removed 25 Dec.
-   Design previews go in `docs/preview/` (own site.css + layout.js, loads shared files from ../, noindex) before changing live files.
+   Design previews go in `docs/preview/` (own site.css + layout.js; uses the live ../js/core.js since 25 Dec, so don't copy core.js back in; noindex) before changing live files.
 B. Filters/search UX – filters in `compute()`/`renderAttrs()`; Similar styles in `similar()`; search: see "Central fix batch".
    TODO (Garima, 22 Nov, asked in chat A): every Shop filter must look like the Category filter – a collapsible
    dropdown (`<details class="fs" data-g=…><summary>Name <span class="sel">…</span> chevron</summary><fieldset class="fbody">…`).

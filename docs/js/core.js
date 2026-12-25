@@ -303,10 +303,11 @@ function setMode(m) {
   cmpRestore();
   if (m === "luxe") loadLuxe();
 }
+const luxeHead = () => { if (typeof renderLuxeHead === "function") renderLuxeHead(); };   // only the preview's layout.js has one
 function loadLuxe() {
   if (LUXE_LOADING) return LUXE_LOADING;
   const opts = { cache: "no-cache" };
-  const use = d => { if (!d || !d.p) return; const meta = META; LUXE = parseCompact(d); LUXE_META = META; if (MODE !== "luxe") META = meta; if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); document.title = `Luxe | ${SITE_NAME}`; } } };
+  const use = d => { if (!d || !d.p) return; const meta = META; LUXE = parseCompact(d); LUXE_META = META; if (MODE !== "luxe") META = meta; if (MODE === "luxe") { ALL = LUXE; BY_I = LUXE; cmpRestore(); if (VIEW === "shop") { render(); luxeHead(); document.title = `Luxe | ${SITE_NAME}`; } } };
   LUXE_LOADING = (async () => {
     const full = fetch("luxe.json", opts).then(r => r.ok ? r.json() : null).catch(() => null);
     use(await fetch("luxe-first.json", opts).then(r => r.ok ? r.json() : null).catch(() => null));
@@ -415,6 +416,7 @@ function route() {
   ["home", "brands", "shop"].forEach(v => $("view-" + v).hidden = v !== view);
   const cur = luxe ? "luxe" : brand ? "brands" : view;
   $("luxehead").hidden = !luxe;
+  $("view-shop").classList.toggle("luxe-on", luxe);
   document.querySelectorAll("nav.top a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (view === "shop") {
     resetFilters();   // a new page starts clean: filters from the last one don't carry over
@@ -429,7 +431,7 @@ function route() {
     if (params.get("q")) { st.q = params.get("q"); $("q").value = st.q; }
     renderBrandHead(brand);
     render();
-    if (luxe) document.title = `Luxe | ${SITE_NAME}`;
+    if (luxe) { document.title = `Luxe | ${SITE_NAME}`; luxeHead(); }
   } else if (view === "home") { drawHome(); document.title = `${SITE_NAME} | India's ethnic-wear brands, in one place`; }
   else { renderBrandsPage(); document.title = `Brands | ${SITE_NAME}`; }
   if (route.last !== location.hash) window.scrollTo(0, 0);
