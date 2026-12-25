@@ -501,9 +501,11 @@ SKIP_TYPES = re.compile(r"gift ?card|e-?gift|insurance|shipping|donation", re.I)
 # Hand fixes: data/category_overrides.json {"<product url>": "<category>"}.
 # ---------------------------------------------------------------------------
 _R = lambda p: re.compile(p, re.I)
-_INNERWEAR = _R(r"\binner\s?wear\b|\bcamisole\s+inners?\b|\binners\s+for\b|\bbras?\b|\bbrassieres?\b|\bbralettes?\b|\bshape\s?wear\b|\bshapers?\b|\bpetticoats?\b|\bin[- ]?skirts?\b|"
+# "Tank Top with Inbuilt Bra", "Saree with Petticoat" and bralette tops are what the brand sells as tops and sarees; a type of just "Bralette" is innerwear
+_INNERWEAR = _R(r"\binner\s?wear\b|\bcamisole\s+inners?\b|\binners\s+for\b|(?<!inbuilt\s)(?<!in-built\s)(?<!built-in\s)(?<!with\s)\bbras?\b(?!\s+bag)|\bbrassieres?\b|\bshape\s?wear\b|\bshapers?\b|(?<!with\s)\bpetticoats?\b|\bin[- ]?skirts?\b|"
                 r"\bunder[- ]?skirts?\b|\blingerie\b|\bpant(y|ies)\b|\bsweat\s?pads?\b|\bdress\s?shields?\b|\bintimacy\b|"
                 r"\bthermals?\b|\bvests?\b(?=.*\b(inner|thermal|cotton\s+vest)\b)")
+_BRALETTE_TYPE = _R(r"^\W*bralettes?\W*$")
 _MEN_GARMENT = _R(r"\bsherwanis?\b|\bkurta\s?(pyjama|pajama|payjama)s?\b|\bpathani\b|\bachkans?\b|\bjodhpuri\b|"
                   r"\bbandh\s?galas?\b|\bturbans?\b|\bpagri\b|\bsafa\b|\bdastar\b|\bpatkas?\b|\bparnas?\b|\bdumall?as?\b|\bkirpans?\b|\bgatra\b|"
                   r"\bnihang\b|\bchola\b(?!\s+gown)|\bangavasth?i?rams?\b|\bkanduvas?\b|\bdhotis?\b.*\b\d+\s?x\s?\d|\bfor\s+him\b|\bgroom\b|\bdulha\b|\bhis\s*(and|&|n)\s*hers?\b|\bnehru\s+jacket\b(?=.*\bmen\b)")
@@ -558,7 +560,7 @@ _HOME = _R(r"\b(bed\s?(cover|sheet|spread)s?|bedsheets?|cushions?(\s+covers?)?|p
            r"toys?|dolls?|puzzles?|games?|pens?|journals?|planners?|calendars?|stickers?|pooja|puja|chowki|ornaments?|ghee\s?pots?|pots?|thali|bookmarks?|magnets?|key\s?holders?)\b")
 _FOOD = _R(r"\b(rakhis?|christmas|santa|podi|pickles?|masalas?|spices?|chutneys?|honey|ghee|"
            r"tea|coffee|snacks?|sweets|namkeen|papad|ayurvedic|shampoos?|conditioners?|hair\s?oils?|body\s?oils?|scrubs?|serums?|hydra\s?treat|desks?|barware|flasks?|dining)\b")
-_NONSALE = _R(r"^\W*(\d+\s+)?test(\s+test)*\W*$|\b(at|for)\s+just\s+(₹|rs)|\bon\s+orders\s+above\b|\bgift\s?wraps?\b|\bhampers?\b|\b(stitching|tailoring|alteration)\b|\bsample\s+sarees?\b|\bworking\s+bar\b|\be-?gift\b|\bgift\s?cards?\b")
+_NONSALE = _R(r"^\W*(\d+\s+)?test(\s+test)*\W*$|\b(at|for)\s+just\s+(₹|rs)|\bon\s+orders\s+above\b|\bgift\s?wraps?\b|\bhampers?\b|^(?!.*\bwith\b).*\b(stitching|tailoring|alteration)\b|\bsample\s+sarees?\b|\bworking\s+bar\b|\be-?gift\b|\bgift\s?cards?\b")
 _FOOT_RX = _R(r"\b(jut+is?|juti|mojr?is?|mojaris?|mojdis?|khussas?|nagras?|peshawaris?|bellies|loafers?|mules|sandals?|heels|"
               r"shoes?|kolhapuris?|footwear|slippers?|chappals?|sneakers?|boots?|wedges|stilettos?|flip[- ]?flops?)\b")
 _SANDAL_COLOUR = _R(r"\b(silks?|cotton|sarees?|dupattas?|dupp?att?as?|stoles?|wool|khadi|chanderi|tissue|lawn|tussar|georgette|organza|chiffon|linen|crepe|satin|pavadai|materials?|ittar)\b")
@@ -574,8 +576,8 @@ class _FOOTWEAR:
 
 
 _JEWELLERY = _R(r"\b((?:steel|iron|sarbloh|brass|copper|sikh|singh|khalsa)\s+(?:\w+\s+)?karas?|jewell?e?ry|jewelry|oxidi[sz]ed|earr?ings?|jhumkas?|jhumkis?|studs|necklaces?|chokers?|bangles?|bracelets?|"
-                r"kadas?|(?<!napkin\s)(?<!key\s)rings?|finger\s?rings?|anklets?|payals?|nose\s?(pins?|rings?)|maang\s?tikkas?|ha+th\s?phool|neck\s?pieces?|(?<!ribbed\s)cuffs?|pendants?|kundan|polki)\b")
-_JEWEL_ITEM = _R(r"\b(neck\s?pieces?|ha+th\s?phool|cuffs|hand\s?cuffs?|earr?ings?|jhumk[ai]s?|necklaces?|chokers?|bangles?|bracelets?|rings?|anklets?|pendants?|maang\s?tikkas?)\b")
+                r"kadas?|(?<!napkin\s)(?<!key\s)rings?(?!\s+shawl)|finger\s?rings?|anklets?|payals?|nose\s?(pins?|rings?)|maang\s?tikkas?|ha+th\s?phool|neck\s?pieces?|(?<!ribbed\s)cuffs?|pendants?|kundan|polki)\b")
+_JEWEL_ITEM = _R(r"\b(neck\s?pieces?|ha+th\s?phool|cuffs|hand\s?cuffs?|earr?ings?|jhumk[ai]s?|necklaces?|chokers?|bangles?|bracelets?|rings?(?!\s+shawl)|anklets?|pendants?|maang\s?tikkas?)\b")
 _BAGS = _R(r"\b(bags?|bum\s?bags?|handbags?|potlis?|clutch(es)?|totes?|wallets?|purses?|pouch(es)?|slings?|backpacks?|satchels?|batuas?|"
            r"(laptop|i-?pad|tablet|mobile)\s?(sleeves?|covers?|cases?))\b")
 _ACC_FIRST = _R(r"\b(kangh?as?|hair|sc?run?chies?|scranchies?|specs?\s+(?:wraps?|covers?)|crochet\s+gajras?|spec\s?chains?|clips?|bows?|neck\s?warmers?|bag\s?charms?|key\s?(chains?|rings?)|keychains?|"
@@ -589,12 +591,12 @@ _SAREE_ADDON = _R(r"\b(sarees?|saris?)\s+(falls?|pins?|brooch(es)?|tassels?|belt
 # garment words: what the product is made of
 _G = {
     "lehenga": _R(r"\bl[ea]h[ea]?n?gh?a|\bghagh?ras?\b|\bchaniya\b|\blaa?cha\b"),
-    "saree": _R(r"\bsarees?\b|\bsaris?\b"),
+    "saree": _R(r"\bsar(ee|i)s?\b(?!\s+drape\s+skirt)"),
     "material": _R(r"\bdress\s?materials?\b|\bsuit\s?(materials?|pieces?|fabric)\b|\bunstitched\b|\bsemi[- ]?stitched\b"),
     "kurta": _R(r"\b(kurtas?|kurtis?|anarkalis?|kameez|angrakhas?|ka+ftans?|chaugas?|afghani(?!.*\b(?:rings?|earrings?|necklaces?|pendants?|chokers?|bangles?|bracelets?|jhumkas?)\b)(?!\s+(pants?|trousers?|salwars?|shalwars?|bottoms?))|chogas?|pherans?|phirans?)\b"),
     "suit": _R(r"\bpant\s?suits?\b|\b(salwar\s+)?suits?\b|\bpatiala\b"),
     "top": _R(r"\b(tops?|shirts?|polos?(?!\s+(?:season|print|blue\s+mini|mocha))|shackets?|body\s?suits?|leotards?|sweaters?|sweatshirts?|pullovers?|hoodies?|tunics?|blouses?|"
-              r"crop(?!\s+(?:(?!with\b|and\b|&)\S+\s+){0,3}(?:pants?|trousers?|jeans|leggings?|bottoms?|palazzos?|joggers?)\b)|peplums?|bustiers?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
+              r"crop(?!\s+(?:(?!with\b|and\b|&)\S+\s+){0,3}(?:pants?|trousers?|jeans|leggings?|bottoms?|palazzos?|joggers?)\b)|peplums?|bustiers?|bralettes?|corsets?|camis?|tees?|t-shirts?|cholis?)\b"),
     "bottom": _R(r"\b(pants?|palazzos?|plazzos?|pallazos?|trousers?|sharara|gharara|salwar|churidars?|skirts?|sarongs?|dhoti|leggings?|track\s?pants?|"
                  r"culottes?|shorts|skorts?|pyajamas?|payjamas?|jeans|bottoms?|farshi|farsi|tights?|jeggings?|joggers?)\b"),
     "dupatta": _R(r"\b(dupp?att?as?|odhnis?|chunnis?)\b"),
@@ -656,7 +658,7 @@ def _what(text):
                 return cat
     garment = any(g[k] for k in ("lehenga", "saree", "material", "kurta", "suit", "top", "bottom", "dress", "jacket", "coord", "piece3"))
     if not garment:
-        if _FOOD.search(t):  # gifts and food, even with a potli or brooch
+        if _FOOD.search(t) and not (g["dupatta"] or g["stole"] or _FOOTWEAR.search(t)):   # "Green Tea Chanderi Dupatta", "Coffee Brown Jutti"  # gifts and food, even with a potli or brooch
             return "Home & gifts"
         if re.search(r"\bbugadi\b", t, re.I):  # "Clip On Bugadi" is ear jewellery, not a hair clip
             return "Jewellery"
@@ -767,7 +769,7 @@ def classify(title, product_type="", tags="", hint=None, sizes=""):
         return "Menswear"
     if (_BABY.search(head) or _BABY_TYPE.search(product_type or "")) and not style_name:
         return "Kidswear"
-    if _INNERWEAR.search(head):
+    if _INNERWEAR.search(head) or _BRALETTE_TYPE.search(product_type or ""):
         return "Innerwear"
     if _slip_only(title or "", product_type or ""):
         return "Innerwear"
@@ -1910,7 +1912,8 @@ def placed_from_description_or_photo(r):
                 _PHOTO = {_img_key(k): v for k, v in json.load(fh).items()}
         except (OSError, ValueError):
             _PHOTO = {}
-    desc = next((x[4:] for x in (r.get("desc_attrs") or "").split("|") if x.startswith("cat:") and (x[4:] in CATEGORIES or x[4:] == "Fabrics")), None)
+    desc = next((x[4:] for x in (r.get("desc_attrs") or "").split("|") if x.startswith("cat:") and (x[4:] in CATEGORIES or x[4:] == "Fabrics")
+                 and x[4:] != "Innerwear"), None)   # "keeps your lingerie tidy" describes a travel case
     res = _PHOTO.get(_img_key(r.get("image") or ""))
     if res and res[1] >= 0.9 and res[0] in _PHOTO_NOT_CLOTHES:
         return _PHOTO_NOT_CLOTHES[res[0]]  # 25 Dec: rings the photo knew at 100% were filed as kurta sets by their description
@@ -1961,7 +1964,7 @@ def item_from_type_or_photo(r):
         if res[0] == "Footwear" and _FOOTWEAR.search(words):
             return "Footwear"
         if res[0] == "Home" and _HOME.search(words) and not garment_type and not any(
-                _G[k].search(title) for k in ("lehenga", "saree", "material", "kurta", "suit", "dress")):
+                _G[k].search(title) for k in ("lehenga", "saree", "material", "kurta", "suit", "dress", "dupatta", "stole")):
             return "Home & gifts"
     return None
 
@@ -1996,7 +1999,7 @@ _OTHER_RULES = [(_R(p), c) for p, c in (
     (r"\bslips?\b|\bcamisoles?\b|\bnursing\s+covers?\b", "Innerwear"),
     (r"\bswim\s?wear\b|\bswim\s?suits?\b|\bbikinis?\b|\bactive\s?wear\b", "Other"),   # stay in Other: Garima, 25 Dec, do not hide
     (r"\b(neck\s?pieces?|lariats?|jaap\s+mala)\b", "Jewellery"),
-    (r"\bfanny\s+packs?\b|\bvanity\b|\bwristlets?\b", "Bags"),
+    (r"\bfanny\s+packs?\b|\bvanity\b|\bwristlets?\b|\btravel\s+(cases?|organi[sz]ers?)\b", "Bags"),
     (r"\bband\s?galas?\b|\bbundgalas?\b|\bboleros?\b|\btux(edos?)?\b", "Jackets & overlays"),
     (r"\bjumpers?\b|\byorkers?\b|\bbody\s?suits?\b", "Tops & shirts"),
     (r"\bleather\s+drivers?\b|\bflats\b|\bclogs?\b|\bblock\s+heels?\b", "Footwear"),
@@ -2041,7 +2044,7 @@ def park_in_other(r):
     """Real products whose name and type say nothing clear (decor, art prints, furniture, "Champagne Beige") show under Other (Garima, 25 Dec)."""
     title, ptype = r.get("title") or "", r.get("product_type") or ""
     head = f"{title} {ptype}"
-    return (r.get("price") or 0) > 1 and bool(r.get("image")) and not re.search(r"\bgift[ _-]?cards?\b", (r.get("tags") or "").replace("_", " "), re.I) and not (
+    return (r.get("price") or 0) > 1 and bool(r.get("image")) and not re.search(r"\bgift_cards?\b", r.get("tags") or "", re.I) and not (
         any(rx.search(head) for rx in (_HOME, _FOOD, _HOME_ITEM, _BABY_CARE, _NONSALE, _NOT_BUYABLE)) or _NOT_BUYABLE_TYPE.search(ptype)
         or _SERVICE_TYPE.search(ptype) or not_a_product(title, ptype))
 
