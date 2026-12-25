@@ -60,7 +60,8 @@ const shopLink = q => "#/shop" + (q ? "?" + new URLSearchParams(q).toString() : 
 const nf = n => n.toLocaleString("en-IN");
 
 // Accessories tile: a hair accessory or belt, never an unsorted item (it showed earrings)
-const tileOk = p => p.category !== "Accessories" || (p.A.atype || []).some(v => v === "Hair accessories" || v === "Belts");
+const tileOk = p => p.category !== "Accessories" || (!/earr?ing|jhumk|necklace|bracelet|choker|brooch|jewel/i.test(p.title) &&
+  ((p.A.gender || ["Women"])[0] !== "Women" || (p.A.atype || []).some(v => v === "Hair accessories" || v === "Belts")));
 function pickImg(test, used) {
   for (const p of ALL) if (p.inStock && p.image && !used.has(p.image) && test(p)) { used.add(p.image); return p; }
   return null;
@@ -210,7 +211,7 @@ function renderSlides(cc, used) {
   const el = $("hslides"); if (!el) return;
   const slides = SLIDE_CATS.filter(c => cc[c] > 20).map(c => {
     const seen = new Set(), ps = [];
-    for (let i = 0; i < 3; i++) { const p = pickImg(q => q.category === c && !seen.has(q.source), used); if (p) { seen.add(p.source); ps.push(p); } }
+    for (let i = 0; i < 3; i++) { const p = pickImg(q => q.category === c && tileOk(q) && !seen.has(q.source), used); if (p) { seen.add(p.source); ps.push(p); } }
     return { c, n: cc[c], ps };
   }).filter(s => s.ps.length === 3);
   if (!slides.length) { el.hidden = true; return; }
