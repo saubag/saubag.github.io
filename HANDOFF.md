@@ -111,3 +111,13 @@ D. Accounts and backend (own chat, started 24 Dec) – phone-OTP login, user acc
 - New attr groups: `stitch`, `items`, `closure`, `topfab`, `botfab`, `dupfab`. `fabric` (label "Fabric") stays only on Sarees, Dresses, Dupattas, Fabrics.
 - Stitched garments default to "Ready to wear" (not Sarees/Lehengas). Co-ord sets default to 2 items, single garments to 1. Closure and part fabrics are never guessed.
 - Details stated only in descriptions arrive with the next full scrape (`desc_attrs`), not with a rebuild.
+
+## Luxe section (C, 25 Dec) – chat A builds the page
+Garima's decisions: Luxe = designer labels + a price floor; Luxe products show ONLY in Luxe; chat A builds the page.
+- Data (C, done): `scraper.py` writes `docs/luxe.json` + `docs/luxe-first.json`, same compact format as products.json (`parseCompact` reads it).
+  Rule: `LUXE_SOURCES` (23 labels) or price >= `LUXE_MIN_PRICE` (Rs 25,000 is a placeholder, Garima to confirm).
+- Page (A): `#/luxe` route + a Luxe link in the header; load luxe-first.json, then luxe.json, only when Luxe is opened.
+  The Shop grid and filters should work on the Luxe list while Luxe is open and go back to the main list on leaving.
+- `LUXE_SEPARATE` is False, so designer pieces stay on the main pages for now. Set it to True only once the Luxe page is live.
+  Before that, check what reads products.json only: brand pages, compare, similar styles, and golive.py's landing pages.
+- Preview first, then ask Garima before going live.
