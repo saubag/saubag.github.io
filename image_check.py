@@ -225,7 +225,9 @@ def main():
         if id(r) in sample_ids:
             a = agree.setdefault(c, [0, 0]); a[1] += 1; a[0] += ok or conf < 0.5
         flag = None
-        if lab in HIDE and conf >= 0.5:
+        if lab in HIDE and c == "Other":
+            pass    # home goods and other unclear products belong in Other: shown, never hidden (Garima, 25 and 28 Dec)
+        elif lab in HIDE and conf >= 0.5:
             flag = "photo shows something we hide"
         elif c == "Other" and conf >= 0.5:
             flag = "Other: photo suggests a category"
