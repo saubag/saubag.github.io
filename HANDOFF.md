@@ -198,8 +198,11 @@ E. App (Android + iPhone) - one codebase: the app IS this website, so a normal d
 ## Luxe header (A, 25 Dec) - live
 - The dark Luxe banner is gone (Garima's option 15): `renderLuxeHead()` in layout.js draws "Luxe" + a row of designers. Order and labels: `LUXE_ORDER`
   (a label shows only once it has in-stock Luxe styles; add new `LUXE_SOURCES` labels there too).
-- **Nothing clear in the name or type** (decor, art prints, furniture, "Champagne Beige"): goes under Other, not hidden (Garima, 25 Dec; `park_in_other()`).
-  Things nobody can buy stay hidden (`_NOT_BUYABLE`: payment links, fees, tailoring extras, gift cards, banners), and entries with no price or photo.
+- **Home goods are shown, all in Other, with a Type filter** (Garima, 28 Dec: "show them with type included"). `otype` in scraper.py: Bed linen, Cushions, Kitchen & dining, Rakhis,
+  Swimwear, Activewear... One type per product, first match wins; add a type there if "Others" grows. `park_in_other()` decides what is shown.
+  Off the site: food, perfume and beauty (`eat_or_apply()`), baby care, innerwear, prayer items and kirpans of Sikh Accessories, and things nobody can buy (`_NOT_BUYABLE`), no price or photo.
+- **Colour words never hide clothes** ("Noor Cream Flats", "Coffee Brown Kanchipuram Silk"): `colour_not_home()` reads the name again without the word.
+- Products in Other come last in the default order (`write_site_data`), so "all styles" opens with clothes.
 - **Refresh only some brands:** Actions > Refresh products > Run workflow > brands = "Fabindia, Tjori" (or `python scraper.py --brands "..."`). The rest keep their saved products.
 - **Hidden products stay in the record** since 25 Dec (`"hidden": 1`), so a rule fix brings them back on the next build. Before, every refresh dropped them for good.
 

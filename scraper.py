@@ -1205,7 +1205,32 @@ ATTR_RULES["ntype"] = [  # Nightwear & loungewear: one type per product, first m
     ("Nightwear & loungewear sets", r"(?:night|lounge|sleep)\s?wear\s+(?:combos?|sets?)|combos?"),
     ("Lounge tops & tees", r"polos?|tees?\b|t-?shirts?|tops?\b|shirts?\b|camisoles?"),
 ]
-ATTR_LABELS_EXTRA = {"utype": "Type", "ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
+ATTR_RULES["otype"] = [  # Other: one type per product, first match wins (Garima, 28 Dec: show all home goods in Other, with a Type filter)
+    ("Swimwear", r"swim\s?(?:wear|suits?)|bikinis?|beach\s?wear"),
+    ("Activewear", r"active\s?wear|sports?\s?wear|gym\s?wear|yoga\s?(?:wear|pants?|sets?)|track\s?suits?"),
+    ("Rakhis", r"rakhis?|lumbas?\b"),
+    ("Bed linen", r"diwan\s+sets?|bed\s?(?:covers?|sheets?|spreads?|linens?|runners?|sets?|throws?|ding)|bedsheets?|quilts?\b|dohars?|razais?|blankets?|comforters?|duvets?|throws?\b(?!\s+(?:pillow|cushion))|coverlets?"),
+    ("Cushions & pillows", r"cush?ions?|pillows?|bolsters?|shams?\b|pouff?e?s?\b"),
+    ("Curtains", r"curtains?|blinds\b"),
+    ("Table linen", r"table\s?(?:covers?|runners?|cloths?|linens?|mats?|napkins?)|(?:farsi\s+)?runners?\b|napkins?|place\s?mats?|tea\s?towels?"),
+    ("Towels & bath", r"towels?|bath\s?(?:mats?|robes?|linens?|sets?)|soap\s?(?:dish(?:es)?|dispensers?|holders?)|bathroom|gamchh?as?"),
+    ("Rugs & mats", r"rugs?\b|dhurr?ies?|durries?|dari\b|carpets?|namdas?|door\s?mats?|(?:floor|yoga|prayer)\s?mats?|mats?\b"),
+    ("Pooja & idols", r"pooja|puja|diyas?|idols?|aarti|chowkis?|kalash|kumkum|deities|urlis?"),
+    ("Candles & fragrance", r"burners?|room\s?(?:sprays?|freshn?e?r?s?)|(?:oil|fragrance)?\s?vials?\b|essential\s+oils?|t-?\s?lites?|wax\b(?!\s+batik)|incense|agarbatt?is?|dhoop|fragran\w+|scented|sachets?|potpourri|candles?|tea\s?lights?|votives?|diffusers?|oil\s+warmers?"),
+    ("Lamps & lights", r"lamps?\b|lamp\s?shades?|lanterns?|lighting|string\s+lights?|chandeliers?|sconces?"),
+    ("Stationery & books", r"note\s?books?|book\s?ends?|(?:daily|sticky)\s+notes?|note\s?pads?|diar(?:y|ies)|journals?|planners?|stationery|pens?\b|pencils?|(?:greeting|post|playing|note)\s?cards?|book\s?marks?|calendars?|books?\b|sketch\s?books?|"
+                           r"envelopes?|stickers?|gift\s?tags?|wrapping\s+paper|paper\s?weights?|desk\s+organi[sz]ers?"),
+    ("Toys & games", r"toys?\b|dolls?\b|puzzles?|games?\b|rattles?|board\s?games?|ludo|teethers?|baby\s?mobiles?"),
+    ("Kitchen & dining", r"mugs?\b|cups?\b|kulha[dr]s?|plates?\b|bowls?|trays?\b|(?:tea|coffee)\s?(?:sets?|pots?|cos(?:y|ies)|&\s*tea\s+sets?)|barware|serveware|dinner\w*|crockery|cutlery|jugs?\b|pitchers?|"
+                         r"glass(?:es|ware)\b|spoons?|ladles?|aprons?|oven|pot\s?holders?|fridge|kettles?|carafes?|karaffe|decanters?|bottles?|coasters?|trivets?|lunch|jars?\b|thalis?|dabbas?|tiffins?|"
+                         r"platters?|chopping|tumblers?|flasks?|kitchen|pots?\b|cake\s?stands?|tea\s?strainers?|spice\s+box(?:es)?|tableware|(?:cheese|serving)\s+boards?|glass\b|katoris?|chip\s?n\s?dip|casseroles?|handi\b|forks?\b|kni(?:fe|ves)\b|cleavers?|rolling\s+pins?|servers?\b|urns?\b|dining|roti\w*"),
+    ("Furniture", r"tables?\b(?!\s+(?:vases?|clocks?|tops?|d[eé]cor|bells?|lamps?))|chairs?|stools?|bench(?:es)?|ottomans?|sofas?|beds?\b|consoles?|cabinets?|shel(?:f|ves)|desks?|racks?\b|trunks?\b|furniture|side\s?boards?|entertainment\s+units?|(?:glass\s+)?display\b|wardrobes?|headboards?|swings?|jhoolas?"),
+    ("Boxes & storage", r"box(?:es)?\b|baskets?|storage|organi[sz]ers?|potlis?|bags?\b|pouch(?:es)?"),
+    ("Decor & art", r"wall|hangings?|torans?|bandhanwars?|vases?|paintings?|art\b|arts?\s?prints?|artworks?|posters?|frames?|mirrors?|figurines?|statues?|sculptures?|show\s?pieces?|planters?|wreaths?|garlands?|"
+                    r"ornaments?|(?:home\s?)?decor\w*|christmas|santa|(?:wind\s?)?chimes?|bells?\b|magnets?|hooks?|key\s?(?:holders?|chains?|rings?)|handi?\s?crafts?|clocks?|scrolls?|masks?\b|lamp|brass|wooden|"
+                    r"gift\w*|flowers?|birds?\b|elephants?|holders?|stands?\b|knobs?|handles?|tiles?\b|shikaras?|tapestr(?:y|ies)|dhokra|dokra|ceramic|terracotta|damru|cross\b|cloches?"),
+]
+ATTR_LABELS_EXTRA = {"otype": "Type", "utype": "Type", "ntype": "Type", "jtype": "Type", "metal": "Base metal", "earring": "Earring style", "bangle_size": "Bangle size", "atype": "Type",
                      "hair": "Hair accessory", "belt": "Belt style", "hat": "Hat style"}
 
 # 25 Dec: fabric per garment part, number of items, closure of the bottom
@@ -1222,7 +1247,7 @@ ATTR_RULES["utype"] = [(v, r"(?!x)x") for v in ("Unstitched suits", "Fabrics")] 
 ATTR_RULES["items"] = [(v, r"(?!x)x") for v in ("1 item", "2 items", "3 items", "4 or more items")]  # counted by n_items()
 COMPILED = {g: [(v, re.compile(r"\b(?:" + p + r")", re.I)) for v, p in rules] for g, rules in ATTR_RULES.items()}
 _RULE_VALUES = {g: {v for v, _ in rules} for g, rules in ATTR_RULES.items()}
-_FIRST_ONLY = ("ntype", "jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
+_FIRST_ONLY = ("ntype", "otype", "jtype", "earring", "atype", "hair", "belt", "hat")  # one value per product
 
 # Which groups are shown / computed for which categories
 GROUPS_FOR = {
@@ -1242,6 +1267,7 @@ GROUPS_FOR = {
     "Nightwear & loungewear": ["ntype", "stitch", "items", "topfab", "botfab", "sleeve", "closure", "print"],
     "Jewellery": ["jtype", "metal", "earring", "bangle_size"],
     "Accessories": ["atype", "hair", "belt", "hat"],
+    "Other": ["otype"],
 }
 
 ATTR_RULES["gender"] = [("Women", r"(?!x)x"), ("Men", r"(?!x)x"), ("Kids", r"(?!x)x")]  # set by set_gender(), not by words
@@ -2042,12 +2068,54 @@ _NOT_BUYABLE_TYPE = _R(r"^\W*(add|free\s+gift|event|size\s+alterations?|falls?\s
 
 
 def park_in_other(r):
-    """Real products whose name and type say nothing clear (decor, art prints, furniture, "Champagne Beige") show under Other (Garima, 25 Dec)."""
+    """Real products that aren't clothes or accessories show under Other, with a Type (Garima, 28 Dec: all home goods, treated the same),
+    and so do products whose name and type say nothing clear ("Champagne Beige"). Food, beauty and baby care stay off the site."""
     title, ptype = r.get("title") or "", r.get("product_type") or ""
     head = f"{title} {ptype}"
-    return (r.get("price") or 0) > 1 and bool(r.get("image")) and not re.search(r"\bgift_cards?\b", r.get("tags") or "", re.I) and not (
-        any(rx.search(head) for rx in (_HOME, _FOOD, _HOME_ITEM, _BABY_CARE, _NONSALE, _NOT_BUYABLE)) or _NOT_BUYABLE_TYPE.search(ptype)
-        or _SERVICE_TYPE.search(ptype) or not_a_product(title, ptype))
+    if not ((r.get("price") or 0) > 1 and r.get("image")) or re.search(r"\bgift_cards?\b", r.get("tags") or "", re.I) \
+            or _BABY_CARE.search(head) or _NONSALE.search(head) or _NOT_BUYABLE.search(head) or _NOT_BUYABLE_TYPE.search(ptype) \
+            or _SERVICE_TYPE.search(ptype) or not_a_product(title, ptype) or re.search(r"^\W*(add|send)\b|\beasify_addon|\boffline\s+products?\b|\bfreebies?\b|\btwo\s+field\b|\bdemo\s+products?\b|\bpress\s+service\b|^\W*(\d{6,}|ready\s+to\s+wear)\W*$", f"{title} {ptype}", re.I):
+        return False
+    return not eat_or_apply(title, ptype)
+
+
+def eat_or_apply(title, ptype):
+    """Food, perfume and beauty: not shown. Home fragrance (candles, incense, room sprays) is a home good."""
+    if _BEAUTY_FOOD.search(f"{title} {ptype}") or re.fullmatch(r"\W*(fragrances?|health\s*&(amp;)?\s*beauty|scrubs?|face\s?(packs?|gels?|masks?|wash|care|creams?))\W*", ptype, re.I) \
+            or re.search(r"\b(food|chill?i+(es)?|saffron|spices?|masalas?)\b", ptype, re.I) and not match_group("otype", ptype):
+        return True
+    return bool(re.search(r"\b\d+\s?(gms?|g|kgs?|ml|caps|ib)\b", title, re.I)) and not match_group("otype", title)
+
+
+# To eat or put on the skin. "Chutney Bowl", "Cookie Tray" and "Soap Dish" are home goods: the thing it is follows the word.
+_BEAUTY_FOOD = _R(r"\b(perfumes?|(eau\s+de\s+)?parfums?|colognes?|body\s?mists?|attars?|lipsticks?|kajal|sindoor|moisturi[sz]ers?|face\s?(wash|packs?|creams?|serums?)|serums?|lip\s?balms?|"
+                  r"skin\s?care|body\s?(oil|lotion|butter|scrub)s?|hair\s?oils?|shampoos?|conditioners?|soaps?|under\s?eye|capsules?|"
+                  r"podi|pickles?|chutneys?|namkeen|papad|appalams?|dry\s?fruits?|snacks?|sweets|chocolates?|cookies?|(herbal|green|black|masala|darjeeling|assam)\s+tea|tea\s+(dip\s+)?bags?|infusion|(neck|night|day|hand|eye|foot)\s+cream|liquorice|ayurvedic)\b"
+                  r"(?!\W+(?:\w+\W+)?(bowls?|trays?|plates?|jars?|platters?|pots?|cups?|mugs?|towels?|dish(es)?|dispensers?|holders?|stands?|cases?|servers?|spoons?|cos(y|ies)|bottles?)\b)")
+
+
+_COLOUR_FOOD = _R(r"\b(cream|coffee|honey|tea|masala|ghee|bottle|brass|spices?|chocolate|pickles?)\b(?!\s+(cushions?|mugs?|sets?\s+of))")
+
+
+def colour_not_home(r):
+    """"Noor Cream Flats", "Coffee Brown Pure Kanchipuram Silk": the word is a colour. Read the name again without it, like any other product."""
+    title, ptype = r.get("title") or "", r.get("product_type") or ""
+    if match_group("otype", f"{title} {ptype}") or not park_in_other(r):
+        return None
+    t = _COLOUR_FOOD.sub("beige", title)
+    for text in (t, ptype):
+        for rx, cat in _OTHER_RULES:
+            if rx.search(text) and cat not in EXCLUDED_CATEGORIES:
+                return cat
+    if re.search(r"\b(flats?|slid(e|er)s?|ballerinas?|platforms?|wedges?)\b", f"{title} {ptype}", re.I):
+        return "Footwear"
+    if t == title:
+        return None
+    cat = classify(t, ptype, (r.get("tags") or "").replace("|", " "), sizes=r.get("sizes_all") or "")
+    if cat == "Other":
+        res = (_PHOTO or {}).get(_img_key(r.get("image") or ""))
+        cat = _PHOTO_ITEM.get(res[0]) if res and res[1] >= 0.5 else None
+    return cat if cat not in EXCLUDED_CATEGORIES and cat not in ("Menswear", "Kidswear") else None
 
 
 _ITEMS = {"Jewellery", "Footwear", "Bags", "Accessories"}
@@ -2308,7 +2376,7 @@ def settle(r):
         if not _JEWEL_ITEM.search(title) and (_FOOTWEAR.search(ptype) or re.search(r"\b(flats?|slid(e|er)s?|wedges?)\b", ptype, re.I)):
             r["category"] = "Footwear"      # "Gold Studded Lace Wedge"
     if r["category"] == "Home & gifts" and not ov:
-        r["category"] = not_home_after_all(r) or ("Other" if park_in_other(r) else r["category"])
+        r["category"] = not_home_after_all(r) or colour_not_home(r) or ("Other" if park_in_other(r) else r["category"])
     if ov or not by_section(r):
         widen_gender(r)
     r.pop("utype", None)
@@ -2495,7 +2563,8 @@ def write_site_data(rows, path):
     col_ix = {c: i for i, c in enumerate(colours)}
     attrs, attr_ix = [], {}
     products = []
-    for r, others in group_colours(mixed_order([r for r in rows if r.get("price")])):
+    for r, others in group_colours(  # Other (home goods) after the clothes, so "all styles" opens with clothes
+            mixed_order([r for r in rows if r.get("price") and r["category"] != "Other"]) + mixed_order([r for r in rows if r.get("price") and r["category"] == "Other"])):
         si = src_ix[r["source"]]
         base = sources[si]["b"]
         url = r["url"] or ""
