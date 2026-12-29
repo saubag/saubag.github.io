@@ -1,7 +1,7 @@
 p_innerwear,brand,category,price,title,url,image
 1.0,House of Sal,Kurta sets,1590,Coral Glow | White,/products/coral-glow,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW156A_6483599b-3405-464c-8a29-e14810964e75.jpg
 1.0,Khaehs,Co-ord sets,3999,Bralatte,/product/bralatte/,//khaehs.in/wp-content/uploads/2024/06/Sheesh-bralette-with-long-pants_.jpg
-1.0,Ranna Gill,Tops & shirts,10500,KATY CORSET,/products/copy-of-natasha-blouse,//cdn.shopify.com/s/files/1/0600/0908/7140/products/1_46e3f8e7-2973-482d-b781-a10a6f2a9a87.jpg
+1.0,Ranna Gill,Tops & shirts,5000,KATY CORSET,/products/copy-of-natasha-blouse,//cdn.shopify.com/s/files/1/0600/0908/7140/products/1_46e3f8e7-2973-482d-b781-a10a6f2a9a87.jpg
 1.0,Sand by Shirin,Pants,15980,Daydream Bandeau & Daydream Shorts (Lemon Postcards Print),/products/the-daydream-bandeau-the-daydream-shorts-lemon-postcards-print,//cdn.shopify.com/s/files/1/0550/3316/8080/files/1_359efed8-b8b6-442c-9706-98558d975122.jpg
 1.0,Tilfi,Tops & shirts,19500,Old Rose Pink Satin Silk Hand-embroidered Blouse,/products/old-rose-pink-satin-silk-hand-embroidered-blouse,//cdn.shopify.com/s/files/1/1224/2138/products/FED0006b-OldRoseHandembroideredSatinSilkBlouse29.jpg
 1.0,Anvi Couture,Tops & shirts,2850,Black Sleeveless Cotton Blouse with Cross Back Design,/products/black-sleeveless-cotton-blouse-with-cross-back-design,//cdn.shopify.com/s/files/1/0688/8498/8193/files/Black_Sleeveless_Cotton_Blouse_with_Cross_Back_Design_image_1.png
@@ -38,6 +38,7 @@ p_innerwear,brand,category,price,title,url,image
 1.0,Kalki Fashion,Tops & shirts,3625,Light Pink Sleeveless Blouse In Organza With V Neckline,/products/light-pink-sleeveless-blouse-in-organza-with-v-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/light_pink_sleeveless_blouse_in_organza_with_v_neckline-sg147454_2.jpg
 1.0,Kalki Fashion,Tops & shirts,4995,Black Sleeveless Blouse In Raw Silk With Sweetheart Neckline Thick Strap With Back Hook Closure,/products/black-sleeveless-blouse-in-raw-silk-with-sweetheart-neckline-thick-strap-with-back-hook-closure,//cdn.shopify.com/s/files/1/0636/0134/4666/files/black_sleeveless_blouse-m001blg09y-sg91508_2.jpg
 1.0,Dash and Dot,Other,7790,BLUE GEOMETRIC SEQUIN BIKINI,/products/blue-geometric-sequin-bikini-40342359244970,//cdn.shopify.com/s/files/1/0267/2394/2570/products/5_cd6fe617-b033-47fd-bd87-1ac402a6bb8d.png
+1.0,House of Sal,Other,2290,Blush Daisy Bikini Set with Sheer Skirt,/products/ubw237,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW237A.jpg
 1.0,Dash and Dot,Other,7790,CROCHET BIKINI,/products/crochet-bikini-40342361866410,//cdn.shopify.com/s/files/1/0267/2394/2570/products/1_84d5ea47-3a43-448e-9e01-f47cfd00a75d.png
 1.0,The House of Rare,Other,2111,Rareism Women's Esme Black Shoulder Strap Plain Sleeveless Mini Bodysuit Swimsuit,/products/esme-womens-swimsuit-black,//cdn.shopify.com/s/files/1/0752/6435/files/ESMEBLACK__ESMEBLACK12599_c8956cea-2aee-46fa-851d-70bb6600ed14_1.webp
 1.0,Miss Mosa,Other,2299,Galatea 2Pcs Bikini Swimsuit,/products/galatea-2pcs-bikini-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/O1CN01jFx7ptH2RjK2b0cZ__2218266748496-0-cib_jpg.jpg
@@ -76,8 +77,8 @@ p_innerwear,brand,category,price,title,url,image
 0.999,Store No 6,Lehengas,11949,CLASSIC CONTOUR LEHENGA WITH DARK DESIRE BLOUSE,/products/classic-contour-lehenga-with-dark-desire-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_75ce4460-6d9f-4fc1-95eb-b19628c6b87b.jpg
 0.999,House of Sal,Co-ord sets,1790,Ocean Bloom | Ivory White,/products/ocean-bloom,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW115A_1.jpg
 0.999,Swtantra,Tops & shirts,1599,Black Leaf Lace Corset with Straps,/products/black_leaf_lace_corset_with_straps,//cdn.shopify.com/s/files/1/0249/8212/6654/files/ST14828.jpg
-0.999,Okhai,Tops & shirts,6252,Dressfolk Ruhika Tissue Blouse,/products/dressfolk-ruhika-tissue-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2025-562-BL_1.webp
 0.999,Sand by Shirin,Pants,8990,Daydream Shorts (Lemon Postcards Print),/products/the-daydream-shorts-lemon-postcards-print,//cdn.shopify.com/s/files/1/0550/3316/8080/files/The_Daydream_Shorts_Lemon_Postcards_Print_-re-1.jpg
+0.999,Okhai,Tops & shirts,6252,Dressfolk Ruhika Tissue Blouse,/products/dressfolk-ruhika-tissue-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2025-562-BL_1.webp
 0.999,Dressfolk,Tops & shirts,1932,Inaha,/products/inaha,//cdn.shopify.com/s/files/1/0329/4828/9673/products/48.jpg
 0.999,Miss Mosa,Dresses,2599,Corea Bustier Mini Dress,/products/corea-bustier-mini-dress,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Corea_Bustier_Mini_Dress_1.jpg
 0.999,Ekaya,Tops & shirts,12975,ZEBRA BRALETTE,/products/zebra-bralette,//cdn.shopify.com/s/files/1/0799/3835/5477/files/26_2e1305df-4794-4574-9e76-9232775e4b91.jpg
@@ -87,8 +88,8 @@ p_innerwear,brand,category,price,title,url,image
 0.999,Dash and Dot,Tops & shirts,1695,KNITTED LACE BRALETTE,/products/knitted-lace-bralette-46417164763306,//cdn.shopify.com/s/files/1/0267/2394/2570/files/1_509556f9-f20c-446a-9e35-cfa3d42f4903.jpg
 0.999,Chidiyaa,Tops & shirts,3890,Mahua Khimkab Brocade Blouse - Nargiz,/products/mahua-khimkab-brocade-blouse-nargiz,//cdn.shopify.com/s/files/1/0414/3552/9370/files/20.png
 0.999,Ekaya,Tops & shirts,15975,The Saphire Blouse in Ice Blue,/products/bandeau-blouse-3,//cdn.shopify.com/s/files/1/0799/3835/5477/files/EkayaDay05-78.jpg
-0.999,Tilfi,Tops & shirts,6500,Peach Long Sleeved Silk by Cotton Blouse,/products/peach-long-sleeved-chanderi-blouse,//cdn.shopify.com/s/files/1/1224/2138/products/TB076-_2.jpg
 0.999,Ekaya,Tops & shirts,15975,The Moonlit Corset,/products/the-moonlit-corset,//cdn.shopify.com/s/files/1/0799/3835/5477/files/DSC03785.jpg
+0.999,Tilfi,Tops & shirts,6500,Peach Long Sleeved Silk by Cotton Blouse,/products/peach-long-sleeved-chanderi-blouse,//cdn.shopify.com/s/files/1/1224/2138/products/TB076-_2.jpg
 0.999,Anvi Couture,Tops & shirts,2650,Pink Sleeveless Queen Anne Blouse with Back Closer,/products/pink-sleeveless-queen-anne-blouse-with-back-closer,//cdn.shopify.com/s/files/1/0688/8498/8193/files/resized4d.jpg
 0.999,Miss Mosa,Tops & shirts,1399,Prerto Summer Tops with Inbuilt Bra,/products/prerto-summer-tops-with-inbuilt-bra,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Prerto_Summer_Tops_with_Inbuilt_Bra_1.jpg
 0.999,Anvi Couture,Tops & shirts,2650,Butter Yellow Sleeveless Saree Blouse With Queen Anne Neckline,/products/butter-yellow-sleeveless-saree-blouse-with-queen-anne-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_7115copy.jpg
@@ -102,8 +103,8 @@ p_innerwear,brand,category,price,title,url,image
 0.999,Anvi Couture,Tops & shirts,2820,Black Sleeveless Blouse in Raw Silk with Plunging V-Neckline,/products/black-sleeveless-blouse-in-raw-silk-with-plunging-v-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/7_1_202511_36_37PM.jpg
 0.999,Anvi Couture,Tops & shirts,2650,White Sleeveless Blouse in Cotton with Square Neckline and Back Cutout,/products/white-sleeveless-blouse-in-cotton-with-square-neckline-and-back-cutout,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6199.jpg
 0.999,Miss Mosa,Tops & shirts,1499,Jenny Tank Tops with Inbuilt Bra,/products/jenny-tank-tops-with-inbuilt-bra,//cdn.shopify.com/s/files/1/0250/7571/2047/files/mmshoot-2024.webp
-0.999,Kalki Fashion,Tops & shirts,9445,Champagne Blouse With Heavy Embroidery Detailing And Plunge Neckline,/products/champagne-blouse-with-heavy-embroidery-detailing-and-plunge-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/champagne_blouse_with_heavy_embroidery_detailing-m001blm538y-sg85408_5.jpg
 0.999,Miss Mosa,Tops & shirts,1399,Prerto Summer Tops with Inbuilt Bra In Pink,/products/prerto-summer-tops-with-inbuilt-bra-in-pink,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Prerto_Summer_Tops_with_Inbuilt_Bra_2.jpg
+0.999,Kalki Fashion,Tops & shirts,9445,Champagne Blouse With Heavy Embroidery Detailing And Plunge Neckline,/products/champagne-blouse-with-heavy-embroidery-detailing-and-plunge-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/champagne_blouse_with_heavy_embroidery_detailing-m001blm538y-sg85408_5.jpg
 0.999,Kalki Fashion,Tops & shirts,3294,Bottle Green Blouse In Velvet With Sweetheart Neckline,/products/bottle-green-blouse-in-velvet-with-sweetheart-neckline-online-kalki-fashion-m001509698y-sg33239,//cdn.shopify.com/s/files/1/0636/0134/4666/files/bottle-green-blouse-in-velvet-with-sweetheart-neckline-online-kalki-fashion-m001509698y-sg33239_4.jpg
 0.999,Kalki Fashion,Tops & shirts,3294,Wine Sleeveless Blouse In Velvet With Cut Out At The Waist,/products/wine-sleeveless-blouse-in-velvet-with-cut-out-at-the-waist-online-kalki-fashion,//cdn.shopify.com/s/files/1/0636/0134/4666/files/wine-sleeveless-blouse-in-velvet-with-cut-out-at-the-waist-online-kalki-fashion-m001509700y-sg33218_4.jpg
 0.999,Kalki Fashion,Tops & shirts,3294,Red Blouse In Velvet With Sweetheart Neckline And Curved Hem,/products/red-blouse-in-velvet-with-sweetheart-neckline-online-kalki-fashion-m001509698y-sg33242,//cdn.shopify.com/s/files/1/0636/0134/4666/files/red-blouse-in-velvet-with-sweetheart-neckline-online-kalki-fashion-m001509698y-sg33242_3.jpg
@@ -117,8 +118,8 @@ p_innerwear,brand,category,price,title,url,image
 0.999,Kalki Fashion,Tops & shirts,4065,Black Sequin Spaghetti Strap Blouse In A Sweetheart Neckline Straight Hemline With Side Zip Closure,/products/black-sequin-spaghetti-strap-blouse-in-a-sweetheart-neckline-straight-hemline-with-side-zip-closure,//cdn.shopify.com/s/files/1/0636/0134/4666/files/black_sequin_spaghetti-m001blg03y-sg91502_2.jpg
 0.999,Kalki Fashion,Tops & shirts,3845,Navy Blue Blouse In Tussar Silk With Plunging Neckline And Side Zip Closure,/products/navy-blue-blouse-in-tussar-silk-with-plunging-neckline-and-side-zip-closure,//cdn.shopify.com/s/files/1/0636/0134/4666/files/navy_blue_blouse-m001blg01y-sg91500_7.jpg
 0.999,Kalki Fashion,Tops & shirts,4995,Black Sleeveless Blouse In A Sweetheart Neck Line Straight Hem Line With Back Zip Closure,/products/black-sleeveless-blouse-in-a-sweetheart-neck-line-straight-hem-line-with-back-zip-closure,//cdn.shopify.com/s/files/1/0636/0134/4666/files/black_sleeveless_blouse-m001blonra06y-sg95281_2.jpg
-0.999,House of Sal,Other,2190,Amalfi Bikini Set with Sheer Skirt,/products/ubw242,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW242A_eb4f9795-3322-4124-a5dd-28e67b687a89.jpg
 0.999,Tilfi,Other,150000,'Devangana' Brass Metal Repousse Sculpture,/products/devangana-brass-metal-repousse-sculpture,//cdn.shopify.com/s/files/1/1224/2138/files/THTOBR10009UBlouseMetalRepousseSculpture0_11eb3fff-89ba-4dfc-a382-843c4a2e48f6.jpg
+0.999,House of Sal,Other,2190,Amalfi Bikini Set with Sheer Skirt,/products/ubw242,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW242A_eb4f9795-3322-4124-a5dd-28e67b687a89.jpg
 0.999,House of Sal,Other,1890,Zia Bikini Set,/products/ubw243,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW243A.jpg
 0.999,The House of Rare,Other,1979,Rareism Women's Adele Dusky Green Polyester Shoulder Strap Plain Shoulder Strap Mini Bodysuit Swimsuit,/products/adele-womens-swimsuit-dusky-green,//cdn.shopify.com/s/files/1/0752/6435/files/ADELEGREEN__ADELEGREEN13003_d619b272-76e1-4f17-a0ba-10dc679c096d.webp
 0.999,Miss Mosa,Other,2399,Makena 2Pcs Polka Bikini Swimsuit,/products/makena-2pcs-polka-bikini-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/O1CN01xxGAPt27Z2Pa0TNgo__2212156567810-0-cib_jpg.jpg
@@ -145,7 +146,7 @@ p_innerwear,brand,category,price,title,url,image
 0.998,Tilfi,Tops & shirts,12500,Off White Pure Silk Twill Blouse,/products/off-white-pure-silk-twill-blouse,//cdn.shopify.com/s/files/1/1224/2138/files/TWOWB01-1_1c1fbd65-de89-4964-a821-ec2fe3924d06.jpg
 0.998,Store No 6,Tops & shirts,3799,PULSE PREMIER BLOUSE,/products/pulse-premier-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_c4c3cae9-241b-475a-9b75-bc3bb0f531d2.jpg
 0.998,Miss Mosa,Nightwear & loungewear,2499,Aria Bralette Nightsuit Pant Set,/products/aria-bralette-nightsuit-pant-set,//cdn.shopify.com/s/files/1/0250/7571/2047/files/1688_image_share_b0f18149860a1d76f2e1ffe9badf2f06_jpg.jpg
-0.998,Ranna Gill,Tops & shirts,8260,Velo Bustier,/products/velo-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession2005.jpg
+0.998,Ranna Gill,Tops & shirts,5000,Velo Bustier,/products/velo-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession2005.jpg
 0.998,Sand by Shirin,Tops & shirts,5999,Elizabeth Bandeau Top (Ivory - Natural),/products/elizabeth-bandeau-top-ivory-natural,//cdn.shopify.com/s/files/1/0550/3316/8080/files/3_690624f7-b647-40ff-87d5-88994769ecbd.jpg
 0.998,Store No 6,Tops & shirts,3899,BERRY BLOCKBUSTER BLOUSE,/products/berry-blockbuster-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/b.jpg_1__11zon.jpg
 0.998,Miss Mosa,Tops & shirts,1699,Yana Lace Bodysuit,/products/yana-lace-bodysuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/mmshoot-190.webp
@@ -182,13 +183,11 @@ p_innerwear,brand,category,price,title,url,image
 0.998,Torani,Tops & shirts,21500,Gulghast Geetika Blouse,/products/gulghast-geetika-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/0I9A2000.jpg
 0.997,Miss Mosa,Tops & shirts,2599,Beenie Statement Corset Blouse,/products/beenie-statement-corset-blouse,//cdn.shopify.com/s/files/1/0250/7571/2047/files/3d7348b6-9208-4f58-b6b9-22210259943d.png
 0.997,Dash and Dot,Co-ord sets,5145,DRAPE SKIRT SET,/products/drape-skirt-set-45761684930730,//cdn.shopify.com/s/files/1/0267/2394/2570/files/CDash_Dot-13-12-2218772.jpg
-0.997,Ranna Gill,Tops & shirts,5880,Sharon Corset,/products/sharon-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/5_26a1c36a-742e-4e1c-8e50-29e5d3042188.jpg
 0.997,Dressfolk,Tops & shirts,3000,Violet Current,/products/violet-current,//cdn.shopify.com/s/files/1/0329/4828/9673/files/65_5142d163-a652-4e84-a1cd-6ead980e008a.jpg
 0.997,Dressfolk,Tops & shirts,3200,Peachy Perfection,/products/algae-motion-copy,//cdn.shopify.com/s/files/1/0329/4828/9673/files/7_50da5617-72f9-43cb-8da8-7f9e4bf57825.jpg
 0.997,Handme,Tops & shirts,1999,Red Heritage Premium Silk Blouse,/products/red-heritage-premium-silk-blouse,//cdn.shopify.com/s/files/1/0551/2839/1835/files/dcew.jpg
 0.997,Dressfolk,Tops & shirts,5428,Nivaz,/products/nivaz,//cdn.shopify.com/s/files/1/0329/4828/9673/files/WebsiteResizeListing_4.png
 0.997,Miss Mosa,Nightwear & loungewear,2599,Calista 3Pcs Lace Bow Gingham Nightsuit Short Set,/products/calista-3pcs-lace-bow-gingham-nightsuit-short-set,//cdn.shopify.com/s/files/1/0250/7571/2047/files/1688_image_share_98ec61ffdfc331ca3569e6333c54ead0_jpg.jpg
-0.997,Ranna Gill,Pants,8260,Juno Shorts,/products/juno-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession1985_bc37894b-8bca-456e-ae09-1ba7bceca01f.jpg
 0.997,Sand by Shirin,Co-ord sets,23380,Sardinia Top & Florence Pants (Natural),/products/sardinia-co-ord-sets-natural,//cdn.shopify.com/s/files/1/0550/3316/8080/files/img64079a_c035b6a3-b0ad-44ae-8404-6cc08527aa30.jpg
 0.997,Sand by Shirin,Tops & shirts,14690,Sardinia Bandeau (Natural),/products/sardinia-bandeau-natural,//cdn.shopify.com/s/files/1/0550/3316/8080/products/img64079a.jpg
 0.997,Sand by Shirin,Tops & shirts,2999,SAND Island Bandeau (Tropical),/products/sand-island-bandeau-tropical,//cdn.shopify.com/s/files/1/0550/3316/8080/files/1_3aa1ea7b-8940-4633-a21b-419b0541dc83.jpg
@@ -267,7 +266,7 @@ p_innerwear,brand,category,price,title,url,image
 0.995,Miss Mosa,Other,2599,Glendall One Piece Swimsuit with Detachable Sleeves,/products/glendall-one-piece-swimsuit-with-detachable-sleeves,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Glendall_One_Piece_Swimsuit_with_Detachable_Sleeves_1.jpg
 0.995,Torani,Tops & shirts,14500,Kasturi Oorjita Blouse,/products/kasturi-oorjita-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/105-03-22TORANI5703.jpg
 0.995,Torani,Tops & shirts,34500,Gulbaag Vardaa Blouse,/products/gulbaag-vardaa-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/07-10-20TORANI34164.jpg
-0.994,Ranna Gill,Tops & shirts,3995,Sasha Corset,/products/sasha-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard2_a351c44c-f92c-4490-bfe7-4fa115329e6c.jpg
+0.994,Ranna Gill,Tops & shirts,3000,Sasha Corset,/products/sasha-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard2_a351c44c-f92c-4490-bfe7-4fa115329e6c.jpg
 0.994,House of Sal,Fabrics & unstitched suits,2490,Mia Beach Set,/products/ubw244,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW244_A.jpg
 0.994,Abhishti,Tops & shirts,1000,Banarasi paan Zari Blouse-Metallic black,/products/banarasi-paan-zari-blouse-metallic-blackabi-bl12,//cdn.shopify.com/s/files/1/0560/5975/6592/products/37.jpg
 0.994,Tilfi,Tops & shirts,10500,Off-White Pure Tissue Blouse,/products/tb168-golden-golden-blouse,//cdn.shopify.com/s/files/1/1224/2138/files/Jun17-016.jpg
@@ -313,7 +312,7 @@ p_innerwear,brand,category,price,title,url,image
 0.993,Torani,Tops & shirts,24500,Gul-Mohar Gurmeet Blouse,/products/gul-mohar-gurmeet-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/06-06-23TORANI5284.png
 0.993,Torani,Tops & shirts,18500,Badami Amithi Blouse,/products/badami-amithi-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/06-06-23TORANI4628_88b66260-6827-42a5-ac83-886f1c0ca8f4.png
 0.993,Torani,Tops & shirts,11500,Gulghast Daavya Blouse,/products/gulghast-daavya-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/29_9e08dd26-c8f7-4281-99f5-a7c440d9787e.png
-0.992,Ranna Gill,Pants,4900,Pisa Shorts,/products/pisa-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/finalEdit_0031_remove29.jpg
+0.992,Ranna Gill,Pants,3000,Pisa Shorts,/products/pisa-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/finalEdit_0031_remove29.jpg
 0.992,Dressfolk,Tops & shirts,4400,Amethyst Mosaic,/products/bronze-prism-copy,//cdn.shopify.com/s/files/1/0329/4828/9673/files/1_198ca84f-2a64-4132-9d09-823033644fb6.jpg
 0.992,Dressfolk,Tops & shirts,4400,Jade Current,/products/lilac-drift-copy,//cdn.shopify.com/s/files/1/0329/4828/9673/files/73_86e1d6b9-e05e-4c36-a05e-23448c16f0f7.jpg
 0.992,Dressfolk,Tops & shirts,3600,Mauve Arc,/products/mauve-arc,//cdn.shopify.com/s/files/1/0329/4828/9673/files/17_5e0a9b69-d308-4703-be49-3843035ba821.jpg
@@ -378,7 +377,7 @@ p_innerwear,brand,category,price,title,url,image
 0.989,Torani,Tops & shirts,18500,Neeli Gauraiya Rimita Blouse,/products/neeli-gauraiya-rimita-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/12_ee5a1e8e-86ec-423f-a727-c8e1c5243c38.png
 0.989,Torani,Tops & shirts,28000,Surkh Nida Blouse,/products/surkh-nida-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/1_2b66f7aa-5a8a-4c7e-a178-adfc7df74bae.png
 0.989,Torani,Tops & shirts,42500,Swetah Hansini Blouse,/products/swetah-hansini-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/TORANI_01-03-2012544_330a1ae4-acfa-4542-8530-8f6fc3f90404_1.jpg
-0.988,Ranna Gill,Tops & shirts,6400,Emelia Bustier,/products/emelia-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0002_UntitledSession0622.jpg
+0.988,Ranna Gill,Tops & shirts,5000,Emelia Bustier,/products/emelia-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0002_UntitledSession0622.jpg
 0.988,Sand by Shirin,Tops & shirts,15690,Clifton Bandeau Top (Taupe - Silver),/products/clifton-bandeau-top-taupe-silver,//cdn.shopify.com/s/files/1/0550/3316/8080/files/1_38448076-df25-45c2-a619-bf196aa728a1.jpg
 0.988,Store No 6,Tops & shirts,3899,SURMAI JAWHAR MELANGE BLOUSE,/products/surmai-jawhar-melange-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/1_97eb121f-94a9-496e-8b49-d2f6495f16d1-265446.jpg
 0.988,Ekaya,Tops & shirts,15975,The Sage Blouse,/products/bandeau-blouse-1,//cdn.shopify.com/s/files/1/0799/3835/5477/files/EkayaDay05-52.jpg
@@ -435,8 +434,8 @@ p_innerwear,brand,category,price,title,url,image
 0.985,Kresha Bajaj,Sarees,525000,Aurelie,/products/aurelie,//cdn.shopify.com/s/files/1/0673/0108/1346/files/Aurelie.jpg
 0.985,Shantanu & Nikhil,Pants,8250,Printed Retro Flared Trousers,/products/printed-retro-flared-trousers-997102,//cdn.shopify.com/s/files/1/0730/5170/1317/files/SNBS24WTR30033_1.jpg
 0.985,Torani,Tops & shirts,46000,Mogra Rubani Blouse,/products/mogra-rubani-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/JYSS21001ABLIVR2203-02.jpg
-0.984,Ranna Gill,Dresses,9400,Octavia Strip Midi Dress,/products/octavia-strip-midi-dress,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0004_c-79.jpg
 0.984,Kelin,Tops & shirts,1299,ARTELIA Lace Cut-Out Top (Wine),/products/artelia-wine-lace-cut-out-top,//cdn.shopify.com/s/files/1/0695/5017/8553/files/ARTELIA_Lace_Cut-Out_Top_Wine.jpg
+0.984,Ranna Gill,Dresses,9400,Octavia Strip Midi Dress,/products/octavia-strip-midi-dress,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0004_c-79.jpg
 0.984,Ranna Gill,Tops & shirts,5880,Betsy Bustier,/products/betsy-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/products/UntitledCapture5940.jpg
 0.984,Label NOBO,Co-ord sets,8880,Ain't No Better Crochet' Handmade Set,/products/aint-no-better-crochet-handmade-set-in-black,//cdn.shopify.com/s/files/1/0860/3444/8663/files/Zatarafringedress-ZAT3_0-43_a2823f89-3435-4cb7-b15d-623ab09d5508.jpg
 0.984,Dressfolk,Tops & shirts,2944,Bhavika,/products/bhavika,//cdn.shopify.com/s/files/1/0329/4828/9673/files/2_14_2254eec1-38d7-46cb-ace1-88d912dfa091.jpg
@@ -563,8 +562,8 @@ p_innerwear,brand,category,price,title,url,image
 0.975,Miss Mosa,Other,3399,Cresta 2 Pcs Swimsuit With Sarong,/products/cresta-2-pcs-swimsuit-with-sarong,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Cresta_2_Pcs_Swimsuit_With_Sarong_1.jpg
 0.975,Miss Mosa,Other,2599,Mavis Cutout Swimsuit With Skirt,/products/mavis-cutout-swimsuit-with-skirt,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Mavis_Cutout_Swimsuit_With_Skirt_1.jpg
 0.975,Raw Mango,Tops & shirts,24000,DANTRI,/products/dantri-1-green-silk-satin-blouse,//cdn.shopify.com/s/files/1/0262/6315/8833/files/20250408_RM_0973_5ca033d4-a238-4461-9b9b-1350b298ab58.jpg
-0.974,Ranna Gill,Pants,8280,Mary Shorts,/products/mary-short,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0003_UntitledSession4362.jpg
 0.974,Zlaata,Tops & shirts,1499,Green Bandhani Printed Crop Top,/zlaata-india/tops-tunics/green-bandhani-printed-crop-top/570/select,//d29bsa0z5pb231.cloudfront.net/uploads/images/463871061_1781939049.webp
+0.974,Ranna Gill,Pants,8280,Mary Shorts,/products/mary-short,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0003_UntitledSession4362.jpg
 0.974,Ranna Gill,Tops & shirts,8880,Aster Bustier,/products/aster-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0002_UntitledSession4362.jpg
 0.974,Anvi Couture,Tops & shirts,3500,Designer Halter Neck Blouse in Peach Colour,/products/designer-halter-neck-blouse-in-peach-colour,//cdn.shopify.com/s/files/1/0688/8498/8193/files/Designer_Halter_Neck_Blouse_in_Peach_Colour_image_1.jpg
 0.974,Suta,Tops & shirts,2600,Peach Olive Combo,/products/peach-olive-combo,//cdn.shopify.com/s/files/1/0026/6544/7536/files/PeachOlivecombo_5_-19.jpg
@@ -611,6 +610,7 @@ p_innerwear,brand,category,price,title,url,image
 0.971,Sacred Weaves,Tops & shirts,4500,Pastel Orange Cotton Silk Banarasi Ready-made Blouse,/products/pastel-orange-chanderi-silk-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/SWCDRCTN_1.jpg
 0.971,Anvi Couture,Tops & shirts,2650,Red Blouse with Sleeveless Sweetheart Neck and Back Wide U Closure,/products/red-blouse-with-sleeveless-sweetheart-neck-and-back-wide-u-closure,//cdn.shopify.com/s/files/1/0688/8498/8193/files/Red_Blouse_with_Sleeveless_Sweetheart_Neck_and_Back_Wide_U_Closure_Front.jpg
 0.971,Anvi Couture,Tops & shirts,2650,Black Sleeveless Blouse with Round Neckline,/products/black-sleeveless-blouse-with-round-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/8_2_20256_11_55PM.jpg
+0.971,Peachmode,Sarees,2599,Cherry Red Satin Ready To Wear Saree with Soft Ombre Tones and Intricate Stone Border,/products/cherry-red-satin-ready-to-wear-saree-with-soft-ombre-tones-and-intricate-stone-border,//cdn.shopify.com/s/files/1/0637/4834/1981/files/6_AKSHY-101-C-PEACHMODE.jpg
 0.971,Kalki Fashion,Tops & shirts,5245,Onion Pink Half Sleeves Blouse in Velvet With Sweetheart Neckline,/products/onion-pink-half-sleeves-blouse-in-velvet-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/onion_pink_half_sleeves_blouse_in_velvet_with_sweetheart_neckline-sg148039_3.jpg
 0.971,Miss Mosa,Other,2199,Tiffany Statement Swimsuit,/products/tiffany-statement-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Tiffany_Statement_Swimsuit_1.jpg
 0.971,Mishru,Co-ord sets,150000,lyrata Skirt Set,/products/lyrata-skirt-set,//cdn.shopify.com/s/files/1/0766/4985/7279/files/Mishru_685.jpg
@@ -629,7 +629,6 @@ p_innerwear,brand,category,price,title,url,image
 0.969,Anvi Couture,Tops & shirts,2650,Black Cotton Silk  Sleeveless Blouse with  Queen Anne Neckline,/products/black-cotton-silk-sleeveless-blouse-with-queen-anne-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6473copy.jpg
 0.969,Suta,Tops & shirts,2600,Tie The Knot,/products/tie-the-knot-blouse,//cdn.shopify.com/s/files/1/0026/6544/7536/files/SUTABL0249L-5.jpg
 0.969,Anvi Couture,Tops & shirts,2550,Light Pink Round Neck Spaghetti Strap blouse,/products/light-pink-round-neck-spaghetti-strap-blouse,//cdn.shopify.com/s/files/1/0688/8498/8193/files/6_21_202510_08_21PM.jpg
-0.969,Anvi Couture,Tops & shirts,3550,Maroon Velvet Sleeveless Blouse with Sweetheart Neckline,/products/maroon-velvet-sleeveless-blouse-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_0323copy-992887.jpg
 0.969,Suta,Tops & shirts,1300,Misty Bushes,/products/misty-bushes,//cdn.shopify.com/s/files/1/0026/6544/7536/products/misty-bushes-blouse-638596.jpg
 0.969,Miss Mosa,Tops & shirts,2249,Rivka Lace Corset Bodysuit In White,/products/rivka-lace-bodysuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Rivka_Lace_Corset_Bodysuit_In_White_1.jpg
 0.969,Kalki Fashion,Tops & shirts,3995,Black Floral Printed Pleated Halter Neck Blouse,/products/black-floral-printed-pleated-halter-neck-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/black-floral-printed-pleated-halter-neck-blouse-sg388803-1_4c23f94d-b4a0-4a1c-89f0-66d399378be9.jpg
@@ -647,7 +646,7 @@ p_innerwear,brand,category,price,title,url,image
 0.967,Lavanya The Label,Nightwear & loungewear,329,Bride Embroidered Red Silk Shorts With Camisole Set,/products/bride-embroidered-red-silk-shorts-with-camisole-set,//cdn.shopify.com/s/files/1/0682/3755/8034/files/1_2_66a6ebd1-f659-40ba-93ff-fa4cf3fc8b2b.jpg
 0.967,Suta,Tops & shirts,2500,Nakhra Alat Palat,/products/nakhra-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Nakhra_Alat_Palat.png
 0.967,Miss Mosa,Dresses,1899,Beccy Summer Lace Up Holiday Dress,/products/beccy-summer-lace-up-holiday-dress,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Beccy_Summer_Lace_Up_Holiday_Dress_1.jpg
-0.966,Ranna Gill,Tops & shirts,4900,Iman Corset,/products/iman-corset-cp-56,//cdn.shopify.com/s/files/1/0600/0908/7140/products/C_3094e3a9-846f-471f-adc1-b507258b3050.jpg
+0.966,Ranna Gill,Tops & shirts,3000,Iman Corset,/products/iman-corset-cp-56,//cdn.shopify.com/s/files/1/0600/0908/7140/products/C_3094e3a9-846f-471f-adc1-b507258b3050.jpg
 0.966,Dressfolk,Tops & shirts,2116,Anaiya,/products/anaiya,//cdn.shopify.com/s/files/1/0329/4828/9673/files/1_37_6999ef35-f5ee-45cb-a28e-fc6910d431f3.jpg
 0.966,Suta,Tops & shirts,2500,Genda Alat Palat,/products/genda-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/GendaAlatPalat.png
 0.966,Swtantra,Tops & shirts,1299,Little Pink Blouse,/products/little-pink-blouse,//cdn.shopify.com/s/files/1/0249/8212/6654/files/SW0551.jpg
@@ -704,7 +703,7 @@ p_innerwear,brand,category,price,title,url,image
 0.961,Miss Mosa,Other,2399,Rexy One Piece Swimsuit In White,/products/rexy-one-piece-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/products/Rexy_One_Piece_Swimsuit_In_White_1.jpg
 0.961,Shantanu & Nikhil,Skirts,94500,Platinova Tailored Mini Skirt,/products/platinova-tailored-mini-skirt,//cdn.shopify.com/s/files/1/0730/5170/1317/files/SNLSS25WSKT0027_3skirt.jpg
 0.961,Torani,Tops & shirts,17500,Jamuni Oshma Blouse,/products/jamuni-oshma-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/14-11-2021-TORANI0007-3.jpg
-0.96,Ranna Gill,Tops & shirts,3250,Hanna Blouse,/products/hanna-blouse,//cdn.shopify.com/s/files/1/0600/0908/7140/products/5_1d5c61e6-2e1e-4ada-a60b-7f27fc227749.jpg
+0.96,Ranna Gill,Tops & shirts,3000,Hanna Blouse,/products/hanna-blouse,//cdn.shopify.com/s/files/1/0600/0908/7140/products/5_1d5c61e6-2e1e-4ada-a60b-7f27fc227749.jpg
 0.96,Miss Mosa,Tops & shirts,1999,Posy Shimmer Corset Top,/products/posy-shimmer-corset-top,//cdn.shopify.com/s/files/1/0250/7571/2047/files/O1CN01CbrhrW2IQIbUs3U1k__2217572789280-0-cib_jpg.jpg
 0.96,Sand by Shirin,Tops & shirts,12990,Madagascar Structured Bandeau (Light Crème),/products/madagascar-structured-bandeau-light-creme,//cdn.shopify.com/s/files/1/0550/3316/8080/files/1_83f6024f-506a-412d-b5bb-824d29c5054b.jpg
 0.96,Anvi Couture,Tops & shirts,2850,Silver Tissue Sleeveless Saree Blouse with V Neckline,/products/silver-tissue-sleeveless-saree-blouse-with-v-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6562copy.jpg
@@ -747,7 +746,7 @@ p_innerwear,brand,category,price,title,url,image
 0.956,BANANA labs,Pants,1650,BANANA Pumpkin Pants,/products/banana-pumpkin-pants,//cdn.shopify.com/s/files/1/0604/3208/9261/products/UntitledCatalog02963_37c73aa6-2494-4af4-852c-e3bbdb2994ad.jpg
 0.956,Kresha Bajaj,Lehengas,530000,Bijou,/products/bijou,//cdn.shopify.com/s/files/1/0673/0108/1346/files/WhatsAppImage2026-11-13at12.09.53.jpg
 0.955,Tikhi Imli,Tops & shirts,590,White colour tafetta sleeveless blouse,/products/white-colour-tafetta-sleeveless-blouse,//cdn.shopify.com/s/files/1/0721/6667/0656/files/BL_99_1.jpg
-0.955,Ranna Gill,Pants,6480,Ela Shorts,/products/ela-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0003_UntitledSession3421.jpg
+0.955,Ranna Gill,Pants,5000,Ela Shorts,/products/ela-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0003_UntitledSession3421.jpg
 0.955,Chidiyaa,Tops & shirts,2490,Sandhya Black Mashru Silk Blouse - RSH,/products/sandhya-black-mashru-silk-blouse-rsh,//cdn.shopify.com/s/files/1/0414/3552/9370/files/6.jpg_5.jpg
 0.955,Anavila,Tops & shirts,14400,Rose Riviera Blouse,/shop/collection/ete/rose-riviera-blouse/,//www.anavila.com/wp-content/uploads/Rose-Riviera-Blouse_A.jpg
 0.955,Miss Mosa,Tops & shirts,1949,Misto Embroidered Bustier,/products/misto-embroidered-bustier,//cdn.shopify.com/s/files/1/0250/7571/2047/products/Misto_Embroidered_Bustier_1.jpg
@@ -775,8 +774,9 @@ p_innerwear,brand,category,price,title,url,image
 0.953,Miss Mosa,Other,3599,Kiara 3d Floral Swimsuit With Skirt In Pink,/products/kiara-3d-floral-swimsuit-with-skirt,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Kiara_3d_Floral_Swimsuit_With_Skirt_In_Pink_1.jpg
 0.953,Mishru,Dresses,255000,Sobhita Dhulipala in Zailey Gown,/products/sobhita-dhulipala-zailey-gown,//cdn.shopify.com/s/files/1/0766/4985/7279/files/8_e70e086b-d8dd-4922-b21c-f8094e779c0d.png
 0.953,Torani,Tops & shirts,28000,Mahogany Nida Blouse,/products/mahogany-nida-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/07-10-20-TORANI36428_04aa97f9-79ed-413c-bb82-e2126f2a1b99.jpg
-0.952,Ranna Gill,Tops & shirts,5880,Rachal Bustier,/products/rachal-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0000_1.jpg
 0.952,Nishorama,Tops & shirts,1999,Anoushka Corset Top,/products/anoushka-corset-top,//cdn.shopify.com/s/files/1/0647/1614/4830/files/20_8d593f4a-d049-4675-b274-349e65af20b6.jpg
+0.952,Ranna Gill,Tops & shirts,3000,Rachal Bustier,/products/rachal-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0000_1.jpg
+0.952,Kalki Fashion,Lehengas,25995,Mermaid Metallic Ready-To-Wear Lehenga Saree in Knit,/products/mermaid-metallic-ready-to-wear-lehenga-saree-in-knit,//cdn.shopify.com/s/files/1/0636/0134/4666/files/mermaid_metallic_ready-to-wear_lehenga-sg136296_11.jpg
 0.952,Dressfolk,Tops & shirts,6400,Silver Sonata,/products/ruby-eclipse-copy,//cdn.shopify.com/s/files/1/0329/4828/9673/files/77_a73bc3fc-2f0a-4b4a-b0e9-cf5ae00f6ea5.jpg
 0.952,Miss Mosa,Dresses,2599,Ingrid Leopard Sequin Lace Midi Dress,/products/ingrid-leopard-sequin-lace-midi-dress,//cdn.shopify.com/s/files/1/0250/7571/2047/files/O1CN01YGRys027LksjugNaX__2215399627781-0-cib_jpg.jpg
 0.952,Sacred Weaves,Tops & shirts,4500,Teal Green Georgette Banarasi Ready-Made Blouse,/products/teal-blue-georgette-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/SWTGKD_1.jpg
@@ -859,7 +859,7 @@ p_innerwear,brand,category,price,title,url,image
 0.942,Kresha Bajaj,Dresses,165000,Astraea,/products/astraea,//cdn.shopify.com/s/files/1/0673/0108/1346/files/5c_d6c0da08-ed3b-4efa-a3e2-19a65280656a.jpg
 0.941,Tikhi Imli,Tops & shirts,1125,Mirror Work Embellished Sleeveless Saree Blouse,/products/mirror-work-embellished-sleeveless-saree-blouse,//cdn.shopify.com/s/files/1/0721/6667/0656/files/08A9485copy.jpg
 0.941,Miss Mosa,Nightwear & loungewear,2299,Elowen Lace Satin Nightsuit Set,/products/elowen-lace-satin-nightsuit-set,//cdn.shopify.com/s/files/1/0250/7571/2047/files/1688_image_share_b1362a95564ee18b515ea8ae06960907_jpg.jpg
-0.941,Ranna Gill,Tops & shirts,6400,LIA CORSET,/products/lia-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/products/5_6e4c3222-7f91-4056-97ef-27ae2d5557f2.jpg
+0.941,Ranna Gill,Tops & shirts,5000,LIA CORSET,/products/lia-corset,//cdn.shopify.com/s/files/1/0600/0908/7140/products/5_6e4c3222-7f91-4056-97ef-27ae2d5557f2.jpg
 0.941,Kalki Fashion,Tops & shirts,5695,Pine Green One Shoulder Cut Dana Embroidered Blouse,/products/pine-green-one-shoulder-cut-dana-embroidered-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/pine-green-one-shoulder-cut-dana-embroidered-blouse-sg384419-1_fcc99cf7-7d16-430a-bc58-0aa78b9aa73e.jpg
 0.941,Kalki Fashion,Tops & shirts,4394,Baby Pink Satin Blouse With Sweetheart Neckline And Full Sleeves,/products/baby-pink-satin-blouse-with-sweetheart-neckline-and-full-sleeves,//cdn.shopify.com/s/files/1/0636/0134/4666/files/baby_pink_satin_blouse_with_sweetheart_neckline_and_full_sleeves-sg148037_2.jpg
 0.94,Shivani Nirupam,Kurta sets,16499,Kamal Kitsch Sharara Set,/products/kamal-kitsch-sharara-set-1,//cdn.shopify.com/s/files/1/0563/0446/8047/files/2.use_11zon.jpg
@@ -868,7 +868,6 @@ p_innerwear,brand,category,price,title,url,image
 0.94,Anvi Couture,Tops & shirts,2700,Light Peach Sleeveless Organza Blouse with Sweetheart Neckline,/products/light-peach-sleeveless-organza-blouse-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/DSC_7183copy.jpg
 0.94,Miss Mosa,Other,2599,Maysa 2 Pcs Swimsuit With Skirt,/products/maysa-2-pcs-swimsuit-with-skirt,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Maysa_2_Pcs_Swimsuit_With_Skirt_10.jpg
 0.94,Aisha Rao,Co-ord sets,155799,Interstructa - Grey Soft Tulle Bodycon Set,/products/interstructa-grey-soft-tulle-bodycon-set-rts,//cdn.shopify.com/s/files/1/0596/8140/7028/files/interhana_bodycon_set.jpg
-0.94,Amit Aggarwal,Co-ord sets,195000,Corded Top With Metallic Skirt,/products/corded-top-with-metallic-skirt-and-drape-3,//cdn.shopify.com/s/files/1/0806/1252/4308/files/20250624_AmitAggarwal-AW25_30977.jpg
 0.94,Amit Aggarwal,Co-ord sets,310000,Corded Top With Metallic Skirt And Drape,/products/corded-top-with-metallic-skirt-and-drape-2,//cdn.shopify.com/s/files/1/0806/1252/4308/files/20250624_AmitAggarwal-AW25_30977.jpg
 0.939,House of Zelena,Pants,799,Ruched Cotton Black Maternity Legging (Pregnancy & Postpartum),/products/ruched-cotton-black-maternity-legging-pregnancy-postpartum,//cdn.shopify.com/s/files/1/0657/6521/2405/files/3.1_99ef94db-8af7-4e6c-8718-87e99b040741.jpg
 0.939,Anvi Couture,Tops & shirts,3250,Golden Sleeveless Blouse with Sweetheart Neckline and Back Closure,/products/golden-sleeveless-blouse-with-sweetheart-neckline-and-back-closure,//cdn.shopify.com/s/files/1/0688/8498/8193/files/6_21_202511_14_42PM.jpg
@@ -915,7 +914,6 @@ p_innerwear,brand,category,price,title,url,image
 0.931,Sundarii Handmade,Tops & shirts,1299,Gajari - Organic Kala Cotton Kutch mirror work blouse,/products/gajari-organic-kala-cotton-kutch-mirror-work-blouse,//cdn.shopify.com/s/files/1/0467/8402/0646/products/CarrotOrganicKalaCottonKutchMirrorworkblousefrontpose.jpg
 0.931,Anvi Couture,Tops & shirts,2700,Light Purple Broad Square Neck Sleeveless Blouse,/products/light-purple-broad-square-neck-sleeveless-blouse,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6941copy.jpg
 0.931,Miss Mosa,Other,2399,Ariel One Piece Swimsuit In Black,/products/ariel-one-piece-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/products/Ariel_One_Piece_Swimsuit_In_Black_2.jpg
-0.931,Payal Singhal,Pants,42500,Dark Blue Denim Bandhani Embroidered Jeans,/products/dark-blue-denim-bandhani-embroidered-jeans,//cdn.shopify.com/s/files/1/0712/8550/6284/files/PS-PT0137_01_Front.jpg
 0.931,Torani,Tops & shirts,29500,Sunehra Advaita Blouse,/products/sunehra-advaita-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/12-12-20-TORANI2666_11c586ba-7b7e-4a22-8f2b-4899c7d19db5.jpg
 0.93,Sacred Weaves,Tops & shirts,6000,Coral Pink Tissue Silk Banarasi Ready-Made Blouse,/products/coral-pink-tissue-silk-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/HO81047.jpg
 0.93,Sacred Weaves,Tops & shirts,5500,Sky Blue Katan Silk Brocade Banarasi Ready-Made Blouse,/products/sky-blue-katan-silk-brocade-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/SWSBKB.jpg
@@ -938,7 +936,7 @@ p_innerwear,brand,category,price,title,url,image
 0.929,Itrh,Tops & shirts,20000,Lucy Cowl Top,/products/lucy-cowl-top,//cdn.shopify.com/s/files/1/0692/8564/2553/products/ITRH-30-09-224334.jpg
 0.928,Shivani Nirupam,Sarees,27079,Petal Rush Pre-Draped Saree Set,/products/petal-rush-pre-draped-saree-set,//cdn.shopify.com/s/files/1/0563/0446/8047/files/Back1_50e382be-eca8-40da-bef0-0aa0e355dbda.png
 0.928,Kalki Fashion,Dresses,58950,Gold Metallic Hand Embroidered Indo Western Asymmetric Short Gown,/products/gold-metallic-hand-embroidered-indo-western-asymmetric-short-gown,//cdn.shopify.com/s/files/1/0636/0134/4666/files/gold-metallic-hand-embroidered-indo-western-asymmetric-short-gown-sg356285-1.jpg
-0.927,Ranna Gill,Tops & shirts,5880,Beryl Pleated Bustier,/products/beryl-pleated-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/beryl-pleated-bustier.jpg
+0.927,Ranna Gill,Tops & shirts,3000,Beryl Pleated Bustier,/products/beryl-pleated-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/beryl-pleated-bustier.jpg
 0.927,Sacred Weaves,Tops & shirts,6000,Peach Uppada Katan Silk Banarasi Ready-Made Blouse,/products/peach-uppada-katan-silk-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/HO80821_1.jpg
 0.927,Miss Mosa,Tops & shirts,1599,Rome Tank Tops with Inbuilt Bra,/products/rome-tank-tops-with-inbuilt-bra,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Rome_Tank_Tops_with_Inbuilt_Bra_1.jpg
 0.927,Anvi Couture,Tops & shirts,3250,Black Full Sleeves blouse with Sweetheart Neckline,/products/black-full-sleeves-blouse-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/8_10_202512_09_06AM.jpg
@@ -973,9 +971,9 @@ p_innerwear,brand,category,price,title,url,image
 0.922,Itrh,Dresses,89000,Dolly Singh in Celina Set,/products/western-dolly-singh-in-celina-set,//cdn.shopify.com/s/files/1/0692/8564/2553/files/9_463968fc-7157-4f4f-a56e-177edbec634c.jpg
 0.921,Okhai,Tops & shirts,4200,Dressfolk Abhr Linen Blouse,/products/dressfolk-abhr-linen-blouse,//cdn.shopify.com/s/files/1/2116/1923/files/2022-236-BL_1.webp
 0.921,Riyaasat,Tops & shirts,14995,Black Net Abstract Embellished Blouse,/products/black-net-abstract-embellished-blouse,//cdn.shopify.com/s/files/1/0780/2116/5367/files/wine-saree-in-net-with-sequin-thread-embroidery-rsaaa1440-8_62072ba6-766a-4c5e-83c0-98d15406987c.jpg
+0.921,Payal Singhal,Pants,42500,Dark Blue Denim Bandhani Embroidered Jeans,/products/dark-blue-denim-bandhani-embroidered-jeans,//cdn.shopify.com/s/files/1/0712/8550/6284/files/PS-PT0137_01_Front_e618dfff-b4cb-410d-8c9a-1d7e15b87552.jpg
 0.921,Torani,Tops & shirts,44500,Maahe Saahiba Blouse,/products/maahe-saahiba-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/11-08-24-TORANI4187_d835a392-3a64-4159-b8c1-4c39b96c380a.png
 0.92,Ekaya,Tops & shirts,28000,Flo Handembroidered Blouse,/products/flo-handembroidered-blouse-4,//cdn.shopify.com/s/files/1/0799/3835/5477/files/431-88.827copy.jpg
-0.92,Ranna Gill,Pants,7080,Olive Shorts,/products/olive-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/1_a16b476e-a6b1-43eb-8d07-3459296d59a1.jpg
 0.92,Suta,Tops & shirts,3200,Bloom Spill,/products/bloom-spill,//cdn.shopify.com/s/files/1/0026/6544/7536/files/edit-00724-2.jpg
 0.92,Suta,Tops & shirts,2500,Daily Alat Palat,/products/daily-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Daily_Alat_Palat.png
 0.92,Miss Mosa,Tops & shirts,1549,Luked Tank Tops with Inbuilt Bra,/products/luked-tank-tops-with-inbuilt-bra,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Luked_Tank_Tops_with_Inbuilt_Bra_1.jpg
@@ -992,13 +990,13 @@ p_innerwear,brand,category,price,title,url,image
 0.918,Kalki Fashion,Tops & shirts,6995,Bottle Green Tussar Silk Ikat Blouse,/products/bottle-green-tussar-silk-ikat-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/bottle-green-tussar-silk-ikat-blouse-sg402109-1_83126c95-9b43-448f-8f3d-62f1841a7f72.jpg
 0.918,Miss Mosa,Other,4299,Perline 2Pcs Printed Swimsuit With Pant,/products/perline-2pcs-printed-swimsuit-with-pant,//cdn.shopify.com/s/files/1/0250/7571/2047/files/O1CN016KLULV1tNDZPNNhZb__3865355889-0-cib_jpg.jpg
 0.918,Torani,Tops & shirts,24500,Mogra Roonhi Blouse,/products/mogra-roonhi-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/products/16-04-22-TORANI21439_9588e77a-e9d3-42df-aa73-d4db5b7d1114.jpg
+0.917,House of Sal,Dresses,1790,Ocean Elite | Cream Ivory,/products/ocean-elite,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW127A_c8e9c191-6b3c-4508-8576-92c87039076e.jpg
 0.917,Store No 6,Tops & shirts,4350,MAJESTIC CHANDELIER BLOUSE,/products/majestic-chandelier-blouse,//cdn.shopify.com/s/files/1/0743/0861/6494/files/A50A2481_11zon_11zon.jpg
 0.917,Ekaya,Tops & shirts,15975,The Phoenix Blouse,/products/the-noir-blouse-copy,//cdn.shopify.com/s/files/1/0799/3835/5477/files/DSC03726.jpg
 0.917,Ekaya,Tops & shirts,15975,Orchid Violet Balloon Sleeved Blouse,/products/orchid-violet-balloon-sleeved-blouse,//cdn.shopify.com/s/files/1/0799/3835/5477/products/DSC_3024_e42f14c4-8325-4961-8712-715613b54c5e.jpg
 0.917,Anvi Couture,Tops & shirts,2820,Firozi Blue Sleeveless Blouse in Raw Silk With Sweetheart Neckline,/products/firozi-blue-sleeveless-blouse-in-raw-silk-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/Firozi_Blue_Sleeveless_Blouse_in_Raw_Silk_With_Sweetheart_Neckline_Image-1.jpg
 0.917,Kalki Fashion,Tops & shirts,6995,Sky Blue Pure Tussar Silk Ikat Potal Stitched Blouse,/products/sky-blue-pure-tussar-silk-ikat-potal-stitched-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/sky-blue-pure-tussar-silk-ikat-potal-stitched-blouse-sg402130-1_4a8128d2-7557-4bb7-8cb1-3fc89a073fa3.jpg
 0.917,Kalki Fashion,Tops & shirts,4995,Dandelion Yellow Blouse In Raw Silk With Off Shoulder Half Sleeves And Sweetheart Neckline,/products/dandelion-yellow-blouse-in-raw-silk-with-off-shoulder-half-sleeves-and-sweetheart-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/dandelion_yellow_blouse_in_raw_silk_with_off_shoulder_half_s-m001bldy198y-sg77300_2.jpg
-0.917,House of Sal,Other,1790,Ocean Elite | Cream Ivory,/products/ocean-elite,//cdn.shopify.com/s/files/1/0694/5279/2124/files/UBW127A_c8e9c191-6b3c-4508-8576-92c87039076e.jpg
 0.917,Fabindia,Other,1687,Gold Adwaya Diya Gift Set,/products/gold-adwaya-diya-gift-set-20226892,//cdn.shopify.com/s/files/1/0808/7322/6479/files/20204035-01.jpg
 0.917,Mishru,Co-ord sets,345000,GISELLE SKIRT WITH V NECK BLOUSE,/products/giselle-skirt-with-v-neck-blouse,//cdn.shopify.com/s/files/1/0766/4985/7279/files/16_82b89455-5f5d-4cf8-8b92-bedc33063770.png
 0.916,Anavila,Tops & shirts,65000,Peach Applique Sleeveless Blouse,/shop/collection/aamod/peach-applique-sleeveless-blouse/,//www.anavila.com/wp-content/uploads/Peach-Applique-Sleeveless-Blouse_B-1.jpg
@@ -1006,7 +1004,6 @@ p_innerwear,brand,category,price,title,url,image
 0.916,Miss Mosa,Other,3399,Palma 2Pcs Swimsuit With Sarong,/products/palma-2pcs-swimsuit-with-sarong,//cdn.shopify.com/s/files/1/0250/7571/2047/files/WhatsAppImage2026-11-14at1.28.15PM_1.jpg
 0.916,Fabindia,Other,1780,Lavanya Diya Gift Set,/products/lavanya-diya-gift-set-20226913,//cdn.shopify.com/s/files/1/0808/7322/6479/files/20182099-01.jpg
 0.916,Aisha Rao,Sarees,179900,DewChant - teakberry tulle drape saree,/products/dewchant-teakberry-tulle-drape-saree,//cdn.shopify.com/s/files/1/0596/8140/7028/files/vaani_kapoovaani-kapoor-aisharao-teakberry-tulle-drape-sareer_aisharao.jpg
-0.915,Ranna Gill,Pants,4900,Lillian Shorts,/products/lillian-shorts,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0000_Look_34_DW_07_and_DW_07_SH_2007-copy.png
 0.915,Rahul Mishra,Tops & shirts,299500,Stardust Silk Satin Corset in Black,/products/stardust-silk-satin-corset-in-black,//cdn.shopify.com/s/files/1/0422/7773/2503/files/Look_14_59b30a21-9175-4c7b-94f2-b429649257b2.jpg
 0.915,Torani,Tops & shirts,25500,Raat Rani Damini Blouse,/products/raat-rani-damini-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/31-07-23TORANI9737_b993861e-357f-472e-9c17-038d3594804c.png
 0.914,Dressfolk,Tops & shirts,4140,Kamakshi,/products/kamakshi,//cdn.shopify.com/s/files/1/0329/4828/9673/files/2_caad0e94-1d87-4e5a-af63-9b6a2787ab3b.jpg
@@ -1053,7 +1050,7 @@ p_innerwear,brand,category,price,title,url,image
 0.907,Chidiyaa,Tops & shirts,2490,Enyo Blue Mashru Silk Blouse - NTC,/products/enyo-blue-mashru-silk-blouse-ntc,//cdn.shopify.com/s/files/1/0414/3552/9370/files/3-2026-08-13T114635.714.jpg
 0.907,Miss Mosa,Other,2449,Rosita Floral Swimsuit With Skirt In Pink,/products/rosita-floral-swimsuit-with-skirt,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Rosita_Floral_Swimsuit_With_Skirt_In_Pink_1.jpg
 0.906,Dressfolk,Tops & shirts,5200,Turquoise Mirage,/products/turquoise-mirage,//cdn.shopify.com/s/files/1/0329/4828/9673/files/35_e01cf49e-14f0-4d9e-b231-6f74c3476be4.jpg
-0.906,Ranna Gill,Tops & shirts,5900,Medisa Bustier,/products/medisa-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession0004.jpg
+0.906,Ranna Gill,Tops & shirts,5000,Medisa Bustier,/products/medisa-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/UntitledSession0004.jpg
 0.906,Dressfolk,Tops & shirts,4554,Pia,/products/pia,//cdn.shopify.com/s/files/1/0329/4828/9673/files/157.jpg
 0.906,Anvi Couture,Tops & shirts,2800,Blue Shimmer Party Wear Blouse with Sweetheart Neckline,/products/blue-shimmer-party-wear-blouse-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6447copy_d63c5afb-716e-4172-9b31-06c074c1bace.jpg
 0.906,Miss Mosa,Other,3999,Valeska Printed Swimsuit With Skirt,/products/valeska-printed-swimsuit-with-skirt,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Valeska_Printed_Swimsuit_With_Skirt_1.jpg
@@ -1096,7 +1093,7 @@ p_innerwear,brand,category,price,title,url,image
 0.899,Miss Mosa,Co-ord sets,2049,Matsel Statement Knit Coord Set,/products/matsel-statement-knit-coord-set,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Matsel_Statement_Knit_Coord_Set_1.jpg
 0.899,Ridhi Mehra,Lehengas,199100,Grace Lehenga Set,/products/grace,//cdn.shopify.com/s/files/1/1799/4587/files/RM21-11-233247.jpg
 0.899,Manish Malhotra,Lehengas,1285000,Alia Bhatt in our Lavish Grey Velvet Badla Lehenga Set,/products/alia-bhatt-in-our-lavish-grey-velvet-badla-lehenga-set-mm-pr-lh-35683_c-enq,//cdn.shopify.com/s/files/1/0718/5042/6468/files/MM-PR-LH-35683_C-ENQ-1.png
-0.898,Ranna Gill,Tops & shirts,4900,Leah Bustier,/products/leah-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard6_76564a17-15c6-41d5-a0ca-ece8f52837c3.jpg
+0.898,Ranna Gill,Tops & shirts,3000,Leah Bustier,/products/leah-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Artboard6_76564a17-15c6-41d5-a0ca-ece8f52837c3.jpg
 0.898,Sacred Weaves,Tops & shirts,6000,Orange Pink Satin Silk Tanchoi Banarasi Ready-Made Blouse,/products/orange-pink-satin-silk-tanchoi-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/HO80773.jpg
 0.898,Suta,Tops & shirts,2500,Chulbuli Alat Palat,/products/chulbuli-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Chulbuli_Alat_Palat.png
 0.898,Sacred Weaves,Tops & shirts,4500,Pink Georgette Banarasi Ready-made Blouse,/products/pink-georgette-banarasi-ready-made-blouse-4,//cdn.shopify.com/s/files/1/1950/6115/products/0422015591.jpg
@@ -1173,6 +1170,7 @@ p_innerwear,brand,category,price,title,url,image
 0.885,Ekaya,Tops & shirts,22975,ZEBRA EMBROIDERED CORSET,/products/zebra-embroidered-corset,//cdn.shopify.com/s/files/1/0799/3835/5477/files/92_afcc84a3-95d8-4f77-9ed9-f806889af056.jpg
 0.885,Tilfi,Tops & shirts,26000,Light Pink Pure Georgette Hand-embroidered Blouse,/products/light-pink-pure-georgette-hand-embroidered-blouse,//cdn.shopify.com/s/files/1/1224/2138/files/GUB0001LightpinkblouseUntitled-Capture9021.jpg
 0.885,Kalki Fashion,Co-ord sets,36995,Oyster Organza Layered Skirt With Sleeveless Hand Embroidered Crop Top,/products/oyster-organza-layered-skirt-with-sleeveless-hand-embroidered-crop-top,//cdn.shopify.com/s/files/1/0636/0134/4666/files/sg109531_1.jpg
+0.884,Kalki Fashion,Lehengas,62880,Nia Sharma Powder Blue Lehenga Set In Net With Fancy Two Piece Dupatta Attached At The Neckline,/products/nia-sharma-powder-blue-lehenga-set-in-net-with-fancy-two-piece-dupatta-attached-at-the-neckline,//cdn.shopify.com/s/files/1/0636/0134/4666/files/nia_sharma_powder_blue_lehenga_set_in_net_with_fancy_two_piece_dupatta_attached_at_the_neckline_2.jpg
 0.884,Tikhi Imli,Tops & shirts,1399,Pink colored jacquard corset blouse with tie up at back,/products/pink-colored-jacquard-corset-blouse-with-tie-up-at-back-1,//cdn.shopify.com/s/files/1/0721/6667/0656/files/BL_133_1.jpg
 0.884,VNH Naidu Hall,Tops & shirts,859,"Women's Solid Silk Blend Saree Blouse with V Neck Neckline and attachable Elbow Sleeve - Regular | Ready-to-Wear Saree Blouse for Daily Wear, Festive Wear, Office Wear, Special Occasions - L640",/products/womens-solid-silk-blend-saree-blouse-with-v-neck-neckline-and-elbow-sleeve-regular-ready-to-wear-saree-blouse-for-daily-wear-festive-wear-office-wear-special-occasions-l640,//cdn.shopify.com/s/files/1/0599/1684/5221/files/Black_1_709f5bcc-7b4f-42cc-907a-4a2e7945a8b0.jpg
 0.884,Pomcha Jaipur,Co-ord sets,5499,SUKOON BREEZY SUMMER SAFED FLORAL PRINT PANT SETS,/products/sukoon-breezy-summer-floral-pant-sets,//cdn.shopify.com/s/files/1/0508/1805/6374/files/sukoon-breezy-summer-safed-floral-print-pant-sets-1658830.jpg
@@ -1196,7 +1194,7 @@ p_innerwear,brand,category,price,title,url,image
 0.88,Shivani Nirupam,Lehengas,30998,City Of Dreams Embroidered Lehenga Set,/products/city-of-dreams-embroidered-lehenga-set,//cdn.shopify.com/s/files/1/0563/0446/8047/files/CloseUp-min_d92ee15a-6181-423b-b775-d3fb2cd72188.webp
 0.88,Dressfolk,Tops & shirts,5800,Teal Reverie,/products/teal-reverie,//cdn.shopify.com/s/files/1/0329/4828/9673/files/33_6fed07df-9b2d-4c0c-93d2-cf57975929bb.jpg
 0.88,Gulaal,Tops & shirts,1500,Joyful Jive Grey Cotton Bralette,/products/joy-grey-ikat-print-cotton-bralette,//cdn.shopify.com/s/files/1/1000/5518/files/JoyfulJiveGreyCottonBralette_1.jpg
-0.88,Ranna Gill,Tops & shirts,4900,Layla Bustier,/products/layla-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0035_Look_24_DW_18_and_DW_18_PT_1391-copy_9220eb3a-f28e-40dc-a4bb-cef179109f14.png
+0.88,Ranna Gill,Tops & shirts,3000,Layla Bustier,/products/layla-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0035_Look_24_DW_18_and_DW_18_PT_1391-copy_9220eb3a-f28e-40dc-a4bb-cef179109f14.png
 0.88,Ranna Gill,Pants,10800,Yuna Beige Lace Pants,/products/yuna-beige-lace-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/A_296be02b-f6a4-4f98-85cc-050d09bbe42e.jpg
 0.88,Miss Mosa,Tops & shirts,1499,Rebbie Summer Tops,/products/rebbie-summer-tops,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Rebbie_Summer_Tops_1.jpg
 0.88,Sujatra,Fabrics & unstitched suits,350,Blouse Piece as shown FBSROCT25TI0019,/products/blouse-piece-as-shown-fbsroct25ti0019,//cdn.shopify.com/s/files/1/0879/3716/files/0408_d1aa5acc-b6f7-41de-8eb1-4023402678b8.jpg
@@ -1262,7 +1260,7 @@ p_innerwear,brand,category,price,title,url,image
 0.866,Kalki Fashion,Lehengas,36950,Lilac Purple Fancy Bridesmaid Lehenga With Elegant Choker Cape Dupatta,/products/lilac-purple-fancy-bridesmaid-lehenga-with-elegant-choker-cape-dupatta,//cdn.shopify.com/s/files/1/0636/0134/4666/files/lilac-purple-fancy-bridesmaid-lehenga-with-elegant-choker-cape-dupatta-sg339563-1.jpg
 0.866,Miss Mosa,Other,1899,Reeva One Pc Swimsuit In Orange,/products/reeva-one-pc-swimsuit,//cdn.shopify.com/s/files/1/0250/7571/2047/files/Reeva_One_Pc_Swimsuit_In_Orange_1.jpg
 0.865,Dressfolk,Tops & shirts,4508,Nayra,/products/nayra,//cdn.shopify.com/s/files/1/0329/4828/9673/files/2_55b273f0-c21d-43e6-b51a-bebb57dac9e6.jpg
-0.865,Ranna Gill,Pants,8000,Choco Brown Pants,/products/choco-brown-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/ChatGPTImageJul31_2026_04_03_57PM_1.png
+0.865,Ranna Gill,Pants,4000,Choco Brown Pants,/products/choco-brown-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/ChatGPTImageJul31_2026_04_03_57PM_1.png
 0.865,HolyWeaves,Tops & shirts,4395,Green Silver Zari Brocade Princess-Cut Square-Neck Cotton Silk Sleeveless Blouse,/products/bls-4507700301-grn-green-banarasi-silver-zari-cutwork-brocade-handwoven-cotton-blouse,//cdn.shopify.com/s/files/1/0603/7953/files/BLS-4507700301-GRN-Front.jpg
 0.865,Anvi Couture,Tops & shirts,3250,Red Brocade Sleeveless Blouse with Sweetheart Neckline,/products/red-brocade-sleeveless-blouse-with-sweetheart-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_5850.jpg
 0.865,Kalki Fashion,Tops & shirts,4995,Pink Brocade Sweetheart Dori Blouse,/products/pink-brocade-sweetheart-dori-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/pink-brocade-sweetheart-dori-blouse-sg388856-1_434550f2-86d7-4b31-98e5-f3e099b1f210.jpg
@@ -1291,7 +1289,7 @@ p_innerwear,brand,category,price,title,url,image
 0.861,Torani,Tops & shirts,43500,Pankhuri Vanika Blouse,/products/pankhuri-vanika-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/client-RESIZE-copy-3_0066_watermark-torani-fin_-copy-115.png
 0.86,Ranna Gill,Pants,5600,Alven Pants,/products/alven-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/44a248f4-1838-4c87-8169-4fc31ecf4f6c.png
 0.86,Manan,Jackets & overlays,28000,Kaya Hand-Embroidered Vest - Pink,/products/kaya-hand-embroidered-vest-pink-jk-9517a,//cdn.shopify.com/s/files/1/0615/7539/7527/files/20260820-MANAN-0895_7a73ae27-53b3-4e78-9bd5-b7379dfb4f21.jpg
-0.86,Ranna Gill,Pants,8000,Navy Pants,/products/navy-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/ChatGPTImageAug3_2026_12_09_45PM_1.png
+0.86,Ranna Gill,Pants,4000,Navy Pants,/products/navy-pants,//cdn.shopify.com/s/files/1/0600/0908/7140/files/ChatGPTImageAug3_2026_12_09_45PM_1.png
 0.86,Ranna Gill,Tops & shirts,8960,Leonil Scalloped Bustier,/products/leonil-scalloped-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/5_6e89f525-63d0-4a36-8151-942755a1b38a.jpg
 0.86,Suta,Tops & shirts,2500,Noor Alat Palat,/products/noor-alat-palat,//cdn.shopify.com/s/files/1/0026/6544/7536/files/Noor_Alat_Palat.png
 0.86,VNH Naidu Hall,Tops & shirts,265,Naidu Hall Round neck long sleeve blouse - Light Maroon,/products/naiduhall-full-coverage-round-neck-long-sleeve-blouse-218,//cdn.shopify.com/s/files/1/0599/1684/5221/files/4_b68da00d-2b61-4c17-97a2-888b23c40925.jpg
@@ -1327,7 +1325,7 @@ p_innerwear,brand,category,price,title,url,image
 0.854,Anvi Couture,Tops & shirts,2650,Dark Purple Halter Neck Blouse with Satin Silk,/products/dark-purple-halter-neck-blouse-with-satin-silk,//cdn.shopify.com/s/files/1/0688/8498/8193/files/F4U01065.jpg
 0.854,Anvi Couture,Tops & shirts,2650,Red Sleeveless Blouse in Cotton with Square Neckline,/products/red-sleeveless-blouse-in-cotton-with-square-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6664.jpg
 0.854,Torani,Tops & shirts,42500,Bhadra Raani Blouse,/products/bhadra-raani-blouse,//cdn.shopify.com/s/files/1/0227/1271/3296/files/7_a81972b5-b08d-4332-9269-9b6ccd653f6c.png
-0.853,Ranna Gill,Tops & shirts,5400,Giva Bustier,/products/giva-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0051_c-106.jpg
+0.853,Ranna Gill,Tops & shirts,5000,Giva Bustier,/products/giva-bustier,//cdn.shopify.com/s/files/1/0600/0908/7140/files/Untitled-1_0051_c-106.jpg
 0.853,Sacred Weaves,Tops & shirts,5000,Black Organza Banarasi Ready-Made Blouse,/products/black-organza-banarasi-ready-made-blouse,//cdn.shopify.com/s/files/1/1950/6115/files/SWBO.jpg
 0.852,Anvi Couture,Tops & shirts,2650,Lilac Purple Blouse with Halter Neckline,/products/lilac-purple-blouse-with-halter-neckline,//cdn.shopify.com/s/files/1/0688/8498/8193/files/SAH_6757copy.jpg
 0.852,Kalki Fashion,Sarees,21995,White Organza Ready Pleated Saree With Embroidered Blouse,/products/white-organza-ready-pleated-saree-with-embroidered-blouse,//cdn.shopify.com/s/files/1/0636/0134/4666/files/white-organza-ready-pleated-saree-with-embroidered-blouse-sg411312-3_b21235a7-9017-48a5-ae62-0ab89783e2eb.jpg
